@@ -483,6 +483,10 @@ input,select{font-family:inherit;font-size:16px;color:var(--ink)}
 @media(max-width:430px){
   .share-btn{padding:6px 8px;font-size:11px;gap:3px}
   .share-btn .s-ico{font-size:11px}
+}
+/* 아주 좁은 폰(379px 이하)에서만 아이콘만 남긴다 */
+@media(max-width:379px){
+  .share-btn{padding:6px 8px}
   .share-btn .s-lbl{display:none}
 }
 </style>
