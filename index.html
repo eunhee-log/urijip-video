@@ -1,0 +1,1971 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFF6EA">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="우리집 영상서랍">
+<title>우리집 영상서랍 · 엄마가 고른 영상만, 1화부터 순서대로</title>
+<meta name="description" content="유튜브 추천 없이 엄마가 고른 영상만, 하루 편수 제한. 메이지·페파피그·넘버블럭스·알파블럭스 영어 전집을 1화부터 순서대로, 보던 곳부터 이어 보는 아이용 영상서랍">
+<meta property="og:type" content="website">
+<meta property="og:title" content="우리집 영상서랍 · 엄마가 고른 영상만, 1화부터 순서대로">
+<meta property="og:description" content="유튜브 추천 없이 엄마가 고른 영상만. 영어 전집 1화부터 정주행, 보던 곳부터 이어보기, 나이별 맞춤">
+<meta property="og:url" content="https://s94746895-debug.github.io/urijip-video/">
+<meta property="og:image" content="https://s94746895-debug.github.io/urijip-video/og.png?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{
+  --bg:#FFF6EA;
+  --bg2:#FDEFDD;
+  --card:#FFFFFF;
+  --ink:#3C2E27;
+  --ink-soft:#7C6A5E;
+  --line:#F0E0CD;
+  --coral:#F4795B;
+  --coral-dark:#DE6244;
+  --mint:#3FBFAE;
+  --sun:#FFC94D;
+  --sky:#79B8E8;
+  --plum:#8E7CC3;
+  --shadow:0 6px 20px rgba(120,86,54,.10);
+  --shadow-lg:0 14px 40px rgba(120,86,54,.16);
+  --radius:22px;
+  --font:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic","맑은 고딕",system-ui,sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:var(--font);color:var(--ink);background:var(--bg);
+  background-image:radial-gradient(circle at 12% 8%, #FFE9C9 0%, transparent 42%),
+                   radial-gradient(circle at 88% 92%, #E6F5EF 0%, transparent 46%);
+  background-attachment:fixed;
+  min-height:100vh;line-height:1.45;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer}
+input,select{font-family:inherit;font-size:16px;color:var(--ink)}
+.hidden{display:none !important}
+.screen{display:none;min-height:100vh;flex-direction:column}
+.screen.active{display:flex}
+
+/* ---------- HOME ---------- */
+.topbar{
+  position:sticky;top:0;z-index:30;
+  backdrop-filter:saturate(140%) blur(12px);
+  background:rgba(255,246,234,.86);
+  border-bottom:1px solid rgba(240,224,205,.9);
+  padding:14px 18px 12px;
+}
+.topbar-inner{max-width:1080px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.brand{display:flex;flex-direction:column;gap:1px;min-width:0}
+.brand .logo{font-size:19px;font-weight:800;letter-spacing:-.4px;display:flex;align-items:center;gap:7px}
+.brand .logo .seed{font-size:21px}
+.brand .sub{font-size:12.5px;color:var(--ink-soft);font-weight:600}
+.topbar .spacer{flex:1}
+.today-pill{
+  display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);
+  border-radius:999px;padding:7px 12px 7px 10px;font-size:12.5px;font-weight:700;color:var(--ink-soft);
+  box-shadow:0 2px 6px rgba(120,86,54,.06);white-space:nowrap;
+}
+.dots{display:flex;gap:4px}
+.dot{width:9px;height:9px;border-radius:50%;background:#F0DCC4;transition:.2s}
+.dot.on{background:var(--coral);box-shadow:0 0 0 2px rgba(244,121,91,.18)}
+.parent-btn{
+  border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 11px;font-size:12px;
+  font-weight:700;color:var(--ink-soft);display:flex;align-items:center;gap:5px;user-select:none;
+  -webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation;
+  box-shadow:0 2px 6px rgba(120,86,54,.06);
+}
+.parent-btn:active{transform:scale(.97)}
+
+.hero{max-width:1080px;margin:0 auto;width:100%;padding:22px 18px 6px}
+.hero h1{margin:0 0 6px;font-size:26px;line-height:1.28;letter-spacing:-.7px;font-weight:850}
+.hero h1 em{font-style:normal;color:var(--coral)}
+.hero .lead{margin:0;color:var(--ink-soft);font-size:14px;font-weight:600}
+.progress-strip{display:flex;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap}
+.chip-day{
+  background:#fff;border:1px solid var(--line);border-radius:14px;padding:9px 13px;font-size:13px;
+  font-weight:750;color:var(--ink-soft);box-shadow:var(--shadow);
+}
+.chip-day b{color:var(--coral);font-size:15px}
+
+.filters{
+  max-width:1080px;margin:0 auto;width:100%;padding:14px 18px 4px;
+  display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;
+}
+.filters::-webkit-scrollbar{display:none}
+.chip{
+  flex:0 0 auto;background:#fff;border:1px solid var(--line);border-radius:999px;
+  padding:10px 15px;font-size:14px;font-weight:750;color:var(--ink-soft);
+  box-shadow:0 2px 8px rgba(120,86,54,.05);transition:.18s;white-space:nowrap;
+}
+.chip .cnt{font-size:11.5px;font-weight:700;opacity:.6;margin-left:3px}
+.chip.active{background:var(--ink);color:#FFF6EA;border-color:var(--ink);transform:translateY(-1px);box-shadow:var(--shadow)}
+
+.grid{
+  max-width:1080px;margin:0 auto;width:100%;padding:16px 18px 120px;
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start;
+}
+@media(min-width:620px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}}
+@media(min-width:940px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+.card{
+  background:var(--card);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);
+  display:flex;flex-direction:column;text-align:left;border:1px solid rgba(240,224,205,.7);
+  transition:transform .16s ease, box-shadow .16s ease;padding:0;
+}
+.card:active{transform:scale(.985)}
+.thumb{position:relative;aspect-ratio:16/9;background:linear-gradient(135deg,#FBE3C9,#F5D3B8);overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.14) 0%,rgba(0,0,0,0) 34%,rgba(0,0,0,.06) 100%)}
+.badge{
+  position:absolute;top:8px;left:8px;z-index:2;background:rgba(255,255,255,.94);color:var(--ink);
+  font-size:10.5px;font-weight:800;padding:4px 8px;border-radius:999px;letter-spacing:-.2px;
+  box-shadow:0 2px 6px rgba(0,0,0,.12);
+}
+.dur{
+  position:absolute;right:8px;bottom:8px;z-index:2;background:rgba(30,22,18,.72);color:#fff;
+  font-size:10.5px;font-weight:750;padding:3px 7px;border-radius:7px;letter-spacing:.2px;
+}
+.playbtn{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:3;
+}
+.playbtn span{
+  width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.94);
+  display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(0,0,0,.22);
+  transition:transform .16s;
+}
+.playbtn span svg{width:19px;height:19px;margin-left:2px;fill:var(--coral)}
+.card:hover .playbtn span{transform:scale(1.07)}
+.card-body{padding:10px 12px 12px;display:flex;flex-direction:column;gap:3px}
+.card-title{font-size:14px;font-weight:800;letter-spacing:-.3px;line-height:1.34;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:37px}
+.card-series{font-size:11.5px;font-weight:700;color:var(--ink-soft)}
+.empty{margin:60px auto;text-align:center;color:var(--ink-soft);font-size:14px;font-weight:600;line-height:1.7}
+.locked-line{
+  max-width:1080px;margin:10px auto 0;width:calc(100% - 36px);background:#2A2740;color:#FFF6EA;
+  border-radius:16px;padding:14px 16px;font-size:13.5px;font-weight:750;display:flex;align-items:center;gap:9px;
+  box-shadow:0 8px 22px rgba(42,39,64,.28);
+}
+.locked-line .moon-s{font-size:20px}
+.grid.dim .card{opacity:.55}
+
+/* ---------- PLAYER ---------- */
+#screen-player{background:#241C19}
+.player-top{
+  position:sticky;top:0;z-index:20;background:rgba(36,28,25,.94);backdrop-filter:blur(10px);
+  padding:12px 16px;display:flex;align-items:center;gap:12px;border-bottom:1px solid rgba(255,255,255,.07);
+}
+.icon-btn{
+  width:40px;height:40px;border-radius:14px;background:rgba(255,255,255,.1);color:#fff;
+  display:flex;align-items:center;justify-content:center;flex:0 0 auto;
+}
+.icon-btn:active{background:rgba(255,255,255,.18)}
+.player-meta{min-width:0;flex:1}
+.player-meta .t{color:#fff;font-size:15px;font-weight:800;letter-spacing:-.3px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.player-meta .s{color:rgba(255,255,255,.62);font-size:12px;font-weight:650;margin-top:1px}
+.player-today{color:var(--sun);font-size:12px;font-weight:800;white-space:nowrap}
+
+.stage-wrap{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:0 0 24px}
+@media(min-width:860px){.stage-wrap{padding:22px 22px 40px}}
+.stage{width:100%;max-width:960px}
+.player-shell{
+  position:relative;width:100%;aspect-ratio:16/9;background:#000;overflow:hidden;
+  border-radius:0;box-shadow:0 20px 50px rgba(0,0,0,.35);
+}
+@media(min-width:860px){.player-shell{border-radius:20px}}
+.player-shell iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.shield-top{
+  position:absolute;top:0;left:0;right:0;height:15%;min-height:46px;z-index:5;
+  background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,0));
+  pointer-events:auto;cursor:default;
+}
+.shield-bottom{
+  position:absolute;left:0;right:0;bottom:0;z-index:6;padding:18px 16px 16px;
+  background:linear-gradient(0deg,rgba(0,0,0,.82),rgba(0,0,0,.0));
+  display:none;align-items:flex-end;justify-content:space-between;gap:12px;pointer-events:auto;
+}
+.shield-bottom.show{display:flex}
+.pause-note{color:#fff;font-size:13px;font-weight:700;text-shadow:0 1px 4px rgba(0,0,0,.5)}
+.pause-note b{display:block;font-size:15px;font-weight:850;margin-bottom:2px}
+.pause-actions{display:flex;gap:8px;flex:0 0 auto}
+.btn-ghost{
+  background:rgba(255,255,255,.16);color:#fff;border-radius:12px;padding:10px 13px;font-size:13px;font-weight:800;
+  backdrop-filter:blur(6px);
+}
+.btn-solid{background:var(--coral);color:#fff;border-radius:12px;padding:11px 16px;font-size:13.5px;font-weight:850;
+  box-shadow:0 6px 16px rgba(244,121,91,.35)}
+.player-foot{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.player-foot .btn-ghost{background:rgba(255,255,255,.1)}
+.mini-note{color:rgba(255,255,255,.45);font-size:11.5px;margin-top:12px;text-align:center;line-height:1.6}
+.error-card{
+  position:absolute;inset:0;background:#241C19;color:#fff;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:10px;text-align:center;padding:24px;z-index:9;
+}
+.error-card .big{font-size:34px}
+.error-card h3{margin:0;font-size:16px}
+.error-card p{margin:0;color:rgba(255,255,255,.6);font-size:12.5px;line-height:1.6}
+
+/* ---------- DONE / LOCKED ---------- */
+.center-wrap{flex:1;display:flex;align-items:center;justify-content:center;padding:30px 22px 60px}
+.center-card{
+  background:#fff;border-radius:30px;padding:34px 26px 28px;text-align:center;max-width:430px;width:100%;
+  box-shadow:var(--shadow-lg);border:1px solid rgba(240,224,205,.8);
+}
+.center-card .emoji{font-size:56px;line-height:1;display:block;margin-bottom:12px}
+.center-card h2{margin:1px 0 8px;font-size:23px;letter-spacing:-.7px;font-weight:850}
+.center-card p{margin:0;color:var(--ink-soft);font-size:14px;font-weight:650;line-height:1.6}
+.count-line{display:flex;gap:6px;justify-content:center;margin:16px 0 4px}
+.count-line .dot{width:13px;height:13px}
+.big-actions{display:flex;flex-direction:column;gap:9px;margin-top:22px}
+.btn-wide{
+  background:var(--coral);color:#fff;border-radius:16px;padding:15px;font-size:16px;font-weight:850;
+  box-shadow:0 8px 20px rgba(244,121,91,.32);width:100%;
+}
+.btn-wide.alt{background:#fff;color:var(--ink);border:1.5px solid var(--line);box-shadow:none}
+.btn-wide:active{transform:translateY(1px)}
+.tiny-parent{margin-top:26px;font-size:11.5px;color:#C8B6A5;font-weight:700;user-select:none;
+  -webkit-user-select:none;-webkit-touch-callout:none;padding:10px;letter-spacing:.3px}
+#screen-locked{background:linear-gradient(180deg,#2A2740 0%,#3B3157 60%,#4A3C63 100%)}
+#screen-locked .center-card{background:rgba(255,255,255,.97)}
+#screen-locked .center-card h2{color:#2A2740}
+.moon{font-size:64px;display:block;margin-bottom:6px;filter:drop-shadow(0 8px 18px rgba(0,0,0,.3))}
+
+/* ---------- MODALS ---------- */
+.modal{
+  position:fixed;inset:0;z-index:100;background:rgba(40,30,26,.55);backdrop-filter:blur(3px);
+  display:none;align-items:center;justify-content:center;padding:18px;
+}
+.modal.open{display:flex}
+.modal-card{
+  background:#fff;border-radius:24px;width:100%;max-width:420px;padding:24px 22px 20px;box-shadow:var(--shadow-lg);
+  max-height:92vh;display:flex;flex-direction:column;
+}
+.modal-card h3{margin:0 0 4px;font-size:19px;letter-spacing:-.5px;font-weight:850}
+.modal-card .desc{margin:0 0 16px;color:var(--ink-soft);font-size:13px;font-weight:600;line-height:1.55}
+.qbox{
+  background:var(--bg2);border-radius:16px;padding:20px 16px;text-align:center;margin-bottom:14px;
+}
+.qbox .q{font-size:26px;font-weight:850;letter-spacing:-.5px}
+.qbox .hint{font-size:12px;color:var(--ink-soft);font-weight:650;margin-top:6px}
+.answer{
+  width:100%;border:2px solid var(--line);border-radius:14px;padding:13px 14px;font-size:19px;font-weight:800;
+  text-align:center;outline:none;background:#fff;
+}
+.answer:focus{border-color:var(--coral)}
+.wrong{animation:shake .3s;border-color:#E85D4A !important}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.modal-actions{display:flex;gap:9px;margin-top:14px}
+.modal-actions button{flex:1;border-radius:14px;padding:13px;font-size:14.5px;font-weight:800}
+.btn-cancel{background:#F4ECE2;color:var(--ink-soft)}
+.btn-ok{background:var(--ink);color:#fff}
+.panel-err{color:#D9482F;font-size:12.5px;font-weight:700;margin-top:9px;min-height:17px;text-align:center}
+
+/* ---------- PARENT PANEL ---------- */
+#parentPanel .modal-card{max-width:640px;padding:0;overflow:hidden;height:min(92vh,860px)}
+.pp-head{display:flex;align-items:center;gap:10px;padding:18px 20px 14px;border-bottom:1px solid var(--line);flex:0 0 auto}
+.pp-head h3{margin:0;font-size:17px}
+.pp-head .badge-p{background:#EFE7DC;color:#6B594B;font-size:10.5px;font-weight:800;padding:4px 8px;border-radius:999px}
+.pp-head .close{margin-left:auto;width:34px;height:34px;border-radius:11px;background:#F4ECE2;
+  display:flex;align-items:center;justify-content:center;font-size:16px;color:var(--ink-soft)}
+.pp-body{overflow-y:auto;padding:16px 20px 26px;display:flex;flex-direction:column;gap:18px;-webkit-overflow-scrolling:touch}
+.pp-section{border:1px solid var(--line);border-radius:18px;padding:15px 15px 14px;background:#FFFDFA}
+.pp-section h4{margin:0 0 3px;font-size:13.5px;letter-spacing:-.2px;display:flex;align-items:center;gap:6px}
+.pp-section .sub{font-size:11.5px;color:var(--ink-soft);font-weight:650;margin:0 0 12px;line-height:1.5}
+.stat-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.stat-big{font-size:30px;font-weight:900;letter-spacing:-1px}
+.stat-big small{font-size:14px;color:var(--ink-soft);font-weight:750;letter-spacing:0}
+.stepper{display:flex;align-items:center;gap:0;background:#fff;border:1.5px solid var(--line);border-radius:14px;overflow:hidden}
+.stepper button{width:44px;height:44px;font-size:20px;font-weight:800;color:var(--ink-soft)}
+.stepper button:active{background:#F7EFE5}
+.stepper .val{min-width:52px;text-align:center;font-size:18px;font-weight:850}
+.btn-mini{
+  background:#F4ECE2;color:var(--ink);border-radius:11px;padding:10px 13px;font-size:12.5px;font-weight:800;
+}
+.btn-mini.warn{background:#FDECE8;color:#C1472F}
+.add-form{display:grid;grid-template-columns:1fr;gap:8px}
+.add-form input[type=text],.add-form select{
+  width:100%;border:1.5px solid var(--line);border-radius:12px;padding:11px 12px;background:#fff;font-size:13.5px;
+  outline:none;font-weight:600;
+}
+.add-form input:focus,.add-form select:focus{border-color:var(--coral)}
+.add-form .row{display:flex;gap:8px}
+.add-form .row select{flex:1}
+.add-form .row button{flex:0 0 auto;background:var(--ink);color:#fff;border-radius:12px;padding:0 18px;font-size:13.5px;font-weight:800}
+.list-tools{display:flex;gap:8px;margin-bottom:10px}
+.list-tools input{flex:1;border:1.5px solid var(--line);border-radius:11px;padding:9px 11px;font-size:13px;outline:none;font-weight:600}
+.vlist{max-height:300px;overflow-y:auto;display:flex;flex-direction:column;gap:7px;padding-right:2px}
+.vrow{display:flex;align-items:center;gap:9px;padding:8px;border-radius:12px;background:#fff;border:1px solid #F3E7D9}
+.vrow.off{opacity:.45}
+.vrow .vt{flex:1;min-width:0}
+.vrow .vt .n{font-size:12.5px;font-weight:750;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vrow .vt .m{font-size:10.5px;color:var(--ink-soft);font-weight:650;margin-top:1px}
+.vrow .act{display:flex;gap:5px;flex:0 0 auto}
+.vrow .act button{width:32px;height:32px;border-radius:9px;background:#F6EEE3;font-size:13px;display:flex;align-items:center;justify-content:center}
+.vrow .act button.del{background:#FDECE8}
+.backup-row{display:flex;gap:8px;flex-wrap:wrap}
+.backup-row button{flex:1;min-width:110px;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:11px;font-size:12.5px;font-weight:800}
+.pp-foot{text-align:center;font-size:11px;color:#BCAB9A;font-weight:650;line-height:1.6}
+.lp-ring{position:fixed;left:50%;bottom:36px;transform:translateX(-50%);z-index:200;display:none;
+  background:rgba(40,30,26,.92);color:#fff;border-radius:999px;padding:12px 20px;font-size:13px;font-weight:800;
+  align-items:center;gap:10px;box-shadow:0 10px 26px rgba(0,0,0,.28)}
+.lp-ring.show{display:flex}
+.lp-ring .bar{width:74px;height:6px;border-radius:99px;background:rgba(255,255,255,.24);overflow:hidden}
+.lp-ring .bar i{display:block;height:100%;width:0%;background:var(--sun);border-radius:99px}
+/* ---------- 전집 구분 / 정주행 ---------- */
+.filters.series{padding-top:4px}
+#filters{display:grid;grid-template-columns:repeat(5,max-content);gap:8px;overflow:visible}
+#filters .chip{padding:9px 14px;font-size:13.5px;text-align:center}
+@media(max-width:620px){#filters{grid-template-columns:repeat(3,1fr);gap:6px}#filters .chip{padding:8px 6px;font-size:12.5px}}
+#seriesFilters{flex-wrap:wrap;overflow:visible;gap:6px}
+.schip{flex:0 0 auto;background:#FFF9F1;border:1px dashed #E8D2B8;border-radius:12px;padding:8px 12px;font-size:13px;font-weight:750;color:var(--ink-soft);white-space:nowrap}
+.schip .cnt{font-size:11px;opacity:.6;margin-left:3px}
+.schip.active{background:var(--coral);border:1px solid var(--coral);color:#fff}
+.sec-head{grid-column:1/-1;margin-top:14px;padding:4px 2px 0;display:flex;flex-direction:column;gap:7px}
+.sec-head:first-child{margin-top:0}
+.sec-title{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.sec-name{font-size:19px;font-weight:850;letter-spacing:-.5px}
+.sec-en{font-size:12.5px;font-weight:750;color:var(--plum)}
+.sec-cnt{font-size:12px;font-weight:700;color:var(--ink-soft);background:#fff;border:1px solid var(--line);border-radius:999px;padding:2px 8px}
+.sec-prog{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12.5px;font-weight:750;color:var(--ink-soft)}
+.pbar{width:120px;height:8px;border-radius:99px;background:#F0DCC4;overflow:hidden}
+.pbar i{display:block;height:100%;background:var(--mint);border-radius:99px}
+.cont-btn{background:var(--mint);color:#fff;border-radius:999px;padding:8px 14px;font-size:13px;font-weight:850;box-shadow:0 4px 12px rgba(63,191,174,.3)}
+.cont-btn:active{transform:scale(.97)}
+.all-done{color:var(--mint)}
+.sec-note{font-size:11.5px;color:#B49E8A;font-weight:650}
+.card.next{outline:3px solid var(--mint);outline-offset:-1px}
+.card.seen .thumb img{filter:saturate(.55) brightness(.92)}
+.next-tag,.seen-tag{position:absolute;right:8px;top:8px;z-index:4;font-size:10.5px;font-weight:850;padding:4px 8px;border-radius:999px}
+.next-tag{background:var(--mint);color:#fff}
+.seen-tag{background:rgba(30,22,18,.7);color:#fff}
+.badge.ep{background:var(--sun);color:#3C2E27}
+.chip-day.eng b{color:var(--mint)}
+.eng-bars{display:flex;align-items:flex-end;gap:6px;height:70px;margin-top:12px}
+.eng-bars div{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10px;color:var(--ink-soft);font-weight:700}
+.eng-bars i{display:block;width:100%;background:var(--mint);border-radius:6px 6px 2px 2px;min-height:3px}
+.age-row{display:flex;align-items:center;gap:7px;margin-top:14px;flex-wrap:wrap}
+.age-row .lbl{font-size:13px;font-weight:850;color:var(--ink);margin-right:2px}
+.age-btn{background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:8px 14px;font-size:13.5px;font-weight:800;color:var(--ink-soft)}
+.age-btn.active{background:var(--plum);border-color:var(--plum);color:#fff;box-shadow:0 4px 12px rgba(142,124,195,.3)}
+.resume-bar{position:absolute;left:0;right:0;bottom:0;height:5px;background:rgba(0,0,0,.35);z-index:4}
+.resume-bar i{display:block;height:100%;background:var(--coral)}
+.more-btn{grid-column:1/-1;justify-self:center;background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:10px 22px;font-size:13.5px;font-weight:850;color:var(--ink-soft);box-shadow:0 2px 8px rgba(120,86,54,.06);margin:-2px 0 6px}
+.more-btn:active{transform:scale(.97)}
+.shield-br{position:absolute;right:0;bottom:0;width:30%;height:60px;z-index:5;cursor:default}
+.wz{margin-top:14px}
+.wz-t{font-size:14px;font-weight:850;margin-bottom:8px}
+.wz-t span{font-size:11.5px;color:var(--ink-soft);font-weight:650}
+.cont-head .sec-name{color:var(--mint)}
+.shop-list{display:flex;flex-direction:column;gap:8px}
+.shop-item{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:12px;background:#fff;border:1px solid #F3E7D9;text-decoration:none;color:var(--ink)}
+.shop-item b{font-size:13px;display:block}
+.shop-item span{font-size:11px;color:var(--ink-soft);font-weight:650}
+.shop-item .go{margin-left:auto;font-size:12px;font-weight:800;color:var(--coral);white-space:nowrap}
+.buy-chip{background:#FFF3E0;border:1px solid #F7D9B5;color:#B45F2E;border-radius:999px;padding:4px 10px;font-size:11.5px;font-weight:850;margin-left:auto}
+.parent-pick{margin-top:22px;text-align:left;background:#FFF9F1;border:1px dashed #E8D2B8;border-radius:16px;padding:12px}
+.parent-pick .pp-t{font-size:12.5px;font-weight:850;color:#8A4B33;margin-bottom:8px}
+.parent-pick .pick{display:flex;align-items:center;gap:8px;width:100%;background:#fff;border:1px solid #F3E7D9;border-radius:12px;padding:10px;margin-top:6px;text-align:left}
+.parent-pick .pick b{font-size:13px;flex:1}
+.parent-pick .pick i{font-style:normal;font-size:12px;font-weight:800;color:var(--coral)}
+.parent-pick .pp-n{font-size:10.5px;color:#B49E8A;font-weight:650;margin-top:8px}
+.buy-chip small{font-size:10px;opacity:.7;font-weight:700}
+.toast{
+  position:fixed;left:50% ;bottom:26px;transform:translateX(-50%) translateY(20px);z-index:300;
+  background:#2A211D;color:#fff;font-size:13px;font-weight:750;padding:12px 18px;border-radius:14px;
+  opacity:0;pointer-events:none;transition:.25s;box-shadow:0 10px 26px rgba(0,0,0,.25);max-width:88vw;text-align:center;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ================= v2 추가 ================= */
+.warn-banner{
+  margin-top:12px;display:flex;align-items:center;gap:10px;
+  background:linear-gradient(180deg,#FFF8E8,#FFF0D6);border:1.5px dashed #F0C48A;
+  border-radius:16px;padding:12px 14px;color:#8A4B33;font-size:13.5px;font-weight:850;
+  line-height:1.45;box-shadow:0 4px 14px rgba(180,130,70,.10);
+}
+.warn-banner .wb-emoji{font-size:22px;line-height:1;flex:0 0 auto}
+.warn-banner.hot{background:linear-gradient(180deg,#FFEFE6,#FFE3D4);border-color:#F3A98F;color:#A63F24}
+.killer{max-width:1080px;margin:0 auto;width:100%;padding:16px 18px 2px}
+.killer-card{background:linear-gradient(160deg,#FFF9EF 0%,#F1FAF6 100%);border:1px solid var(--line);
+  border-radius:24px;padding:16px 0 10px;box-shadow:var(--shadow)}
+.killer-head{padding:0 16px}
+.killer-title{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.killer-title h2{margin:0;font-size:19px;font-weight:850;letter-spacing:-.5px;line-height:1.3}
+.killer-title h2 em{font-style:normal;color:var(--coral)}
+.k-badge{display:inline-block;background:var(--plum);color:#fff;font-size:10.5px;font-weight:850;
+  letter-spacing:.3px;padding:4px 9px;border-radius:999px;flex:0 0 auto}
+.killer-sub{margin:7px 0 0;font-size:12.5px;font-weight:650;color:var(--ink-soft);line-height:1.55}
+.killer-meta{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:10px;font-size:12px;font-weight:750;color:var(--ink-soft)}
+.killer-meta .pbar{width:96px}
+.k-legs{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.k-leg{display:inline-flex;align-items:center;gap:5px;background:#fff;border:1px solid var(--line);
+  border-radius:999px;padding:4px 9px;font-size:10.5px;font-weight:800;color:var(--ink-soft)}
+.k-leg i{width:8px;height:8px;border-radius:50%;display:block;flex:0 0 auto}
+.k-lane{display:flex;gap:11px;overflow-x:auto;padding:14px 16px 6px;scroll-snap-type:x proximity;
+  -webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.k-lane::-webkit-scrollbar{height:6px}
+.k-lane::-webkit-scrollbar-thumb{background:#EAD8C2;border-radius:99px}
+.kcard{flex:0 0 208px;scroll-snap-align:start;background:#fff;border:1px solid rgba(240,224,205,.9);
+  border-radius:18px;overflow:hidden;text-align:left;box-shadow:0 3px 12px rgba(120,86,54,.07);padding:0}
+.kcard:active{transform:scale(.985)}
+.kcard.next{outline:3px solid var(--mint);outline-offset:-1px}
+.kcard.seen .kthumb img{filter:saturate(.55) brightness(.93)}
+.kthumb{position:relative;aspect-ratio:16/9;background:linear-gradient(135deg,#FBE3C9,#F5D3B8);overflow:hidden}
+.kthumb img{width:100%;height:100%;object-fit:cover;display:block}
+.kstage{position:absolute;left:7px;top:7px;z-index:2;font-size:10px;font-weight:850;color:#fff;
+  padding:3px 8px;border-radius:999px;box-shadow:0 2px 6px rgba(0,0,0,.18);
+  max-width:calc(100% - 14px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kdone,.knext{position:absolute;right:7px;bottom:7px;z-index:3;font-size:9.5px;font-weight:850;
+  padding:3px 7px;border-radius:999px;box-shadow:0 2px 6px rgba(0,0,0,.16)}
+.kdone{background:rgba(30,22,18,.72);color:#fff}
+.knext{background:var(--mint);color:#fff}
+.kbody{padding:9px 11px 12px}
+.ktitle{font-size:12.5px;font-weight:800;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;
+  -webkit-box-orient:vertical;overflow:hidden;min-height:34px}
+.kpoint{margin-top:4px;font-size:11px;font-weight:650;color:#8A6E5A;line-height:1.42;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+@media(max-width:620px){
+  .killer{padding:14px 14px 2px}
+  .killer-head{padding:0 13px}
+  .killer-title h2{font-size:17px}
+  .kcard{flex:0 0 170px}
+  .k-lane{padding:12px 13px 6px;gap:9px}
+}
+/* 시리즈 ON/OFF */
+.series-toggle{display:flex;flex-direction:column;gap:7px;max-height:290px;overflow-y:auto;padding-right:2px}
+.strow{display:flex;align-items:center;gap:9px;background:#fff;border:1px solid #F3E7D9;border-radius:12px;padding:8px 10px}
+.strow .stn{flex:1;min-width:0;font-size:12.5px;font-weight:750;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.strow .stc{font-size:10.5px;font-weight:700;color:var(--ink-soft);flex:0 0 auto}
+.strow.off .stn{color:#B6A493}
+.strow.off{opacity:.72}
+.switch{width:46px;height:26px;border-radius:99px;background:#E4D3BF;position:relative;flex:0 0 auto;
+  transition:background .18s;padding:0}
+.switch i{position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;
+  box-shadow:0 1px 3px rgba(0,0,0,.22);transition:left .18s}
+.switch[aria-checked="true"]{background:var(--mint)}
+.switch[aria-checked="true"] i{left:23px}
+/* 귀여운 모달 */
+.cute{max-width:400px;text-align:center;padding:26px 22px 20px}
+.cute-emoji{font-size:52px;line-height:1;display:block;margin-bottom:6px}
+.cute h3{margin:6px 0 8px;font-size:19px}
+.cute .desc{font-size:13.5px;font-weight:700;color:var(--ink-soft);line-height:1.6;margin:0}
+.cute .modal-actions{flex-direction:column;margin-top:18px;gap:8px}
+.cute .modal-actions button{width:100%;padding:14px;font-size:14.5px}
+.cute .btn-sub{background:#F4ECE2;color:var(--ink-soft);font-size:13px}
+/* 좁은 화면 상단바 정돈 (제목·보호자 버튼 두 줄로 접히지 않게) */
+.brand{min-width:0}
+#brandName{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:430px){
+  .topbar{padding:11px 12px 10px}
+  .topbar-inner{gap:7px}
+  .brand .logo{font-size:16.5px;gap:5px}
+  .brand .logo .seed{font-size:18px}
+  .brand .sub{font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .today-pill{padding:6px 9px;font-size:11px;gap:5px}
+  .today-pill .dot{width:8px;height:8px}
+  .parent-btn{padding:6px 9px;font-size:11px;white-space:nowrap;gap:4px}
+}
+/* ---------- 링크 공유 버튼 ---------- */
+.share-btn{background:#FFF3E3;border-color:#F6D6B8;color:var(--coral-dark)}
+.share-btn:active{transform:scale(.96)}
+.share-btn.copied{background:#E6F5EF;border-color:#BFE8DD;color:#2E8F81}
+.share-btn .s-ico{font-size:12px;line-height:1}
+@media(max-width:430px){
+  .share-btn{padding:6px 8px;font-size:11px;gap:3px}
+  .share-btn .s-ico{font-size:11px}
+  .share-btn .s-lbl{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= HOME ================= -->
+<section id="screen-home" class="screen active">
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="logo"><span class="seed">🧸</span><span id="brandName">우리집 영상서랍</span></div>
+        <div class="sub" id="homeSub">오늘은 3편까지 볼 수 있어요</div>
+      </div>
+      <div class="spacer"></div>
+      <div class="today-pill"><div class="dots" id="homeDots"></div><span id="homeCount">0/3</span></div>
+      <button class="parent-btn" id="parentBtnHome" aria-label="보호자 설정">🔒 보호자</button>
+      <button class="parent-btn share-btn" id="shareBtn" type="button" aria-label="링크 공유하기" title="링크 공유하기"><span class="s-ico" aria-hidden="true">🔗</span><span class="s-lbl">공유</span></button>
+    </div>
+  </div>
+
+  <div class="hero">
+    <h1 id="heroTitle">오늘은 <em>뭐</em> 볼까?</h1>
+    <p class="lead">유튜브 추천 없이, 엄마·아빠가 고른 영상만 있어요.<br>전집은 1화부터, 보던 건 멈춘 곳부터 이어 봐요.</p>
+    <div class="progress-strip">
+      <div class="chip-day">오늘 <b id="heroWatched">0</b>편 봤어요</div>
+      <div class="chip-day">남은 편수 <b id="heroLeft">3</b>편</div>
+        <div class="chip-day eng">🎧 오늘 영어 <b id="heroEng">0분</b></div>
+        <div class="chip-day">👶 <b id="heroAge" style="color:var(--plum)">전체</b></div>
+    </div>
+    <div class="warn-banner hidden" id="heroWarn"><span class="wb-emoji" id="heroWarnEmoji">🧸</span><div id="heroWarnText"></div></div>
+    <div class="locked-line hidden" id="heroLocked"><span class="moon-s">🌙</span>오늘 볼 수 있는 편수를 다 봤어요. 내일 아침에 다시 열려요!</div>
+    <div class="locked-line hidden" id="fileWarn" style="background:#8A4B33"><span class="moon-s">📄</span>지금은 파일로 열려 있어요. 영상은 인터넷 주소로 열 때 재생돼요. (README 1장 참고)</div>
+  </div>
+
+  <section class="killer hidden" id="killerSec"></section>
+
+  <div class="filters" id="filters"></div>
+  <div class="filters series hidden" id="seriesFilters"></div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<!-- ================= PLAYER ================= -->
+<section id="screen-player" class="screen">
+  <div class="player-top">
+    <button class="icon-btn" id="backHome" aria-label="목록으로">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+    </button>
+    <div class="player-meta">
+      <div class="t" id="pTitle">영상</div>
+      <div class="s" id="pSeries"></div>
+    </div>
+    <div class="player-today" id="pToday">0/3</div>
+  </div>
+
+  <div class="stage-wrap">
+    <div class="stage">
+      <div class="player-shell" id="playerShell">
+        <div id="ytmount"></div>
+        <div class="shield-top"></div>
+        <div class="shield-br" title=""></div>
+        <div class="shield-bottom" id="pauseShield">
+          <div class="pause-note" id="pauseNote"><b>잠깐 쉬는 중이에요</b>이어서 볼까요?</div>
+          <div class="pause-actions">
+            <button class="btn-ghost" id="pauseStop">그만 보기</button>
+            <button class="btn-solid" id="pauseResume">계속 보기</button>
+          </div>
+        </div>
+      </div>
+      <div class="player-foot">
+        <button class="btn-ghost" id="stopVideo">그만 보기</button>
+        <button class="btn-ghost" id="nextVideo">다음 영상 고르기</button>
+      </div>
+      <p class="mini-note">영상이 끝나면 저절로 다음 화면으로 넘어가요.<br>유튜브 추천 영상은 나오지 않아요.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= DONE ================= -->
+<section id="screen-done" class="screen">
+  <div class="center-wrap">
+    <div class="center-card">
+      <span class="emoji">🎉</span>
+      <h2 id="doneTitle">이 영상 다 봤어요!</h2>
+      <p id="doneSub">오늘 1편 봤어요. 아직 볼 수 있어요.</p>
+      <div class="count-line" id="doneDots"></div>
+      <div class="big-actions">
+        <button class="btn-wide hidden" id="doneNext">다음 화 보기</button>
+          <button class="btn-wide alt hidden" id="doneRepeat">🔁 같은 화 한 번 더</button>
+          <button class="btn-wide" id="doneMore">한 편 더 볼까요?</button>
+        <button class="btn-wide alt" id="doneStop">오늘은 그만 볼래요</button>
+      </div>
+      <div class="tiny-parent" id="parentBtnDone">보호자 설정 (3초 길게 누르기)</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= LOCKED ================= -->
+<section id="screen-locked" class="screen">
+  <div class="center-wrap">
+    <div class="center-card">
+      <span class="moon">🌙</span>
+      <h2>오늘의 영상서랍은 여기까지!</h2>
+      <p id="lockedSub">내일 또 만나요 🧸</p>
+      <div class="count-line" id="lockedDots"></div>
+      <div class="big-actions">
+        <button class="btn-wide alt" id="lockedHome">영상 목록 보기</button>
+        <button class="btn-wide alt" id="lockedBonus" style="font-size:13px;color:var(--ink-soft)">🔒 보호자 · 오늘 1편 더 보기</button>
+      </div>
+      <div class="parent-pick" id="lockedPick"></div>
+      <div class="tiny-parent" id="parentBtnLocked">보호자 설정 (3초 길게 누르기)</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PARENT GATE ================= -->
+<div class="modal" id="gateModal">
+  <div class="modal-card">
+    <h3>보호자 확인</h3>
+    <p class="desc">어른만 풀 수 있는 문제예요. 계산해서 답을 적어 주세요.</p>
+    <p class="desc" id="gateAd" style="display:none;background:#FFF3E0;border-radius:10px;padding:9px 11px;color:#8A4B33;font-size:12px">이 링크는 쿠팡 파트너스 링크로, 이 링크를 통해 구매하시면 만든 사람이 수수료를 받습니다.</p>
+    <div class="qbox">
+      <div class="q" id="gateQ">36 + 27 = ?</div>
+      <div class="hint">답을 숫자로 적고 확인을 눌러 주세요</div>
+    </div>
+    <input class="answer" id="gateAnswer" type="text" inputmode="numeric" autocomplete="off" placeholder="정답">
+    <div class="panel-err" id="gateErr"></div>
+    <div class="modal-actions">
+      <button class="btn-cancel" id="gateCancel">취소</button>
+      <button class="btn-ok" id="gateOk">확인</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= PARENT PANEL ================= -->
+<div class="modal" id="parentPanel">
+  <div class="modal-card">
+    <div class="pp-head">
+      <h3>보호자 설정</h3>
+      <span class="badge-p">PARENT</span>
+      <button class="close" id="ppClose">✕</button>
+    </div>
+    <div class="pp-body">
+      <div class="pp-section">
+        <h4>📅 오늘 시청 현황</h4>
+        <p class="sub">날짜가 바뀌면 자동으로 처음부터 다시 셉니다.</p>
+        <div class="stat-row">
+          <div class="stat-big"><span id="ppWatched">0</span><small> / <span id="ppLimit">3</span>편</small></div>
+          <button class="btn-mini warn" id="ppResetToday">오늘 기록 초기화</button>
+        </div>
+      </div>
+        <div class="pp-section">
+          <h4>🏠 우리 집 이름</h4>
+          <p class="sub">아이 이름이나 집 이름을 넣으면 맨 위 제목이 바뀌어요. (예: 시둥이 → 시둥이네 영상서랍)</p>
+          <div class="add-form"><div class="row">
+            <input type="text" id="familyInput" maxlength="10" placeholder="예: 시둥이" style="flex:1;border:1.5px solid var(--line);border-radius:12px;padding:11px 12px;font-size:13.5px;font-weight:600;outline:none">
+            <button id="familySave">저장</button>
+          </div></div>
+        </div>
+        <div class="pp-section">
+          <h4>👶 우리 아이 나이</h4>
+          <p class="sub">고른 나이에 맞는 전집만 아이 화면에 보여요. (무서운 이야기는 7세 이상만)</p>
+          <div class="age-row" id="ageRow" style="margin-top:0"></div>
+        </div>
+        <div class="pp-section">
+          <h4>🎚️ 시리즈별 보이기 <span class="sub" style="margin:0" id="stCount"></span></h4>
+          <p class="sub">끈 전집은 아이 화면에서 바로 사라져요. 시청 기록은 지워지지 않고, 다시 켜면 그대로 돌아와요.</p>
+          <div class="series-toggle" id="seriesToggleList"></div>
+        </div>
+        <div class="pp-section">
+          <h4>🎧 영어 노출 시간</h4>
+          <p class="sub">영어 정주행 영상이 실제로 재생된 시간만 셉니다. (흘려듣기 기록)</p>
+          <div class="stat-row">
+            <div class="stat-big" id="engToday">0분<small> 오늘</small></div>
+            <div class="sub" style="margin:0" id="engWeek"></div>
+          </div>
+          <div class="eng-bars" id="engBars"></div>
+          <div class="stat-row" style="margin-top:12px">
+            <span class="sub" style="margin:0;flex:1" id="engProg"></span>
+            <button class="btn-mini warn" id="ppResetProg">정주행 기록 초기화</button>
+          </div>
+        </div>
+
+
+      <div class="pp-section">
+        <h4>🎚️ 하루에 볼 수 있는 편수</h4>
+        <p class="sub">1편부터 10편까지 정할 수 있어요. 지금 정한 편수는 오늘 바로 적용됩니다.</p>
+        <div class="stat-row">
+          <div class="stepper">
+            <button id="limitMinus" aria-label="줄이기">−</button>
+            <div class="val" id="limitVal">3</div>
+            <button id="limitPlus" aria-label="늘리기">+</button>
+          </div>
+          <span class="sub" style="margin:0">편 / 하루</span>
+        </div>
+      </div>
+        <div class="pp-section">
+          <h4>⏱️ 한 편 최대 시청 시간</h4>
+          <p class="sub">긴 모음 영상(페파피그·까이유 공식 영상은 30분~2시간)도 이 시간이 되면 한 편으로 끝나요.</p>
+          <div class="stat-row">
+            <div class="stepper">
+              <button id="capMinus" aria-label="줄이기">−</button>
+              <div class="val" id="capVal">25</div>
+              <button id="capPlus" aria-label="늘리기">+</button>
+            </div>
+            <span class="sub" style="margin:0">분 / 한 편</span>
+          </div>
+        </div>
+
+
+      <div class="pp-section">
+        <h4>➕ 영상 추가</h4>
+        <p class="sub">유튜브 주소를 붙여 넣으면 목록에 추가돼요. (예: https://youtu.be/영상ID)</p>
+        <div class="add-form">
+          <input type="text" id="addUrl" placeholder="유튜브 링크 또는 영상 ID">
+          <input type="text" id="addTitle" placeholder="제목 (비워 두면 '새 영상')">
+          <div class="row">
+            <select id="addCat">
+              <option value="영어">영어</option>
+              <option value="한글">한글</option>
+              <option value="한자">한자</option>
+              <option value="창작">창작동화</option>
+              <option value="지식">지식그림책</option>
+              <option value="전래명작">전래·명작</option>
+              <option value="인성생활">인성·생활</option>
+              <option value="종이접기">미술</option>
+            </select>
+            <button id="addBtn">추가</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="pp-section">
+        <h4>🗂️ 영상 관리 <span class="sub" style="margin:0" id="vlistCount"></span></h4>
+        <p class="sub">숨기면 목록에서만 빠지고 삭제하면 완전히 지워져요.</p>
+        <div class="list-tools">
+          <input type="text" id="vSearch" placeholder="제목·시리즈로 찾기">
+        </div>
+        <div class="vlist" id="vlist"></div>
+      </div>
+
+      <div class="pp-section">
+        <h4>💾 백업 · 복원</h4>
+        <p class="sub">목록과 설정을 파일로 저장하거나 불러올 수 있어요.</p>
+        <div class="backup-row">
+          <button id="btnExport">JSON 내보내기</button>
+          <button id="btnImport">JSON 불러오기</button>
+          <button id="btnRestore" class="warn" style="color:#C1472F">기본 목록 복원</button>
+        </div>
+        <input type="file" id="importFile" accept="application/json,.json" class="hidden">
+      </div>
+
+      <div class="pp-section">
+        <h4>📸 이번 주 기록 카드</h4>
+        <p class="sub">이번 주 영어 시간과 정주행 진도를 인스타 스토리 크기 이미지로 만들어요.</p>
+        <button class="btn-mini" id="btnCard" style="width:100%;padding:13px;background:var(--plum);color:#fff">📸 기록 카드 만들기</button>
+        <img id="cardPreview" alt="" style="display:none;width:100%;margin-top:10px;border-radius:14px;border:1px solid var(--line)">
+      </div>
+
+      <div class="pp-section">
+        <h4>🛒 엄마를 위한 추천</h4>
+        <p class="sub" style="background:#FFF3E0;border-radius:10px;padding:9px 11px;color:#8A4B33">이 링크를 통해 구매하시면 만든 사람이 쿠팡 파트너스 수수료를 받습니다. (이 안내는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.)</p>
+        <p class="sub">영상과 이어지는 책·교구만 골랐어요. 아이 화면에는 보이지 않아요.</p>
+        <div class="shop-list" id="shopList"></div>
+      </div>
+
+      <div class="pp-foot">우리 집에서 쓰려고 만든 영상서랍 · 인스타 @si_dung2_twins<br>이 앱은 서버 없이 이 브라우저에만 저장돼요.<br>다른 기기로 옮길 때는 JSON 내보내기를 사용해 주세요.</div>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="welcomeModal">
+  <div class="modal-card" style="max-width:440px">
+    <h3>🧸 처음 오셨네요!</h3>
+    <p class="desc">우리 아이에게 맞게 3가지만 정해 주세요. 나중에 보호자 설정에서 언제든 바꿀 수 있어요.</p>
+    <div class="wz"><div class="wz-t">① 아이 이름 <span>(안 써도 돼요)</span></div>
+      <input type="text" id="wzName" maxlength="10" placeholder="예: 시둥이" class="answer" style="font-size:16px;text-align:left"></div>
+    <div class="wz"><div class="wz-t">② 아이 나이</div><div class="age-row" id="wzAge" style="margin-top:0"></div></div>
+    <div class="wz"><div class="wz-t">③ 하루에 볼 편수</div>
+      <div class="stepper" style="display:inline-flex"><button id="wzMinus">−</button><div class="val" id="wzLimit">3</div><button id="wzPlus">+</button></div></div>
+    <p class="desc" style="margin:14px 0 0;font-size:12px">🔒 보호자 설정은 오른쪽 위 <b>보호자</b> 버튼을 <b>3초 길게</b> 누르면 열려요.</p>
+    <div class="modal-actions">
+      <button class="btn-cancel" id="wzSkip">나중에</button>
+      <button class="btn-ok" id="wzGo">시작하기</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="lastModal">
+  <div class="modal-card cute">
+    <span class="cute-emoji">⏰</span>
+    <h3>이제 마지막 1편이에요!</h3>
+    <p class="desc">이 영상이 끝나면 오늘의 서랍이 닫혀요 🧸<br>다 보고 나면 내일 또 만나요.</p>
+    <div class="modal-actions">
+      <button class="btn-ok" id="lastGo">마지막 편 볼래요 ▶</button>
+      <button class="btn-cancel" id="lastLater">조금 있다가 볼래요</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="endModal">
+  <div class="modal-card cute">
+    <span class="cute-emoji">🌙</span>
+    <h3>오늘의 영상서랍은 여기까지!</h3>
+    <p class="desc" id="endSub">내일 또 만나요 🧸</p>
+    <div class="modal-actions">
+      <button class="btn-ok" id="endOk">내일 또 만날래요</button>
+      <button class="btn-cancel" id="endParent">🔒 보호자 · 오늘 1편 더 보기</button>
+    </div>
+  </div>
+</div>
+
+<div class="lp-ring" id="lpRing"><span>보호자 설정 여는 중…</span><div class="bar"><i id="lpBar"></i></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============================================================
+   그림책 놀이터 — 아이용 유튜브 큐레이션 웹앱
+   서버 없음 · localStorage 저장 · 추천 알고리즘 차단
+   ============================================================ */
+const VIDEOS = [{"id":"5mmtqwTMqFg","t":"한글용사 아이야 27-28화 모아보기","s":"한글용사 아이야","c":"한글","d":"22:27"},{"id":"EmGlUze_cKo","t":"한글용사 아이야 54화 번개와 무지개","s":"한글용사 아이야","c":"한글","d":"13:23"},{"id":"G0FoYv9-w68","t":"한글용사 아이야 18화 토마토","s":"한글용사 아이야","c":"한글","d":"13:35"},{"id":"IXQzH7ts-NQ","t":"한글용사 아이야 1-2화 모아보기","s":"한글용사 아이야","c":"한글","d":"24:34"},{"id":"JsWZ3S_q73E","t":"한글용사 모음 개념원리 송","s":"한글용사 아이야","c":"한글","d":"0:55"},{"id":"RUcy3TqLgs8","t":"한글용사 아이야 사랑해 / 하지 마","s":"한글용사 아이야","c":"한글","d":"25:51"},{"id":"SMatATdVRwk","t":"한글용사 아이야 9화 생일 선물","s":"한글용사 아이야","c":"한글","d":"12:42"},{"id":"Uwz5fWOoMxw","t":"한글용사 아이야 58화 공룡이 살아났다","s":"한글용사 아이야","c":"한글","d":"12:32"},{"id":"YZFQOgHMfF4","t":"한글용사 아이야 똥·콩 / 노·초","s":"한글용사 아이야","c":"한글","d":"20:30"},{"id":"aaf-hLkTZ7I","t":"한글용사 아이야 사과·사과","s":"한글용사 아이야","c":"한글","d":"21:05"},{"id":"gI3qDny14sE","t":"한글용사 아이야 3-4화 모아보기","s":"한글용사 아이야","c":"한글","d":"26:19"},{"id":"k_eCbbmXXmc","t":"한글용사 아이야 3화 어디","s":"한글용사 아이야","c":"한글","d":"15:13"},{"id":"nfhTs4xWkfg","t":"한글용사 아이야 50화 새 신","s":"한글용사 아이야","c":"한글","d":"13:27"},{"id":"sjxbhMNV97M","t":"한글용사 아이야 1화 아이야","s":"한글용사 아이야","c":"한글","d":"13:08"},{"id":"19melr6fioM","t":"한글이 야호 - 차카타파하","s":"한글이 야호","c":"한글","d":"18:25"},{"id":"1SCZLIPRpZI","t":"한글이 야호2 - 들썩들썩 꿈나라","s":"한글이 야호","c":"한글","d":"11:59"},{"id":"8OJPQV7HBNM","t":"야호의 한글공부","s":"한글이 야호","c":"한글","d":"15:52"},{"id":"DM8x6LozZNU","t":"한글이 야호 - 차차차 치치치","s":"한글이 야호","c":"한글","d":"19:28"},{"id":"E-6uZqCmEf0","t":"한글이 야호2 - 토마토","s":"한글이 야호","c":"한글","d":"14:15"},{"id":"K8nFuhhCouk","t":"야호의 한글동화 3","s":"한글이 야호","c":"한글","d":"11:17"},{"id":"KqJSDZVUJZw","t":"한글이 야호2 - 탐험 이야기","s":"한글이 야호","c":"한글","d":"10:17"},{"id":"LQHapjmCXuM","t":"한글이 야호2 - 누구야","s":"한글이 야호","c":"한글","d":"12:50"},{"id":"QvZ4mxo8R5w","t":"한글이 야호 - 아이","s":"한글이 야호","c":"한글","d":"18:51"},{"id":"igOhRU47ZbE","t":"한글이 야호2 - 고기","s":"한글이 야호","c":"한글","d":"13:32"},{"id":"uZljgamYd34","t":"야호의 한글공부 2","s":"한글이 야호","c":"한글","d":"8:34"},{"id":"vfxbTi61nwA","t":"야호의 한글동화 1","s":"한글이 야호","c":"한글","d":"13:19"},{"id":"xDHwwgTq4hw","t":"한글이 야호2 - 마녀 가","s":"한글이 야호","c":"한글","d":"14:27"},{"id":"y6R9CJxLthQ","t":"야호의 한글동화 2","s":"한글이 야호","c":"한글","d":"13:17"},{"id":"4lu1ZDo6AZo","t":"한글떼 공부방 ㅡ편","s":"한글떼","c":"한글","d":"3:11"},{"id":"5LDNvkpZNXY","t":"한글떼 공부방 시옷편","s":"한글떼","c":"한글","d":"2:03"},{"id":"8EhGhI-SRrU","t":"한글떼 공부방 ㅓ편","s":"한글떼","c":"한글","d":"3:11"},{"id":"92TZ8FrXEYs","t":"한글떼 공부방 ㅣ편","s":"한글떼","c":"한글","d":"3:11"},{"id":"F0RwMmJjcVQ","t":"한글떼 시즌1 14화 히읗","s":"한글떼","c":"한글","d":"9:30"},{"id":"nbtDE0tKBic","t":"한글떼 시즌1 오프닝","s":"한글떼","c":"한글","d":"1:53"},{"id":"xJcHIY6Na0c","t":"한글떼 공부방 ㅏ편","s":"한글떼","c":"한글","d":"3:11"},{"id":"xxcyfaVBWik","t":"한글떼 공부방 ㅗ편","s":"한글떼","c":"한글","d":"3:11"},{"id":"8TXGYTjaSSQ","t":"4분 안에 받침 떼기","s":"한글송","c":"한글","d":"3:52"},{"id":"BNxNWZkdflY","t":"KBS TV유치원 가~하 한글공부","s":"한글송","c":"한글","d":"31:55"},{"id":"D88RnebM6oA","t":"쌍자음 모아보기","s":"한글송","c":"한글","d":"3:42"},{"id":"J1qJ2mdZVCs","t":"받침 글자 100점 비법","s":"한글송","c":"한글","d":"3:18"},{"id":"JiYxXr7RHes","t":"복잡한 모음 모아보기","s":"한글송","c":"한글","d":"7:03"},{"id":"55uEzdZ8kx4","t":"엉덩이 별에서 온 친구","s":"안녕마음아","c":"창작","d":"5:31"},{"id":"NC5RdWL1qpk","t":"난 오줌 안 쌌어","s":"안녕마음아","c":"창작","d":"6:47"},{"id":"7EpHdiXX69g","t":"엄마 엉덩이를 찾아라","s":"춤추는포포","c":"창작","d":"2:46"},{"id":"SzmRDghZVtE","t":"하나 둘, 그리고 셋","s":"춤추는포포","c":"창작","d":"3:37"},{"id":"0rbp2exfzJ8","t":"엉뚱한 문방구","s":"창작 그림책","c":"창작","d":"8:37"},{"id":"4DkhmJQEKTY","t":"오지 마! 월요일","s":"창작 그림책","c":"창작","d":"4:19"},{"id":"ALBR3TzgcmQ","t":"엄마 오기 100초 전","s":"창작 그림책","c":"창작","d":"7:09"},{"id":"Gbx3zlOj7Ck","t":"코딱지 닌자","s":"창작 그림책","c":"창작","d":"8:06"},{"id":"SwK44lIjq0c","t":"커져라! 짜증 방망이","s":"그림책 심쿵","c":"창작","d":"7:46"},{"id":"hg7om7uPSlA","t":"떡갈나무 집에 사는 심술쟁이 생쥐","s":"창작 그림책","c":"창작","d":"8:58"},{"id":"0DOxR_QB8ww","t":"목이 긴 기린","s":"자연관찰","c":"지식","d":"6:59"},{"id":"15lpin-iDjg","t":"원숭이","s":"자연관찰","c":"지식","d":"3:38"},{"id":"4bYRBuPNKY0","t":"동물의 집","s":"자연관찰","c":"지식","d":"6:17"},{"id":"4mOtqjOPTNg","t":"양","s":"자연관찰","c":"지식","d":"3:23"},{"id":"624imBwaX6o","t":"팔랑팔랑 나비","s":"자연관찰","c":"지식","d":"6:56"},{"id":"8jdgfGX_hxA","t":"겨울잠 자는 동물친구","s":"자연관찰","c":"지식","d":"6:16"},{"id":"92uvrpgJ3uA","t":"오리","s":"자연관찰","c":"지식","d":"5:32"},{"id":"9c1qsV6uKwg","t":"곰","s":"자연관찰","c":"지식","d":"5:34"},{"id":"Ewa4Rxvzk8A","t":"가을 동물 곤충 모음","s":"자연관찰","c":"지식","d":"15:31"},{"id":"Ln-r51PMO6Y","t":"겨울잠에서 깨어난 개구리","s":"자연관찰","c":"지식","d":"4:04"},{"id":"PKdQ_ZjAbFU","t":"개굴개굴 개구리","s":"자연관찰","c":"지식","d":"8:10"},{"id":"RHB5UJ9DAXQ","t":"까꿍! 동물친구","s":"자연관찰","c":"지식","d":"12:01"},{"id":"V429FMPBrDU","t":"이구아나와 카멜레온","s":"자연관찰","c":"지식","d":"6:27"},{"id":"ZWcD4vt1mrM","t":"고슴도치","s":"자연관찰","c":"지식","d":"3:35"},{"id":"jqjLFlcfVBE","t":"늪지대에 사는 악어","s":"자연관찰","c":"지식","d":"8:37"},{"id":"mgAYLOZ8IgU","t":"사자","s":"자연관찰","c":"지식","d":"4:28"},{"id":"onu-NrtbqIA","t":"코끼리 vs 코뿔소","s":"자연관찰","c":"지식","d":"8:15"},{"id":"uTDRcTVgfPI","t":"산골짝의 다람쥐","s":"자연관찰","c":"지식","d":"6:25"},{"id":"uisjsGe4nGE","t":"에그박사의 동물 도감","s":"자연관찰","c":"지식","d":"9:41"},{"id":"vxkgEEWADeI","t":"거북이","s":"자연관찰","c":"지식","d":"7:01"},{"id":"FSyV0H68f18","t":"우리는 자석경찰","s":"내 친구 과학공룡","c":"지식","d":"1:24"},{"id":"P2PmOFix5g8","t":"송이가 꿀꺽! (밥 먹으면 어디로 갈까)","s":"내 친구 과학공룡","c":"지식","d":"6:19"},{"id":"VS9KTnOtX6c","t":"콩콩! 과학놀이터 - 둥둥, 이 소리 들려?","s":"내 친구 과학공룡","c":"지식","d":"3:36"},{"id":"-K-uDfVUlI4","t":"팅글탱글 숫자송","s":"내 친구 수학공룡","c":"지식","d":"1:36"},{"id":"5lzi-UBUDBo","t":"와뚜와리 숨바꼭질 (위치)","s":"내 친구 수학공룡","c":"지식","d":"1:50"},{"id":"9ChF-MH28AU","t":"애애앵 모기다! (빼기)","s":"내 친구 수학공룡","c":"지식","d":"5:38"},{"id":"FDUr__tnsHc","t":"신비한 택배 상자","s":"내 친구 수학공룡","c":"지식","d":"5:22"},{"id":"FennJYE9mgE","t":"요이요이 도형송","s":"내 친구 수학공룡","c":"지식","d":"1:51"},{"id":"Ta_f5jFghQA","t":"수학공룡 주제가","s":"내 친구 수학공룡","c":"지식","d":"1:47"},{"id":"UCMedmmxhts","t":"하나도 없어! (숫자 0)","s":"내 친구 수학공룡","c":"지식","d":"5:36"},{"id":"ipWOOMn0QA4","t":"손가락 도깨비 놀이","s":"내 친구 수학공룡","c":"지식","d":"4:02"},{"id":"21-nCxru-N8","t":"우리가 어디서 왔게? (생산과 유통)","s":"내 친구 사회공룡","c":"지식","d":"5:45"},{"id":"JL159Wx1jt8","t":"규칙을 지켜요","s":"내 친구 사회공룡","c":"지식","d":"6:33"},{"id":"KUFXQoP07NA","t":"우리는 가족이야","s":"내 친구 사회공룡","c":"지식","d":"1:24"},{"id":"Yjxkuy0vJa4","t":"도와줘, 키키! (생명과 환경)","s":"내 친구 사회공룡","c":"지식","d":"6:29"},{"id":"nIFzM66OV6E","t":"자전거 사주세요 (경제·소비)","s":"내 친구 사회공룡","c":"지식","d":"9:01"},{"id":"vbe9zynhKkM","t":"달라서 참 좋아! (차이와 존중)","s":"내 친구 사회공룡","c":"지식","d":"6:35"},{"id":"wMZXccHGQhk","t":"멋진 선물을 살 거야 (가격)","s":"내 친구 사회공룡","c":"지식","d":"8:37"},{"id":"0bUxI2aHgWg","t":"이집트에서 만난 수상한 친구","s":"GOGO 세계아이","c":"지식","d":"12:05"},{"id":"ImSXKfbX7yc","t":"영국 - 코기를 찾아라","s":"GOGO 세계아이","c":"지식","d":"1:06"},{"id":"vnHIjTEMM_4","t":"두근두근 파리","s":"GOGO 세계아이","c":"지식","d":"8:46"},{"id":"6lQ9pLQ5K-E","t":"소가 된 게으름뱅이","s":"이야기꽃할망","c":"전래명작","d":"12:10"},{"id":"7XstvDPs1us","t":"혹부리 영감","s":"이야기꽃할망","c":"전래명작","d":"9:20"},{"id":"DnMGZpjHWT0","t":"저승에 있는 곳간","s":"이야기꽃할망","c":"전래명작","d":"10:14"},{"id":"XLNDfq5RUAc","t":"빨간 부채 파란 부채","s":"이야기꽃할망","c":"전래명작","d":"6:10"},{"id":"Y_NelAq016w","t":"토끼와 자라","s":"이야기꽃할망","c":"전래명작","d":"9:17"},{"id":"wv87s23Ur88","t":"호랑이 뱃속 구경","s":"이야기꽃할망","c":"전래명작","d":"8:48"},{"id":"3b88Xv7RVUk","t":"오즈의 마법사","s":"세계·전래 명작","c":"전래명작","d":"13:03"},{"id":"3lnCe-c9cOs","t":"콩쥐팥쥐","s":"세계·전래 명작","c":"전래명작","d":"7:47"},{"id":"7DhWm4G4ev8","t":"돌멩이 수프","s":"이야기 마법사","c":"전래명작","d":"9:47"},{"id":"A-ssX7q87bc","t":"노루가 된 동생","s":"세계·전래 명작","c":"전래명작","d":"11:55"},{"id":"Bhb5DovdzvA","t":"청개구리","s":"세계·전래 명작","c":"전래명작","d":"3:15"},{"id":"Do2pgiDm0Ug","t":"바들바들 오싹오싹","s":"세계·전래 명작","c":"전래명작","d":"7:26"},{"id":"H7WVVEwWqkA","t":"걸리버 여행기","s":"세계·전래 명작","c":"전래명작","d":"10:56"},{"id":"HcveUfOeoqk","t":"커다란 순무","s":"이야기 마법사","c":"전래명작","d":"6:10"},{"id":"fdVXp_vacQA","t":"백설공주","s":"이야기 마법사","c":"전래명작","d":"12:43","n":1},{"id":"H3FuECAEya8","t":"헨젤과 그레텔","s":"이야기 마법사","c":"전래명작","d":"13:00","n":1},{"id":"ghIOGoqFtEs","t":"빨간 모자","s":"이야기 마법사","c":"전래명작","d":"11:19","n":1},{"id":"PH1MEmawJnw","t":"잠자는 숲속의 공주","s":"이야기 마법사","c":"전래명작","d":"11:00","n":1},{"id":"c4icCS3xe1M","t":"용감한 꼬마 재봉사","s":"이야기 마법사","c":"전래명작","d":"15:14","n":1},{"id":"RtSzC4x4UBA","t":"피터와 늑대","s":"이야기 마법사","c":"전래명작","d":"12:08","n":1},{"id":"DnfjImSGZxw","t":"성냥팔이 소녀","s":"이야기 마법사","c":"전래명작","d":"8:49","n":1},{"id":"_ESttTdHa7M","t":"거인의 정원","s":"이야기 마법사","c":"전래명작","d":"9:55","n":1},{"id":"KSDcYGVQdFs","t":"거미 아난시와 여섯 아들","s":"이야기 마법사","c":"전래명작","d":"8:25","n":1},{"id":"GcWhaL4yvjE","t":"호두까기 인형 (미리보기)","s":"이야기 마법사","c":"전래명작","d":"9:09","n":1},{"id":"9Po20dwzeT4","t":"신데렐라","s":"그림책 뿡뿡뿡 세계명작","c":"전래명작","d":"6:35","n":1},{"id":"GD1Z3fTjXok","t":"헨젤과 그레텔","s":"그림책 뿡뿡뿡 세계명작","c":"전래명작","d":"6:44","n":1},{"id":"jDh3fAhRDEU","t":"미운 아기 오리","s":"그림책 뿡뿡뿡 세계명작","c":"전래명작","d":"5:44","n":1},{"id":"bWJXKiggloM","t":"잠자는 숲속의 공주","s":"그림책 뿡뿡뿡 세계명작","c":"전래명작","d":"6:46","n":1},{"id":"tLVGPgHPumc","t":"라푼첼","s":"그림책 뿡뿡뿡 세계명작","c":"전래명작","d":"5:16","n":1},{"id":"ITgON9z3Ugg","t":"브레멘 음악대","s":"그림책 뿡뿡뿡 세계명작","c":"전래명작","d":"5:03","n":1},{"id":"lDTsLllDUaQ","t":"성냥팔이 소녀","s":"그림책 뿡뿡뿡 세계명작","c":"전래명작","d":"5:23","n":1},{"id":"Rgqp0lkp9_4","t":"벌거벗은 임금님","s":"그림책 뿡뿡뿡 세계명작","c":"전래명작","d":"6:49","n":1},{"id":"Uoq3FfqP5sI","t":"생강 과자 아이","s":"그림책 뿡뿡뿡 세계명작","c":"전래명작","d":"4:07","n":1},{"id":"v3FT6phVBgk","t":"돌멩이 수프","s":"그림책 뿡뿡뿡 세계명작","c":"전래명작","d":"5:54","n":1},{"id":"CfIvblmQ8ok","t":"오즈의 마법사","s":"그림책 뿡뿡뿡 세계명작","c":"전래명작","d":"9:50","n":1},{"id":"xJTZBv5u7AY","t":"알라딘의 요술램프","s":"그림책 뿡뿡뿡 세계명작","c":"전래명작","d":"8:33","n":1},{"id":"6CQGAaBpe6A","t":"호두까기 인형","s":"그림책 뿡뿡뿡 세계명작","c":"전래명작","d":"5:43","n":1},{"id":"QNdhaAUn9h8","t":"장난감 병정","s":"그림책 뿡뿡뿡 세계명작","c":"전래명작","d":"7:24","n":1},{"id":"BD-exl3aGZ8","t":"거인의 정원","s":"그림책 뿡뿡뿡 세계명작","c":"전래명작","d":"6:30","n":1},{"id":"2g8-UF9ZGRA","t":"황금 거위","s":"그림책 뿡뿡뿡 세계명작","c":"전래명작","d":"7:48","n":1},{"id":"5F6_S0hYgh0","t":"완두콩 다섯 알","s":"그림책 뿡뿡뿡 세계명작","c":"전래명작","d":"7:07","n":1},{"id":"4EHOVDxmZzM","t":"톰팃톳","s":"그림책 뿡뿡뿡 세계명작","c":"전래명작","d":"5:54","n":1},{"id":"TaBWgEcdrsA","t":"복숭아 동자","s":"그림책 뿡뿡뿡 세계명작","c":"전래명작","d":"7:10","n":1},{"id":"uEX3YYesRoo","t":"망고나무와 젊은이","s":"그림책 뿡뿡뿡 세계명작","c":"전래명작","d":"6:39","n":1},{"id":"uor_KMhJrFQ","t":"핀과 쿠클린","s":"그림책 뿡뿡뿡 세계명작","c":"전래명작","d":"6:19","n":1},{"id":"5nuEpnWTUeo","t":"해의 동쪽 달의 서쪽","s":"그림책 뿡뿡뿡 세계명작","c":"전래명작","d":"9:23","n":1},{"id":"J9sSYM4EP94","t":"젊어지는 샘물","s":"세계·전래 명작","c":"전래명작","d":"4:10"},{"id":"KHtOneBl2CM","t":"재주꾼 오 형제","s":"세계·전래 명작","c":"전래명작","d":"6:57"},{"id":"ovfeTYEPAoo","t":"미녀와 야수","s":"세계·전래 명작","c":"전래명작","d":"13:00"},{"id":"0aIKuTSodF0","t":"생활습관동화 모음","s":"인성동화","c":"인성생활","d":"19:43"},{"id":"JXF-7jz2P_U","t":"이제 그만","s":"인성동화","c":"인성생활","d":"4:09"},{"id":"PjH2iWOtZo4","t":"밥 안 먹고 돌아다니는 아이 (똥기차 이야기)","s":"유기농동화 생활습관","c":"인성생활","d":"6:20"},{"id":"QClhA4MT8Ms","t":"싫어! 안 해! (바른 말 습관)","s":"유기농동화 생활습관","c":"인성생활","d":"8:00"},{"id":"TnzmxJBS5mo","t":"빨간 휴지 줄까? 파란 휴지 줄까?","s":"인성동화","c":"인성생활","d":"11:02"},{"id":"a95Mno0OlbY","t":"예쁘게 말해요","s":"인성동화","c":"인성생활","d":"4:40"},{"id":"apekRN6Thvo","t":"처음 혼자서 책 빌린 날","s":"아이 마음 그림책","c":"인성생활","d":"7:15","e":9},{"id":"dQkPcu3fuD0","t":"미운 말 도둑","s":"인성동화","c":"인성생활","d":"4:52"},{"id":"e5PSc8rM7xg","t":"포니오의 진실","s":"인성동화","c":"인성생활","d":"7:46"},{"id":"hV-lyeNmHWg","t":"무찌르자 충치균","s":"그림책 심쿵","c":"인성생활","d":"6:41"},{"id":"qrpt4YCN8Lw","t":"인성동화 1~3화 연속보기","s":"인성동화","c":"인성생활","d":"18:16"},{"id":"rh2SiL_vcTI","t":"비켜, 내 자리야","s":"그림책 심쿵","c":"인성생활","d":"7:04"},{"id":"0MOFRsfRWeI","t":"도전할걸 그랬어","s":"그림책 심쿵","c":"인성생활","d":"4:51"},{"id":"bosk5mDClkM","t":"나 화났어","s":"감정·회복탄력성","c":"인성생활","d":"7:35"},{"id":"bX0DxlYOgyg","t":"실수해도 괜찮아! 회복탄력성 이야기","s":"감정·회복탄력성","c":"인성생활","d":"5:35"},{"id":"daMCOsAg2OE","t":"처음 혼자서 잠자는 날","s":"아이 마음 그림책","c":"인성생활","d":"6:25","n":1,"e":1},{"id":"pFLLAnmYsbo","t":"처음 혼자서 옷 입는 날","s":"아이 마음 그림책","c":"인성생활","d":"5:54","n":1,"e":2},{"id":"ynhITyYxL6E","t":"처음 혼자서 심부름하는 날","s":"아이 마음 그림책","c":"인성생활","d":"6:34","n":1,"e":3},{"id":"6C8X6V1eV5k","t":"처음 혼자서 목욕하는 날","s":"아이 마음 그림책","c":"인성생활","d":"6:33","n":1,"e":4},{"id":"qD3sk6gZXUA","t":"처음 혼자서 밥 먹는 날","s":"아이 마음 그림책","c":"인성생활","d":"6:41","n":1,"e":5},{"id":"tkWbyzRggKk","t":"처음 혼자서 친구 사귀는 날","s":"아이 마음 그림책","c":"인성생활","d":"7:27","n":1,"e":7},{"id":"wCQjxBeOSDE","t":"처음 혼자서 안전 규칙 지킨 날","s":"아이 마음 그림책","c":"인성생활","d":"5:12","n":1,"e":8},{"id":"RlXD26thcDY","t":"처음 혼자서 방 정리한 날","s":"아이 마음 그림책","c":"인성생활","d":"6:17","n":1,"e":10},{"id":"oj_3ykNEBmc","t":"야채 싫어! 편식 습관 동화","s":"유기농동화 생활습관","c":"인성생활","d":"8:48","n":1},{"id":"PQm8h5V-2vc","t":"밥 먹을 때 스마트폰만 보던 아이","s":"유기농동화 생활습관","c":"인성생활","d":"8:09","n":1},{"id":"xEHhUwKAacI","t":"간식만 먹으면? 배 속 밥시계가 멈췄어요","s":"유기농동화 생활습관","c":"인성생활","d":"9:46","n":1},{"id":"0_3J_9lHZMw","t":"꿈나라 놀이공원 (수면 동화)","s":"유기농동화 생활습관","c":"인성생활","d":"8:53","n":1},{"id":"piaKarNEApw","t":"머리 위 배터리가 텅 비었어! (잠자리 동화)","s":"유기농동화 생활습관","c":"인성생활","d":"4:41","n":1},{"id":"u8LTqziarY4","t":"씻기 싫어! 내 색깔이 도망갔어","s":"유기농동화 생활습관","c":"인성생활","d":"8:37","n":1},{"id":"Mxzx7uoFbPE","t":"장난감 스스로 정리하기","s":"유기농동화 생활습관","c":"인성생활","d":"3:16","n":1},{"id":"bQt9sl9r2LM","t":"엄마, 나 안 갈래! (어린이집 적응)","s":"유기농동화 생활습관","c":"인성생활","d":"9:14","n":1},{"id":"JY6H_9yfmjI","t":"병원 절대 안 가! (감기 동화 1)","s":"유기농동화 생활습관","c":"인성생활","d":"9:46","n":1},{"id":"OXzf06_NOx8","t":"약 먹기 싫어! (감기 동화 2)","s":"유기농동화 생활습관","c":"인성생활","d":"8:32","n":1},{"id":"A-AcRxuXNh4","t":"친구에게 화를 냈더니 가시가 돋았어요","s":"유기농동화 생활습관","c":"인성생활","d":"5:12","n":1},{"id":"faCudXOdxUQ","t":"소리부터 지르는 아이 (감정 동화)","s":"유기농동화 생활습관","c":"인성생활","d":"8:05","n":1},{"id":"R2lDOLx9fOg","t":"스스로 폰을 끄게 되는 그림책","s":"유기농동화 생활습관","c":"인성생활","d":"5:52","n":1},{"id":"t4WDGQ21diI","t":"그까짓 주사 따위","s":"안녕마음아","c":"창작","d":"3:21","n":1},{"id":"G5ccGXAWxDI","t":"한자카드가 뿌려진 지구에 도착하라!","s":"마법천자문 유아한자","c":"한자","d":"4:13","n":1,"e":1},{"id":"arIpzt8eEa0","t":"미션! 한자카드의 봉인을 풀어라 1","s":"마법천자문 유아한자","c":"한자","d":"5:47","n":1,"e":2},{"id":"l-O3hZvt_Io","t":"인형이 된 오공 태권 도장을 가다!","s":"마법천자문 유아한자","c":"한자","d":"6:19","n":1,"e":3},{"id":"UBQk9cJDnBQ","t":"한자카드의 봉인을 풀어라 2","s":"마법천자문 유아한자","c":"한자","d":"6:37","n":1,"e":4},{"id":"LIO4WktAaXg","t":"장난감을 정리해요!","s":"마법천자문 유아한자","c":"한자","d":"4:47","n":1,"e":5},{"id":"mhoK143koxU","t":"미션! 한자카드의 봉인을 풀어라 3","s":"마법천자문 유아한자","c":"한자","d":"5:07","n":1,"e":6},{"id":"dMXSvK6H2c8","t":"유치원 소풍을 갔어요!","s":"마법천자문 유아한자","c":"한자","d":"5:32","n":1,"e":7},{"id":"kDeLCtxVUvE","t":"미션! 한자카드의 봉인을 풀어라 4","s":"마법천자문 유아한자","c":"한자","d":"5:00","n":1,"e":8},{"id":"0nEmWqXBXBE","t":"오공이와 목욕을 했어요!","s":"마법천자문 유아한자","c":"한자","d":"4:49","n":1,"e":9},{"id":"6Uq3Os59IFg","t":"미션! 한자카드의 봉인을 풀어라 5","s":"마법천자문 유아한자","c":"한자","d":"5:00","n":1,"e":10},{"id":"2PpRx4iV60c","t":"생일을 맞이한 시후!","s":"마법천자문 유아한자","c":"한자","d":"4:24","n":1,"e":11},{"id":"34CE9OxNg4c","t":"미션! 한자카드의 봉인을 풀어라 6","s":"마법천자문 유아한자","c":"한자","d":"5:26","n":1,"e":12},{"id":"GbKn6WiOrPM","t":"내 얼굴을 그렸어요!","s":"마법천자문 유아한자","c":"한자","d":"4:11","n":1,"e":13},{"id":"0UfVP14eYW4","t":"미션! 한자카드의 봉인을 풀어라 7","s":"마법천자문 유아한자","c":"한자","d":"4:15","n":1,"e":14},{"id":"A_K75lNcgh0","t":"할아버지가 우리집에 놀러 오셨어요!","s":"마법천자문 유아한자","c":"한자","d":"4:12","n":1,"e":15},{"id":"Ri3_xdbAjn4","t":"미션! 한자카드의 봉인을 풀어라 8","s":"마법천자문 유아한자","c":"한자","d":"4:30","n":1,"e":16},{"id":"vv8cBvjF_Ys","t":"유치원 텃밭을 가꿔요!","s":"마법천자문 유아한자","c":"한자","d":"4:13","n":1,"e":17},{"id":"r0Z2U2LNIJA","t":"일월(日月)","s":"천하무적 한자 900","c":"한자","d":"5:15","n":1,"e":1},{"id":"mtw4rQSvPhU","t":"어패(魚貝)","s":"천하무적 한자 900","c":"한자","d":"4:48","n":1,"e":6},{"id":"qz839UvutG0","t":"견양(犬羊)","s":"천하무적 한자 900","c":"한자","d":"5:11","n":1,"e":7},{"id":"koosz7nQCBQ","t":"풍우(風雨)","s":"천하무적 한자 900","c":"한자","d":"5:11","n":1,"e":9},{"id":"b_A8PRCEaPM","t":"수족(手足)","s":"천하무적 한자 900","c":"한자","d":"5:01","n":1,"e":10},{"id":"DruXldpsbC8","t":"부모(父母)","s":"천하무적 한자 900","c":"한자","d":"4:56","n":1,"e":11},{"id":"s9ceOagKeBo","t":"강약(強弱)","s":"천하무적 한자 900","c":"한자","d":"5:03","n":1,"e":14},{"id":"dcmTzrvMBmI","t":"개폐(開閉)","s":"천하무적 한자 900","c":"한자","d":"4:53","n":1,"e":15},{"id":"veVr8yNV8oM","t":"군신(君臣)","s":"천하무적 한자 900","c":"한자","d":"6:03","n":1,"e":17},{"id":"SKq2fJuOyRM","t":"거래(去來)","s":"천하무적 한자 900","c":"한자","d":"5:55","n":1,"e":18},{"id":"RLEv_PXkAY4","t":"작금(昨今)","s":"천하무적 한자 900","c":"한자","d":"5:36","n":1,"e":23},{"id":"_MnOGYuqtYU","t":"자기(自己)","s":"천하무적 한자 900","c":"한자","d":"5:46","n":1,"e":24},{"id":"rsB7JW0lZd8","t":"단적(丹赤)","s":"천하무적 한자 900","c":"한자","d":"5:13","n":1,"e":28},{"id":"TBv39mKlvCM","t":"청록(靑綠)","s":"천하무적 한자 900","c":"한자","d":"5:13","n":1,"e":29},{"id":"GscCRAWEJ_o","t":"아동(兒童)","s":"천하무적 한자 900","c":"한자","d":"4:59","n":1,"e":32},{"id":"9j3cnYpEuCI","t":"수정","s":"천하무적 한자 900","c":"한자","d":"5:09","n":1,"e":33},{"id":"RE_0s6_MolM","t":"조오","s":"천하무적 한자 900","c":"한자","d":"5:11","n":1,"e":34},{"id":"Ee-GXAqU3BY","t":"한랭(寒冷)","s":"천하무적 한자 900","c":"한자","d":"4:59","n":1,"e":36},{"id":"4oUk85OJH5g","t":"온난(溫暖)","s":"천하무적 한자 900","c":"한자","d":"5:21","n":1,"e":37},{"id":"5kkJRkUyzdo","t":"길흉(吉凶)","s":"천하무적 한자 900","c":"한자","d":"5:33","n":1,"e":38},{"id":"jizboryK1TU","t":"도시(都市)","s":"천하무적 한자 900","c":"한자","d":"4:45","n":1,"e":39},{"id":"Fk0NI7BKP58","t":"흑백(黑白)","s":"천하무적 한자 900","c":"한자","d":"5:09","n":1,"e":44},{"id":"Js1MUtdL--8","t":"만조","s":"천하무적 한자 900","c":"한자","d":"5:40","n":1,"e":45},{"id":"F2lkxtP_JW0","t":"유무(有無)","s":"천하무적 한자 900","c":"한자","d":"4:54","n":1,"e":47},{"id":"1u06mMkvcYA","t":"상하(上下)","s":"천하무적 한자 900","c":"한자","d":"4:34","n":1,"e":48},{"id":"2VHE4jin8WY","t":"좌우(左右)","s":"천하무적 한자 900","c":"한자","d":"4:51","n":1,"e":49},{"id":"7Uzm4mKkCkQ","t":"전후(前後)","s":"천하무적 한자 900","c":"한자","d":"4:56","n":1,"e":50},{"id":"8w7NSHg7sEU","t":"하동(夏冬)","s":"천하무적 한자 900","c":"한자","d":"5:17","n":1,"e":51},{"id":"k_csxBuNzOA","t":"선미","s":"천하무적 한자 900","c":"한자","d":"5:20","n":1,"e":52},{"id":"UBDqpI4Lt9Q","t":"사상","s":"천하무적 한자 900","c":"한자","d":"5:35","n":1,"e":56},{"id":"C-QBDloDdyw","t":"서량","s":"천하무적 한자 900","c":"한자","d":"5:23","n":1,"e":57},{"id":"lzpJgJM1Flc","t":"조석(朝夕)","s":"천하무적 한자 900","c":"한자","d":"5:01","n":1,"e":58},{"id":"WKBvBk_lR0A","t":"빈부(貧富)","s":"천하무적 한자 900","c":"한자","d":"5:27","n":1,"e":60},{"id":"KQwghyCyMZQ","t":"Rabbit","s":"메이지","c":"영어","d":"20:06","e":1,"n":1},{"id":"QFrmYWi31nE","t":"Playground","s":"메이지","c":"영어","d":"20:06","e":2,"n":1},{"id":"KY24ASF_eK0","t":"Sandcastle","s":"메이지","c":"영어","d":"20:16","e":3,"n":1},{"id":"aumU6VkPtqo","t":"Bedtime","s":"메이지","c":"영어","d":"19:59","e":4,"n":1},{"id":"uZ1VXIAy7kU","t":"Birthday","s":"메이지","c":"영어","d":"20:06","e":5,"n":1},{"id":"CF0kg1y8hoo","t":"Nest","s":"메이지","c":"영어","d":"20:06","e":6,"n":1},{"id":"xaPzcdGBc-s","t":"Sheep","s":"메이지","c":"영어","d":"20:06","e":7,"n":1},{"id":"fmASxs63Jis","t":"Stick","s":"메이지","c":"영어","d":"19:44","e":8,"n":1},{"id":"cq7WZs973GE","t":"Bath","s":"메이지","c":"영어","d":"20:00","e":9,"n":1},{"id":"av0r4Oc9muw","t":"Panda","s":"메이지","c":"영어","d":"20:06","e":10,"n":1},{"id":"6s5tVQFGuuk","t":"Follow The Leader","s":"메이지","c":"영어","d":"20:06","e":11,"n":1},{"id":"hNTd4tZz_pU","t":"Umbrella","s":"메이지","c":"영어","d":"20:06","e":12,"n":1},{"id":"_QNwq_PrJlc","t":"Feather","s":"메이지","c":"영어","d":"20:06","e":13,"n":1},{"id":"tn0zzqRX9n4","t":"Mountain","s":"메이지","c":"영어","d":"20:06","e":14,"n":1},{"id":"52nUno2IesA","t":"Farm","s":"메이지","c":"영어","d":"20:17","e":15,"n":1},{"id":"jAieOnVLIk8","t":"Train","s":"메이지","c":"영어","d":"20:16","e":16,"n":1},{"id":"A05sBuJNj24","t":"Spots","s":"메이지","c":"영어","d":"20:16","e":17,"n":1},{"id":"LGD-doIW3Ns","t":"Bat","s":"메이지","c":"영어","d":"20:16","e":18,"n":1},{"id":"16jzg-dQwDs","t":"Bus","s":"메이지","c":"영어","d":"20:16","e":19,"n":1},{"id":"hSeUWhEPVmM","t":"Rain","s":"메이지","c":"영어","d":"20:19","e":20,"n":1},{"id":"qRSTITbRzv8","t":"Fair","s":"메이지","c":"영어","d":"20:16","e":21,"n":1},{"id":"LVGCI4VSg6o","t":"Fleas","s":"메이지","c":"영어","d":"20:16","e":22,"n":1},{"id":"qzqA0Ulbsec","t":"Balloons","s":"메이지","c":"영어","d":"20:16","e":23,"n":1},{"id":"lX24wRQ1Pag","t":"Dancing","s":"메이지","c":"영어","d":"20:16","e":24,"n":1},{"id":"REga42ff4tg","t":"Harvest","s":"메이지","c":"영어","d":"20:16","e":25,"n":1},{"id":"_drjKaBj-Zk","t":"Breakfast","s":"메이지","c":"영어","d":"20:16","e":26,"n":1},{"id":"zeTMR4wRc4E","t":"Fish","s":"메이지","c":"영어","d":"20:16","e":27,"n":1},{"id":"PF_Gog_hudA","t":"Knock, Knock","s":"메이지","c":"영어","d":"20:16","e":28,"n":1},{"id":"hIZM_p85sLM","t":"Library","s":"메이지","c":"영어","d":"20:16","e":29,"n":1},{"id":"YT6jHRVfEy4","t":"Oops","s":"메이지","c":"영어","d":"20:16","e":30,"n":1},{"id":"j15S-vvZYns","t":"Snow","s":"메이지","c":"영어","d":"20:16","e":31,"n":1},{"id":"ziv8hilXToU","t":"Bike","s":"메이지","c":"영어","d":"20:16","e":32,"n":1},{"id":"Qx7RQj8e_pk","t":"Bird","s":"메이지","c":"영어","d":"20:16","e":33,"n":1},{"id":"HG1JBbYuJVc","t":"Christmas Cards","s":"메이지","c":"영어","d":"20:22","e":34,"n":1},{"id":"cGSGyB3rFqs","t":"Christmas Tree","s":"메이지","c":"영어","d":"20:17","e":35,"n":1},{"id":"u1etP-7ebhM","t":"Christmas","s":"메이지","c":"영어","d":"20:17","e":36,"n":1},{"id":"pvAvIbZZ7Lw","t":"Gingerbread","s":"메이지","c":"영어","d":"20:16","e":37,"n":1},{"id":"Uxyl2lag5Wo","t":"Boat","s":"메이지","c":"영어","d":"20:16","e":38,"n":1},{"id":"BuYfMrUQ7gQ","t":"Camping","s":"메이지","c":"영어","d":"20:16","e":39,"n":1},{"id":"KUH2yW93i_I","t":"Ferry","s":"메이지","c":"영어","d":"20:16","e":40,"n":1},{"id":"bTMK2gaEqec","t":"Mad at School","s":"다니엘 타이거","c":"영어","d":"12:16","e":1,"n":1},{"id":"5qJu0BjZddY","t":"Mad at the Crayon Factory","s":"다니엘 타이거","c":"영어","d":"12:16","e":2,"n":1},{"id":"bylj7q_5TRE","t":"Calm in Class","s":"다니엘 타이거","c":"영어","d":"12:17","e":3,"n":1},{"id":"c_kHNm3j_VU","t":"Calm at the Restaurant","s":"다니엘 타이거","c":"영어","d":"12:17","e":4,"n":1},{"id":"fGEcrltayGs","t":"Making Mozies with Nana","s":"다니엘 타이거","c":"영어","d":"12:17","e":5,"n":1},{"id":"YoIosjSg6wo","t":"Daniels Grr-ific Grandpere","s":"다니엘 타이거","c":"영어","d":"12:17","e":6,"n":1},{"id":"aUeWCf5KK70","t":"A Game Night for Everyone","s":"다니엘 타이거","c":"영어","d":"12:17","e":7,"n":1},{"id":"zlsK15PTrVA","t":"The Family Campout","s":"다니엘 타이거","c":"영어","d":"12:17","e":8,"n":1},{"id":"dKccKloTChc","t":"Daniel Likes to be with Mom","s":"다니엘 타이거","c":"영어","d":"12:17","e":9,"n":1},{"id":"srHLrMXLqyA","t":"Daniel Likes to Be with Dad","s":"다니엘 타이거","c":"영어","d":"12:17","e":10,"n":1},{"id":"Pvy1ZaWwGwU","t":"You Can Play Your Own Way","s":"다니엘 타이거","c":"영어","d":"12:17","e":11,"n":1},{"id":"phwclc0lHnI","t":"Daniels Tiger Twirl","s":"다니엘 타이거","c":"영어","d":"12:17","e":12,"n":1},{"id":"a9y1MKuohvA","t":"The Tiger Family Babysits","s":"다니엘 타이거","c":"영어","d":"12:17","e":13,"n":1},{"id":"ncLQpGQLXR8","t":"Jodis Mama Travels for Work","s":"다니엘 타이거","c":"영어","d":"12:17","e":14,"n":1},{"id":"mUAKSlc4m50","t":"Wow At The Library","s":"다니엘 타이거","c":"영어","d":"12:17","e":15,"n":1},{"id":"6WlXnv_QPWs","t":"Daniels Blueberry Paws","s":"다니엘 타이거","c":"영어","d":"12:17","e":16,"n":1},{"id":"Ed7dhIG8OQs","t":"The Big Slide","s":"다니엘 타이거","c":"영어","d":"12:17","e":17,"n":1},{"id":"6aIo635hYAE","t":"Daniel Does Gymnastics","s":"다니엘 타이거","c":"영어","d":"12:17","e":18,"n":1},{"id":"FuM3T6KvAZ0","t":"Friends Ask First","s":"다니엘 타이거","c":"영어","d":"12:16","e":19,"n":1},{"id":"TcycpcPYjY0","t":"Family Day","s":"다니엘 타이거","c":"영어","d":"12:16","e":20,"n":1},{"id":"DANQx9xNOxk","t":"Daniel Learns to Ask First","s":"다니엘 타이거","c":"영어","d":"12:20","e":21,"n":1},{"id":"YrIw7wJx-HA","t":"Find What Makes Your Family Special","s":"다니엘 타이거","c":"영어","d":"12:16","e":22,"n":1},{"id":"xB3RceRnC8w","t":"Daniels First Haircut","s":"다니엘 타이거","c":"영어","d":"12:16","e":23,"n":1},{"id":"gYJ56vUlPWo","t":"Daniel Visits the Dentist","s":"다니엘 타이거","c":"영어","d":"12:16","e":24,"n":1},{"id":"zgP-TRfTevw","t":"A New Friend at the Playground","s":"다니엘 타이거","c":"영어","d":"12:16","e":25,"n":1},{"id":"3smgIUB1dhk","t":"A New Friend at School","s":"다니엘 타이거","c":"영어","d":"12:16","e":26,"n":1},{"id":"d1LxaWWgePY","t":"Daniel Plays at Jodis House","s":"다니엘 타이거","c":"영어","d":"12:16","e":27,"n":1},{"id":"m32_bNlxeh4","t":"Jodi's First Day of School","s":"다니엘 타이거","c":"영어","d":"12:16","e":28,"n":1},{"id":"EqCWG56B5_0","t":"Daniel Plays in a Gentle Way","s":"다니엘 타이거","c":"영어","d":"12:16","e":29,"n":1},{"id":"qEiT1QWdaZI","t":"Daniel's Obstacle Course","s":"다니엘 타이거","c":"영어","d":"12:16","e":30,"n":1},{"id":"qhePX4WX19g","t":"Margaret's Birthday Party","s":"다니엘 타이거","c":"영어","d":"12:18","e":31,"n":1},{"id":"hEx1S9xqAmU","t":"Margaret's Birthday Buddy","s":"다니엘 타이거","c":"영어","d":"12:16","e":32,"n":1},{"id":"qYe8aICtQFg","t":"Daniel's Toy","s":"다니엘 타이거","c":"영어","d":"12:16","e":33,"n":1},{"id":"pYE1isaHuPc","t":"Daniel's Lunch","s":"다니엘 타이거","c":"영어","d":"12:16","e":34,"n":1},{"id":"VM-noGyfNF4","t":"Daniels Royal Good Time","s":"다니엘 타이거","c":"영어","d":"12:16","e":35,"n":1},{"id":"jpu1Kjx_E2E","t":"Daniel Finds Something to Do","s":"다니엘 타이거","c":"영어","d":"14:34","e":36,"n":1},{"id":"BScgKbbxObk","t":"A-Z (S1 E1)","s":"알파블럭스","c":"영어","d":"3:00","e":1,"n":1},{"id":"8j2sPgWVSkY","t":"Top (S1 E2)","s":"알파블럭스","c":"영어","d":"3:00","e":2,"n":1},{"id":"FwIGdcywGpw","t":"Why? (S1 E3)","s":"알파블럭스","c":"영어","d":"3:01","e":3,"n":1},{"id":"3lYoQ4eIOzM","t":"Glow (S1 E4)","s":"알파블럭스","c":"영어","d":"3:01","e":4,"n":1},{"id":"ojMUUhloUjw","t":"Sing (S1 E5)","s":"알파블럭스","c":"영어","d":"3:01","e":5,"n":1},{"id":"E_c03kSLbWo","t":"Band (S1 E6)","s":"알파블럭스","c":"영어","d":"3:01","e":6,"n":1},{"id":"co4z5KN3q1k","t":"Party (S1 E7)","s":"알파블럭스","c":"영어","d":"3:00","e":7,"n":1},{"id":"iJE5JO9vQYQ","t":"Race (S1 E8)","s":"알파블럭스","c":"영어","d":"3:01","e":8,"n":1},{"id":"Di73mvoZHr8","t":"Moon (S1 E9)","s":"알파블럭스","c":"영어","d":"3:01","e":9,"n":1},{"id":"KU2AdaTeVMY","t":"Sail (S1 E10)","s":"알파블럭스","c":"영어","d":"3:01","e":10,"n":1},{"id":"Htz0n4v6ONM","t":"Fox (S1 E11)","s":"알파블럭스","c":"영어","d":"3:01","e":11,"n":1},{"id":"AnZcoQE4ErY","t":"Surprise (S1 E12)","s":"알파블럭스","c":"영어","d":"3:01","e":12,"n":1},{"id":"ZYiJ6C-lRcE","t":"Bus (S1 E13)","s":"알파블럭스","c":"영어","d":"3:01","e":13,"n":1},{"id":"jq304XrOM-Q","t":"Space (S1 E14)","s":"알파블럭스","c":"영어","d":"3:01","e":14,"n":1},{"id":"CK1rt3jDtYs","t":"Hide (S1 E15)","s":"알파블럭스","c":"영어","d":"3:01","e":15,"n":1},{"id":"LYQO5c_cpk4","t":"Jaybird (S1 E16)","s":"알파블럭스","c":"영어","d":"3:01","e":16,"n":1},{"id":"xOE4C0dztxE","t":"Magic (S1 E17)","s":"알파블럭스","c":"영어","d":"3:01","e":17,"n":1},{"id":"oIXIs0-6jyM","t":"Taps (S2 E1)","s":"알파블럭스","c":"영어","d":"5:00","e":18,"n":1},{"id":"0MjuWvjxiLw","t":"In (S2 E2)","s":"알파블럭스","c":"영어","d":"5:00","e":19,"n":1},{"id":"jbqrO5oLrY8","t":"Man (S2 E3)","s":"알파블럭스","c":"영어","d":"5:00","e":20,"n":1},{"id":"mIGdTAYxCTE","t":"Din (S2 E4)","s":"알파블럭스","c":"영어","d":"5:00","e":21,"n":1},{"id":"SOSo3mmUf_o","t":"Dog (S2 E5)","s":"알파블럭스","c":"영어","d":"5:00","e":22,"n":1},{"id":"-FcJYS-TAZE","t":"Cat (S2 E6)","s":"알파블럭스","c":"영어","d":"5:00","e":23,"n":1},{"id":"WhwK6kkU8kE","t":"Pen (S2 E7)","s":"알파블럭스","c":"영어","d":"5:00","e":24,"n":1},{"id":"zC58riBLaN8","t":"Up (S2 E8)","s":"알파블럭스","c":"영어","d":"5:00","e":25,"n":1},{"id":"8r6qyqOLUGM","t":"Red (S2 E9)","s":"알파블럭스","c":"영어","d":"5:00","e":26,"n":1},{"id":"IYWiJLAPWeA","t":"Hen (S2 E10)","s":"알파블럭스","c":"영어","d":"5:00","e":27,"n":1},{"id":"67-VuKlDen0","t":"Bop (S2 E11)","s":"알파블럭스","c":"영어","d":"5:00","e":28,"n":1},{"id":"xIYTWul5YnQ","t":"Fred (S2 E12)","s":"알파블럭스","c":"영어","d":"5:00","e":29,"n":1},{"id":"G6YVR8PLq1I","t":"Hill (S2 E13)","s":"알파블럭스","c":"영어","d":"5:00","e":30,"n":1},{"id":"-QgtuUGGJBI","t":"Van (S2 E14)","s":"알파블럭스","c":"영어","d":"5:00","e":31,"n":1},{"id":"gA7C_Ug8c6Q","t":"Zap (S2 E15)","s":"알파블럭스","c":"영어","d":"5:01","e":32,"n":1},{"id":"AxtezuHwN1I","t":"Dot (S2 E16)","s":"알파블럭스","c":"영어","d":"5:00","e":33,"n":1},{"id":"On8s5PZTV-8","t":"Lips (S2 E17)","s":"알파블럭스","c":"영어","d":"5:00","e":34,"n":1},{"id":"AVvSzZTIz5o","t":"Web (S2 E18)","s":"알파블럭스","c":"영어","d":"5:01","e":35,"n":1},{"id":"GdSbVpVC04M","t":"Kick (S2 E21)","s":"알파블럭스","c":"영어","d":"5:00","e":36,"n":1},{"id":"QeeW-6wJK68","t":"Wig (S2 E22)","s":"알파블럭스","c":"영어","d":"5:01","e":37,"n":1},{"id":"tuMJF-mId4Q","t":"Rainbow (S2 E23)","s":"알파블럭스","c":"영어","d":"5:01","e":38,"n":1},{"id":"5m4ytgaV0x4","t":"Wish (S3 E1)","s":"알파블럭스","c":"영어","d":"5:01","e":39,"n":1},{"id":"YMbi1_nsJOk","t":"Snowman (S3 E2)","s":"알파블럭스","c":"영어","d":"5:01","e":40,"n":1},{"id":"a999x1Bn5NQ","t":"Win (S3 E3)","s":"알파블럭스","c":"영어","d":"5:01","e":41,"n":1},{"id":"VEUhr66aAs0","t":"Hat (S3 E4)","s":"알파블럭스","c":"영어","d":"5:01","e":42,"n":1},{"id":"iHMU2S_dbO0","t":"Little Red N (S3 E5)","s":"알파블럭스","c":"영어","d":"5:01","e":43,"n":1},{"id":"rlwKvq4croY","t":"Art (aka 'Dots') Alphablocks Full Episode - S3 E6 (S3 E6)","s":"알파블럭스","c":"영어","d":"5:01","e":44,"n":1},{"id":"F7jfm17RPPc","t":"Frog on a Dog (S3 E7)","s":"알파블럭스","c":"영어","d":"5:01","e":45,"n":1},{"id":"3t6b9kfn2z8","t":"Best Day Ever! (S3 E8)","s":"알파블럭스","c":"영어","d":"5:01","e":46,"n":1},{"id":"BbqK2rSMaPA","t":"Fit (S3 E9)","s":"알파블럭스","c":"영어","d":"5:01","e":47,"n":1},{"id":"TT-uDhMj_-M","t":"Odd (S3 E10)","s":"알파블럭스","c":"영어","d":"5:01","e":48,"n":1},{"id":"HfO-71tBFjA","t":"Champ (S3 E11)","s":"알파블럭스","c":"영어","d":"5:01","e":49,"n":1},{"id":"tqDTpwypnck","t":"Song (S3 E12)","s":"알파블럭스","c":"영어","d":"5:01","e":50,"n":1},{"id":"RG_7XqNM0DI","t":"Thing (S3 E13)","s":"알파블럭스","c":"영어","d":"5:01","e":51,"n":1},{"id":"5RDJx9_7A7A","t":"Train (S3 E14)","s":"알파블럭스","c":"영어","d":"5:01","e":52,"n":1},{"id":"IaJRK12WeWQ","t":"Beep (S3 E15)","s":"알파블럭스","c":"영어","d":"5:01","e":53,"n":1},{"id":"XckB4gkaO9s","t":"Tightrope (S3 E16)","s":"알파블럭스","c":"영어","d":"5:01","e":54,"n":1},{"id":"fKPEq1C1zvY","t":"Toad (S3 E17)","s":"알파블럭스","c":"영어","d":"5:01","e":55,"n":1},{"id":"VQ_6I2zzpJA","t":"Hey (S3 E19)","s":"알파블럭스","c":"영어","d":"5:01","e":56,"n":1},{"id":"ENMXuyBT6N8","t":"Card (S3 E20)","s":"알파블럭스","c":"영어","d":"5:01","e":57,"n":1},{"id":"eVDTV9r6r4I","t":"The End (S3 E21)","s":"알파블럭스","c":"영어","d":"5:01","e":58,"n":1},{"id":"XsCUvRigM8A","t":"How Now Brown Cow (S3 E22)","s":"알파블럭스","c":"영어","d":"5:01","e":59,"n":1},{"id":"3aK1A0J7u6M","t":"Fair (S3 E23)","s":"알파블럭스","c":"영어","d":"5:01","e":60,"n":1},{"id":"5uiZzIolkWM","t":"Ants (S3 E24)","s":"알파블럭스","c":"영어","d":"5:01","e":61,"n":1},{"id":"zRoUe9tMEIo","t":"Ink (S3 E25)","s":"알파블럭스","c":"영어","d":"5:01","e":62,"n":1},{"id":"Ou6-6Dme27Y","t":"Crash (S3 E26)","s":"알파블럭스","c":"영어","d":"5:01","e":63,"n":1},{"id":"kVSPaNVHB-c","t":"Four (S4 E1)","s":"알파블럭스","c":"영어","d":"5:01","e":64,"n":1},{"id":"oS4Rm61pJ9k","t":"Clap (S4 E2)","s":"알파블럭스","c":"영어","d":"5:01","e":65,"n":1},{"id":"iAXtnXRn318","t":"Prank (S4 E3)","s":"알파블럭스","c":"영어","d":"5:01","e":66,"n":1},{"id":"Vm-FzUKBAtQ","t":"Plusman (S4 E4)","s":"알파블럭스","c":"영어","d":"5:01","e":67,"n":1},{"id":"WYW3mwJ4KXE","t":"Alphabet (S4 E5)","s":"알파블럭스","c":"영어","d":"5:01","e":68,"n":1},{"id":"xdrJbCtkx08","t":"Name (S4 E6)","s":"알파블럭스","c":"영어","d":"5:01","e":69,"n":1},{"id":"opDa6Fzwmmo","t":"Sleep (S4 E7)","s":"알파블럭스","c":"영어","d":"5:01","e":70,"n":1},{"id":"-tNREA4Zktw","t":"Mine (S4 E8)","s":"알파블럭스","c":"영어","d":"5:01","e":71,"n":1},{"id":"AihT81UvKxk","t":"Home (S4 E9)","s":"알파블럭스","c":"영어","d":"5:01","e":72,"n":1},{"id":"OzVTFDWEzfQ","t":"Blue (S4 E10)","s":"알파블럭스","c":"영어","d":"5:01","e":73,"n":1},{"id":"ordLOAVoqmY","t":"Outlaw (S4 E11)","s":"알파블럭스","c":"영어","d":"5:01","e":74,"n":1},{"id":"iNW1keX1ENM","t":"Birthday Girl (S4 E12)","s":"알파블럭스","c":"영어","d":"5:01","e":75,"n":1},{"id":"8EdbqHiezqE","t":"Cowboy (S4 E13)","s":"알파블럭스","c":"영어","d":"5:01","e":76,"n":1},{"id":"NrGkUG0qFgE","t":"동글동글 귀여운 공벌레 접기  쉬운 색종이접기","s":"초간단 종이접기","c":"종이접기","d":"6:37","n":1},{"id":"K3hLOdAsTqs","t":"손가락에 쏙 끼우는 산타 인형 접기  크리스마스 종","s":"초간단 종이접기","c":"종이접기","d":"4:16","n":1},{"id":"2WwMmdbD9js","t":"색종이 입체 꽃모빌 만들기  크리스마스 인테리어 소","s":"초간단 종이접기","c":"종이접기","d":"2:59","n":1},{"id":"O8wxpgi5amQ","t":"초간단 산타 접기","s":"초간단 종이접기","c":"종이접기","d":"3:08","n":1},{"id":"JhZyncj_dH4","t":"2분 만에 접는 쉬운 나비 종이접기  초간단 색종이","s":"초간단 종이접기","c":"종이접기","d":"3:00","n":1},{"id":"a_xUoAUvTiQ","t":"초간단 물고기 종이접기  누구나 쉽게 접는 귀여운 ","s":"초간단 종이접기","c":"종이접기","d":"2:26","n":1},{"id":"e71yvhasoJU","t":"초간단 고양이 종이접기","s":"초간단 종이접기","c":"종이접기","d":"2:24","n":1},{"id":"sqMtmzzVvv8","t":"초간단 강아지 종이접기","s":"초간단 종이접기","c":"종이접기","d":"1:54","n":1},{"id":"3TWanAdaSFA","t":"초간단 별 종이접기","s":"초간단 종이접기","c":"종이접기","d":"3:05","n":1},{"id":"4TrvitQv4_8","t":"색종이 팽이 접기  이쑤시개 하나로 빙글빙글! 초간","s":"초간단 종이접기","c":"종이접기","d":"3:11","n":1},{"id":"AsTnrXJSnbU","t":"귀여운 고래 종이접기","s":"초간단 종이접기","c":"종이접기","d":"5:24","n":1},{"id":"80RS3CYDm-0","t":"마녀 손톱 종이접기","s":"초간단 종이접기","c":"종이접기","d":"2:52","n":1},{"id":"uMvtB-uH4rQ","t":"김밥 종이접기  색종이로 귀여운 김밥 만들기","s":"초간단 종이접기","c":"종이접기","d":"3:08","n":1},{"id":"FY1NFo7QwNo","t":"색종이로 사탕 만들기","s":"초간단 종이접기","c":"종이접기","d":"4:06","n":1},{"id":"ayL5YN0T3Ok","t":"가을엔 밤송이 종이접기","s":"초간단 종이접기","c":"종이접기","d":"2:04","n":1},{"id":"jxdph6br-v4","t":"아이스크림 종이접기","s":"초간단 종이접기","c":"종이접기","d":"2:38","n":1},{"id":"QXVP-wte0Yo","t":"코끼리 종이접기","s":"초간단 종이접기","c":"종이접기","d":"3:28","n":1},{"id":"5ugq31vpoww","t":"색종이로 별접기","s":"쉬운 종이접기","c":"종이접기","d":"5:30","n":1},{"id":"k1baCziu6ic","t":"표창접기","s":"쉬운 종이접기","c":"종이접기","d":"10:11","n":1},{"id":"ajUH3oBUipI","t":"종이배 접기","s":"쉬운 종이접기","c":"종이접기","d":"7:53","n":1},{"id":"H8fMJTZ4WYQ","t":"비행기접기","s":"쉬운 종이접기","c":"종이접기","d":"4:26","n":1},{"id":"hDSptULJNCs","t":"하트접기","s":"쉬운 종이접기","c":"종이접기","d":"8:07","n":1},{"id":"Vwin6jVwyqI","t":"색종이로 아이스크림 접는방법(종이접기)여름접기","s":"쉬운 종이접기","c":"종이접기","d":"4:23","n":1},{"id":"dVRJe-2JE5I","t":"수박접기","s":"쉬운 종이접기","c":"종이접기","d":"3:52","n":1},{"id":"7eqUcKJAw7c","t":"소방차 접기","s":"쉬운 종이접기","c":"종이접기","d":"5:48","n":1},{"id":"HJnCgI9jG_o","t":"구급차 접기","s":"쉬운 종이접기","c":"종이접기","d":"6:22","n":1},{"id":"3d8JfenI7dc","t":"토끼접기","s":"쉬운 종이접기","c":"종이접기","d":"11:31","n":1},{"id":"NBtnahQ4LQ8","t":"꿀벌종이접기(쉬운 종이접기)","s":"쉬운 종이접기","c":"종이접기","d":"7:14","n":1},{"id":"mieMHVQFaCY","t":"강아지 접기","s":"쉬운 종이접기","c":"종이접기","d":"5:01","n":1},{"id":"wOuTmnh_CuQ","t":"(쉬운종이접기)방금 태어난 귀여운 병아리 만들기","s":"쉬운 종이접기","c":"종이접기","d":"5:30","n":1},{"id":"AqwAFywzTsk","t":"(쉬운 종이접기)병아리 색종이 접기","s":"쉬운 종이접기","c":"종이접기","d":"3:05","n":1},{"id":"NwZxnrnukKQ","t":"(쉬운 종이 접기) 닭 접는 방법","s":"쉬운 종이접기","c":"종이접기","d":"4:35","n":1},{"id":"TmSQbm02aYk","t":"쉬운 고양이 색종이접기","s":"쉬운 종이접기","c":"종이접기","d":"3:27","n":1},{"id":"CNVpaQ0xXYs","t":"쉬운 생쥐 종이접기","s":"쉬운 종이접기","c":"종이접기","d":"5:14","n":1},{"id":"HbVJZgh7mWw","t":"색종이로 컵 접는 방법","s":"쉬운 종이접기","c":"종이접기","d":"2:19","n":1},{"id":"7aYJH3PViSE","t":"종이접기","s":"쉬운 종이접기","c":"종이접기","d":"2:17","n":1},{"id":"PGNfBrJO-I0","t":"종이접기 하트상자접기","s":"쉬운 종이접기","c":"종이접기","d":"7:52","n":1},{"id":"UvljZyvcluU","t":"색종이로 하트상자 접는 방법(종이접기)","s":"쉬운 종이접기","c":"종이접기","d":"9:49","n":1},{"id":"pWAI0-WUy1c","t":"(종이접기)가장 쉬운 미니카접기","s":"쉬운 종이접기","c":"종이접기","d":"8:30","n":1},{"id":"ML24hZunIT8","t":"겨울왕국2","s":"쉬운 종이접기","c":"종이접기","d":"11:13","n":1},{"id":"kYMPoEdqgqU","t":"양면 딱지 색종이접기 쉬운것","s":"쉬운 종이접기","c":"종이접기","d":"10:22","n":1},{"id":"kqe8Sb2H2jQ","t":"리본접기","s":"쉬운 종이접기","c":"종이접기","d":"8:31","n":1},{"id":"kUJpMqekcqc","t":"튤립종이접기","s":"쉬운 종이접기","c":"종이접기","d":"6:24","n":1},{"id":"Ej_pBVECJAU","t":"기본색종이접기","s":"쉬운 종이접기","c":"종이접기","d":"10:01","n":1},{"id":"TOvBffTtHSw","t":"색종이로 화장대 접기","s":"쉬운 종이접기","c":"종이접기","d":"13:21","n":1},{"id":"NxkHzBv-f5E","t":"나무접기","s":"쉬운 종이접기","c":"종이접기","d":"6:01","n":1},{"id":"khxXhTffRfk","t":"색종이로 연필 접는 방법(종이접기)","s":"쉬운 종이접기","c":"종이접기","d":"6:29","n":1},{"id":"5QfgSpa8hUQ","t":"미니노트 만들기","s":"쉬운 종이접기","c":"종이접기","d":"4:22","n":1},{"id":"rztcrZ1bKX8","t":"(쉬움)토끼 종이접기","s":"쉬운 종이접기","c":"종이접기","d":"4:47","n":1},{"id":"QJ07NP8GEB4","t":"물고기접기","s":"쉬운 종이접기","c":"종이접기","d":"4:32","n":1},{"id":"0d53S2kIFjI","t":"고래접기","s":"쉬운 종이접기","c":"종이접기","d":"2:12","n":1},{"id":"u6zzzuQED4I","t":"새만들기","s":"쉬운 종이접기","c":"종이접기","d":"2:11","n":1},{"id":"znRNphXkZDk","t":"오징어접기","s":"쉬운 종이접기","c":"종이접기","d":"2:53","n":1},{"id":"FovKdCH6awg","t":"넥타이접기","s":"쉬운 종이접기","c":"종이접기","d":"3:11","n":1},{"id":"QuvHJUZnqjY","t":"드레스 접기","s":"쉬운 종이접기","c":"종이접기","d":"5:50","n":1},{"id":"64C2kSB9BLI","t":"코끼리 접기","s":"쉬운 종이접기","c":"종이접기","d":"3:41","n":1},{"id":"eghsAxZPGhs","t":"나뭇잎 접기","s":"쉬운 종이접기","c":"종이접기","d":"2:17","n":1},{"id":"6iwTe2GzR_4","t":"색종이로 말하는 별 접기","s":"쉬운 종이접기","c":"종이접기","d":"5:10","n":1},{"id":"sqXxdNYyXME","t":"왕관 접기","s":"쉬운 종이접기","c":"종이접기","d":"7:22","n":1},{"id":"z6Z0NJzgJ30","t":"색종이로 바구니 접기","s":"쉬운 종이접기","c":"종이접기","d":"4:57","n":1},{"id":"BQgniw_eEzM","t":"쉬운 색종이 접기","s":"쉬운 종이접기","c":"종이접기","d":"3:03","n":1},{"id":"bpUjjJAZHLA","t":"쉬운 종이접기","s":"쉬운 종이접기","c":"종이접기","d":"2:42","n":1},{"id":"TiPvM1lJeIA","t":"입체 별 접기","s":"쉬운 종이접기","c":"종이접기","d":"3:41","n":1},{"id":"t6yKmAgxxTE","t":"별 접기 접기","s":"쉬운 종이접기","c":"종이접기","d":"5:56","n":1},{"id":"IeG8dmHICB0","t":"공룡, 프테라노돈 익룡접기 - 공룡 팬 이라면 꼭 ","s":"키다리아저씨 종이접기","c":"종이접기","d":"9:43","n":1},{"id":"xKOua5p3LlI","t":"바다 가재 종이접기 가재는 게편~ 이것은 가재인가?","s":"키다리아저씨 종이접기","c":"종이접기","d":"5:52","n":1},{"id":"5-H7jxm-JOI","t":"색종이 1장으로 드래곤 만들기","s":"키다리아저씨 종이접기","c":"종이접기","d":"10:18","n":1},{"id":"DLWyT_QZFjM","t":"귀엽지만 사나운 랩터 접기","s":"키다리아저씨 종이접기","c":"종이접기","d":"8:02","n":1},{"id":"aFgIt6U9lmc","t":"토끼종이접기, 귀가 쫑끗 토끼 만드는법! 토끼와 거","s":"키다리아저씨 종이접기","c":"종이접기","d":"7:51","n":1},{"id":"03sW7Vkk42c","t":"점프하는 개구리 종이접기","s":"키다리아저씨 종이접기","c":"종이접기","d":"7:24","n":1},{"id":"8eGIR6uWCuw","t":"쉬운 공룡 종이접기, 쥬라기공원 브라키오사우루스 초","s":"키다리아저씨 종이접기","c":"종이접기","d":"8:46","n":1},{"id":"ziZNvNL_Y1k","t":"나비 접기  2가지 방법, 봄에는 나비가 꽃을 찾아","s":"키다리아저씨 종이접기","c":"종이접기","d":"3:59","n":1},{"id":"GoE0YugLTe0","t":"코뿔소 종이접기(색종이 1장)","s":"키다리아저씨 종이접기","c":"종이접기","d":"11:12","n":1},{"id":"OIAYIx_HXNc","t":"고래  종이 접기, 드라마 이상한 변호사 우영우 고","s":"키다리아저씨 종이접기","c":"종이접기","d":"6:40","n":1},{"id":"m5likeXbsdA","t":"쉬운 상어 종이접기","s":"키다리아저씨 종이접기","c":"종이접기","d":"10:01","n":1},{"id":"4daG5kCzA-I","t":"물고기 종이접기 - 열대어 접기, 물반 고기반 바다","s":"키다리아저씨 종이접기","c":"종이접기","d":"8:35","n":1},{"id":"8ikqYSwCMZw","t":"네잎클로버 종이접기  색종이 한장 행운의 클로버 만","s":"키다리아저씨 종이접기","c":"종이접기","d":"13:00","n":1},{"id":"cAsehLIdA6I","t":"새만들기","s":"키다리아저씨 종이접기","c":"종이접기","d":"4:16","n":1},{"id":"btOnJY6zdYk","t":"앵무새 종이접기  어린이 창의력 쑥쑥 동물 만들기 ","s":"키다리아저씨 종이접기","c":"종이접기","d":"5:23","n":1},{"id":"mgNwQEOqfrE","t":"쉬운 오징어 종이접기","s":"키다리아저씨 종이접기","c":"종이접기","d":"7:57","n":1},{"id":"tjEKQq_b0a4","t":"종이학 접기 천 마리 종이학의 시작! 초보도 가능한","s":"키다리아저씨 종이접기","c":"종이접기","d":"7:03","n":1},{"id":"ZsIzxlYtALc","t":"강아지 종이접기  쉬운 동물 종이접기","s":"키다리아저씨 종이접기","c":"종이접기","d":"14:19","n":1},{"id":"hNhZUirRvoA","t":"쉬운 돌고래 종이접기  아이도 가능한 동물 접기 만","s":"키다리아저씨 종이접기","c":"종이접기","d":"8:57","n":1},{"id":"to4lydZT3kU","t":"꽃게 접기  유아·어린이 쉬운 여름 만들기 놀이 -","s":"키다리아저씨 종이접기","c":"종이접기","d":"6:39","n":1},{"id":"fzDNuW6iMzY","t":"매미 종이접기 여름 곤충 접기 놀이","s":"키다리아저씨 종이접기","c":"종이접기","d":"3:10","n":1},{"id":"UeGI2ddS-xE","t":"바다 친구 물개 종이접기  유아·어린이 쉬운 만들기","s":"키다리아저씨 종이접기","c":"종이접기","d":"3:43","n":1},{"id":"uFgDxupCiXc","t":"쉬운 매미 종이접기  색종이로 만드는 여름 곤충 놀","s":"키다리아저씨 종이접기","c":"종이접기","d":"4:25","n":1},{"id":"BleRUWJBwM8","t":"쉬운 펭귄 접기 한 번에 완성!","s":"키다리아저씨 종이접기","c":"종이접기","d":"3:48","n":1},{"id":"1gTJQOChf94","t":"How To Draw Pizza","s":"영어로 그려요 (Art for Kids Hub)","c":"종이접기","d":"9:23","n":1},{"id":"D_6QxEeUvM8","t":"Drawing A Person With My 2-Year-Old","s":"영어로 그려요 (Art for Kids Hub)","c":"종이접기","d":"6:32","n":1},{"id":"fGqtZbdjhNU","t":"How To Draw A Cartoon Turtle","s":"영어로 그려요 (Art for Kids Hub)","c":"종이접기","d":"9:21","n":1},{"id":"daEkHGbltHU","t":"Drawing A Fish With My 2-Year-Old","s":"영어로 그려요 (Art for Kids Hub)","c":"종이접기","d":"8:01","n":1},{"id":"MX3vHndP4YM","t":"How To Draw A Flower (Tulip)","s":"영어로 그려요 (Art for Kids Hub)","c":"종이접기","d":"4:51","n":1},{"id":"JYLT0qf9myY","t":"Drawing A Bee With My 2-Year-Old","s":"영어로 그려요 (Art for Kids Hub)","c":"종이접기","d":"5:41","n":1},{"id":"pDxtH-OkFxU","t":"How To Draw A Cartoon Butterfly + SYA!","s":"영어로 그려요 (Art for Kids Hub)","c":"종이접기","d":"9:01","n":1},{"id":"B2luznyvBsI","t":"How To Draw Rudolph","s":"영어로 그려요 (Art for Kids Hub)","c":"종이접기","d":"7:16","n":1},{"id":"EZ2h6W4YVz0","t":"How To Draw A Dinosaur With Shapes","s":"영어로 그려요 (Art for Kids Hub)","c":"종이접기","d":"7:43","n":1},{"id":"dWGsch52q70","t":"How To Draw A Cartoon Lion","s":"영어로 그려요 (Art for Kids Hub)","c":"종이접기","d":"10:41","n":1},{"id":"VkFK_2cti7g","t":"How To Draw A Cartoon Fish (for young ar","s":"영어로 그려요 (Art for Kids Hub)","c":"종이접기","d":"6:24","n":1},{"id":"dX-Y60bag5c","t":"Drawing A Bunny With Shapes","s":"영어로 그려요 (Art for Kids Hub)","c":"종이접기","d":"5:47","n":1},{"id":"9Eg-rk2P1Ks","t":"How To Draw A Unicorn","s":"영어로 그려요 (Art for Kids Hub)","c":"종이접기","d":"9:52","n":1},{"id":"Pu7v_3qUfs8","t":"How To Draw A Pig For Young Artists","s":"영어로 그려요 (Art for Kids Hub)","c":"종이접기","d":"5:04","n":1},{"id":"vYOZCkgvNJ4","t":"How To Draw A Cat","s":"영어로 그려요 (Art for Kids Hub)","c":"종이접기","d":"4:50","n":1},{"id":"8L2W2bWElF0","t":"How To Draw Santa Using Shapes","s":"영어로 그려요 (Art for Kids Hub)","c":"종이접기","d":"5:03","n":1},{"id":"fd5rQsQODX4","t":"How To Draw A Funny Falling Apple","s":"영어로 그려요 (Art for Kids Hub)","c":"종이접기","d":"6:23","n":1},{"id":"99cz5wkWA1g","t":"How To Draw The Entire Alphabet! ABC Dra","s":"영어로 그려요 (Art for Kids Hub)","c":"종이접기","d":"2:26:38","n":1},{"id":"OFvmH70UsCA","t":"How To Draw A Panda","s":"영어로 그려요 (Art for Kids Hub)","c":"종이접기","d":"5:15","n":1},{"id":"CAxK4S2PRBs","t":"How To Draw Candy Using Shapes","s":"영어로 그려요 (Art for Kids Hub)","c":"종이접기","d":"6:22","n":1},{"id":"4Os0j46SFrU","t":"How To Draw A Funny Monster","s":"영어로 그려요 (Art for Kids Hub)","c":"종이접기","d":"3:31","n":1},{"id":"BTlztuOLdKg","t":"How To Draw A Cartoon Fox","s":"영어로 그려요 (Art for Kids Hub)","c":"종이접기","d":"5:29","n":1},{"id":"6FZiMgDEP_g","t":"Drawing A Caterpillar Using Shapes","s":"영어로 그려요 (Art for Kids Hub)","c":"종이접기","d":"4:07","n":1},{"id":"jTb2mEVRaJU","t":"How To Draw A Cheeseburger","s":"영어로 그려요 (Art for Kids Hub)","c":"종이접기","d":"5:57","n":1},{"id":"Ae_Ssae5m1M","t":"PRESCHOOL: Drawing A Shape Car With Oliv","s":"영어로 그려요 (Art for Kids Hub)","c":"종이접기","d":"5:09","n":1},{"id":"vrqCpITboi0","t":"How To Draw A Christmas Cat","s":"영어로 그려요 (Art for Kids Hub)","c":"종이접기","d":"7:13","n":1},{"id":"EegSW8E6zIE","t":"How To Draw An Elephant","s":"영어로 그려요 (Art for Kids Hub)","c":"종이접기","d":"4:31","n":1},{"id":"QgkEYePwsf0","t":"How To Draw A Parrot - Letter P","s":"영어로 그려요 (Art for Kids Hub)","c":"종이접기","d":"6:16","n":1},{"id":"ZDrfxrnjNts","t":"How To Draw A Cartoon Bear For Young Art","s":"영어로 그려요 (Art for Kids Hub)","c":"종이접기","d":"6:27","n":1},{"id":"beWMWBlujxA","t":"How To Paint A Black Cat","s":"영어로 그려요 (Art for Kids Hub)","c":"종이접기","d":"7:13","n":1},{"id":"DihEco852Jw","t":"How To Draw 11 Easy Things For Preschool","s":"영어로 그려요 (Art for Kids Hub)","c":"종이접기","d":"1:16:52","n":1},{"id":"UhwIN1e4rEY","t":"How To Draw A Duck","s":"영어로 그려요 (Art for Kids Hub)","c":"종이접기","d":"4:01","n":1},{"id":"ecx4ig4tXXY","t":"How To Draw An Alligator (Letter A)","s":"영어로 그려요 (Art for Kids Hub)","c":"종이접기","d":"6:28","n":1},{"id":"Ie-fgG2QOKs","t":"How To Draw A Lion - Letter L","s":"영어로 그려요 (Art for Kids Hub)","c":"종이접기","d":"5:47","n":1},{"id":"-ifBkSUjoL0","t":"How To Draw A Holiday Wreath","s":"영어로 그려요 (Art for Kids Hub)","c":"종이접기","d":"6:07","n":1},{"id":"dvLJftSrKJk","t":"How To Draw A Bee - Letter B","s":"영어로 그려요 (Art for Kids Hub)","c":"종이접기","d":"4:14","n":1},{"id":"CmMCZEhSXQ4","t":"How To Draw A Snake (Letter S)","s":"영어로 그려요 (Art for Kids Hub)","c":"종이접기","d":"4:38","n":1},{"id":"8_OBqF8vxA0","t":"Drawing A Christmas Mouse Using Shapes","s":"영어로 그려요 (Art for Kids Hub)","c":"종이접기","d":"6:37","n":1},{"id":"yMQs-VMBQ20","t":"How To Draw A Hippo - Letter H","s":"영어로 그려요 (Art for Kids Hub)","c":"종이접기","d":"6:28","n":1},{"id":"PqDgq5BnpwM","t":"Drawing A Turkey With Shapes","s":"영어로 그려요 (Art for Kids Hub)","c":"종이접기","d":"4:24","n":1},{"id":"6BXfc0lBvlc","t":"고양이 그리기","s":"진짜 쉬운 그림 그리기","c":"종이접기","d":"3:02","n":1},{"id":"Jm7uxCbzmcE","t":"강아지 그리기","s":"진짜 쉬운 그림 그리기","c":"종이접기","d":"2:43","n":1},{"id":"f1rRDf_78Oo","t":"토끼 그리기","s":"진짜 쉬운 그림 그리기","c":"종이접기","d":"2:45","n":1},{"id":"zGozocMuO3c","t":"기린 그리기","s":"진짜 쉬운 그림 그리기","c":"종이접기","d":"3:05","n":1},{"id":"vMHMpMe63Pw","t":"판다 그리기","s":"진짜 쉬운 그림 그리기","c":"종이접기","d":"2:29","n":1},{"id":"sS5pkKgP9Nw","t":"공룡 그리기","s":"진짜 쉬운 그림 그리기","c":"종이접기","d":"2:26","n":1},{"id":"Xm1uI340Tqo","t":"펭귄 그리기","s":"진짜 쉬운 그림 그리기","c":"종이접기","d":"2:35","n":1},{"id":"bHIIZHFhLYw","t":"곰 그리기","s":"진짜 쉬운 그림 그리기","c":"종이접기","d":"2:36","n":1},{"id":"A4SMJQbh9LI","t":"상어 그리기","s":"진짜 쉬운 그림 그리기","c":"종이접기","d":"2:32","n":1},{"id":"v5fXFKeHE_o","t":"악어 그리기","s":"진짜 쉬운 그림 그리기","c":"종이접기","d":"3:11","n":1},{"id":"axDWKWksvpU","t":"사자 그리기","s":"진짜 쉬운 그림 그리기","c":"종이접기","d":"3:26","n":1},{"id":"VefQm68i7js","t":"꿀벌 그리기","s":"진짜 쉬운 그림 그리기","c":"종이접기","d":"3:00","n":1},{"id":"o_Qj3C9ThcM","t":"나비 그리기","s":"진짜 쉬운 그림 그리기","c":"종이접기","d":"3:51","n":1},{"id":"hQBcqhWMGjo","t":"오징어 그리기","s":"진짜 쉬운 그림 그리기","c":"종이접기","d":"3:38","n":1},{"id":"Jn4vxsso8p8","t":"무당벌레 그리기","s":"진짜 쉬운 그림 그리기","c":"종이접기","d":"3:09","n":1},{"id":"5ygY1ioiqkI","t":"경찰차 그리기","s":"진짜 쉬운 그림 그리기","c":"종이접기","d":"3:22","n":1},{"id":"5xAs2G1w-b8","t":"소방차 그리기","s":"진짜 쉬운 그림 그리기","c":"종이접기","d":"4:13","n":1},{"id":"dfGQcpywk44","t":"돛단배 그리기","s":"진짜 쉬운 그림 그리기","c":"종이접기","d":"2:33","n":1},{"id":"Q6otgCoNFxo","t":"포클레인 그리기","s":"진짜 쉬운 그림 그리기","c":"종이접기","d":"4:21","n":1},{"id":"syBYtK9ir2s","t":"로켓 그리기","s":"진짜 쉬운 그림 그리기","c":"종이접기","d":"2:36","n":1},{"id":"0qrx3zfHVas","t":"비행기 그리기","s":"진짜 쉬운 그림 그리기","c":"종이접기","d":"2:14","n":1},{"id":"_LPbcOpE9pw","t":"눈사람 그리기","s":"진짜 쉬운 그림 그리기","c":"종이접기","d":"2:38","n":1},{"id":"Qwz1WnIj7vQ","t":"과일 그리기","s":"진짜 쉬운 그림 그리기","c":"종이접기","d":"5:13","n":1},{"id":"9KMsPB8JcV8","t":"야채 그리기","s":"진짜 쉬운 그림 그리기","c":"종이접기","d":"4:44","n":1},{"id":"gNLwTjs_O3Y","t":"하늘 그리기","s":"진짜 쉬운 그림 그리기","c":"종이접기","d":"4:49","n":1},{"id":"JJV8gFfY9tI","t":"안킬로사우루스 그리기","s":"창의팡팡 공룡 그리기","c":"종이접기","d":"4:18","n":1},{"id":"J6hS2RCa6xg","t":"브라키오사우루스 그리기","s":"창의팡팡 공룡 그리기","c":"종이접기","d":"3:34","n":1},{"id":"Lf_350XBrS4","t":"카르노타우루스 그리기","s":"창의팡팡 공룡 그리기","c":"종이접기","d":"3:48","n":1},{"id":"MnluchVvisk","t":"디모르포돈 그리기","s":"창의팡팡 공룡 그리기","c":"종이접기","d":"3:54","n":1},{"id":"GB_DO-reRLA","t":"에우오플로케팔루스 그리기","s":"창의팡팡 공룡 그리기","c":"종이접기","d":"3:50","n":1},{"id":"dsj1QO7P_nw","t":"파브로사우루스 그리기","s":"창의팡팡 공룡 그리기","c":"종이접기","d":"3:27","n":1},{"id":"EAa2-V0ZCiQ","t":"게르마딕틸루스 그리기","s":"창의팡팡 공룡 그리기","c":"종이접기","d":"3:45","n":1},{"id":"Q3x8ItIu8ks","t":"히파크로사우루스 그리기","s":"창의팡팡 공룡 그리기","c":"종이접기","d":"3:15","n":1},{"id":"POomcoLqlmQ","t":"이크티오사우루스 그리기","s":"창의팡팡 공룡 그리기","c":"종이접기","d":"3:58","n":1},{"id":"kJX_cuRvhLk","t":"진저우사우루스 그리기","s":"창의팡팡 공룡 그리기","c":"종이접기","d":"3:27","n":1},{"id":"UDlNDiC-jkw","t":"켄트로사우루스 그리기","s":"창의팡팡 공룡 그리기","c":"종이접기","d":"4:06","n":1},{"id":"UAiCYns-cVc","t":"람베오사우루스 그리기","s":"창의팡팡 공룡 그리기","c":"종이접기","d":"4:06","n":1},{"id":"icXrFrx_4Zo","t":"모노니쿠스 그리기","s":"창의팡팡 공룡 그리기","c":"종이접기","d":"3:50","n":1},{"id":"b_L8pyi34C4","t":"니게르사우루스 그리기","s":"창의팡팡 공룡 그리기","c":"종이접기","d":"3:33","n":1},{"id":"9XxEYPQxrMY","t":"오우라노사우루스 그리기","s":"창의팡팡 공룡 그리기","c":"종이접기","d":"3:46","n":1},{"id":"A5GB4jyP8z8","t":"프로가노켈리스 그리기","s":"창의팡팡 공룡 그리기","c":"종이접기","d":"3:42","n":1},{"id":"kwK_NUkF4dk","t":"케찰코아툴루스 그리기","s":"창의팡팡 공룡 그리기","c":"종이접기","d":"3:55","n":1},{"id":"AACFJvuzKdI","t":"레바기사우루스 그리기","s":"창의팡팡 공룡 그리기","c":"종이접기","d":"3:49","n":1},{"id":"Rd2xPGZrBfY","t":"스테고사우루스 그리기","s":"창의팡팡 공룡 그리기","c":"종이접기","d":"4:05","n":1},{"id":"YZtTtFAvvW8","t":"티라노사우루스 그리기","s":"창의팡팡 공룡 그리기","c":"종이접기","d":"3:55","n":1},{"id":"hiJToe9swvI","t":"유타랍토르 그리기","s":"창의팡팡 공룡 그리기","c":"종이접기","d":"3:51","n":1},{"id":"JugT6lFvFIo","t":"벨로키랍토르 그리기","s":"창의팡팡 공룡 그리기","c":"종이접기","d":"4:17","n":1},{"id":"H5Xl3r1Y-Bg","t":"털매머드 그리기","s":"창의팡팡 공룡 그리기","c":"종이접기","d":"3:38","n":1},{"id":"81_Inog29cA","t":"시아오사우루스 그리기","s":"창의팡팡 공룡 그리기","c":"종이접기","d":"3:36","n":1},{"id":"zI23SFIKfBs","t":"양추아노사우루스 그리기","s":"창의팡팡 공룡 그리기","c":"종이접기","d":"3:39","n":1},{"id":"QuUw5Ci5JRw","t":"제피로사우루스 그리기","s":"창의팡팡 공룡 그리기","c":"종이접기","d":"3:06","n":1},{"id":"30zFbI3u8hc","t":"[꾸미기] 몬드리안에 빠진 나비","s":"창작미술 (미술 in CLASS)","c":"종이접기","d":"1:51","n":1},{"id":"jysUi1vxqZk","t":"[꾸미기] 가우디 따라잡기","s":"창작미술 (미술 in CLASS)","c":"종이접기","d":"2:01","n":1},{"id":"T6A2aa1RCNA","t":"[꾸미기] 로메로 브리토 따라잡기","s":"창작미술 (미술 in CLASS)","c":"종이접기","d":"1:44","n":1},{"id":"cuz-NxVnpgE","t":"[꾸미기] 마티스처럼 표현해요","s":"창작미술 (미술 in CLASS)","c":"종이접기","d":"1:46","n":1},{"id":"1COwi-RSrvU","t":"[꾸미기] 피카소 따라잡기","s":"창작미술 (미술 in CLASS)","c":"종이접기","d":"1:50","n":1},{"id":"CPSKo54Ao8g","t":"[만들기] 나의 여름방학을 소개합니다","s":"창작미술 (미술 in CLASS)","c":"종이접기","d":"3:35","n":1},{"id":"v2KuvIbjCdI","t":"[만들기] 찰칵! 여름 방학의 모습","s":"창작미술 (미술 in CLASS)","c":"종이접기","d":"2:36","n":1},{"id":"mNz8T4uy_NQ","t":"[만들기] 색이 마술처럼 나타나는 미래의 꿈 TV 만들기","s":"창작미술 (미술 in CLASS)","c":"종이접기","d":"3:33","n":1},{"id":"sp61Ymd2zrw","t":"[만들기] 여름방학 가방을 만들어 봅시다","s":"창작미술 (미술 in CLASS)","c":"종이접기","d":"2:16","n":1},{"id":"XrKBQV0vP10","t":"[꾸미기] 나뭇잎에 숨은 고양이","s":"창작미술 (미술 in CLASS)","c":"종이접기","d":"2:00","n":1},{"id":"2S4NCYLBlJQ","t":"[만들기] 독도의 날 팝업북 만들기","s":"창작미술 (미술 in CLASS)","c":"종이접기","d":"2:39","n":1},{"id":"NLRCtgrPH-c","t":"[꾸미기] 마티스 인생 한 컷","s":"창작미술 (미술 in CLASS)","c":"종이접기","d":"1:56","n":1},{"id":"_uxwZc8XEC0","t":"[만들기] 한글날 팝업북 만들기","s":"창작미술 (미술 in CLASS)","c":"종이접기","d":"2:42","n":1},{"id":"0Cq_4xOqXE4","t":"[만들기] 내가 좋아하는 미술가 소개하기","s":"창작미술 (미술 in CLASS)","c":"종이접기","d":"2:19","n":1},{"id":"BjVIZHbeSV8","t":"[꾸미기] 여름방학 여름 안전북 만들기","s":"창작미술 (미술 in CLASS)","c":"종이접기","d":"2:19","n":1},{"id":"9IAjAH5syZo","t":"[꾸미기] 모나리자 명화 패러디","s":"창작미술 (미술 in CLASS)","c":"종이접기","d":"2:07","n":1},{"id":"Uz3EVOoRMWU","t":"[만들기] 스마트폰에 찍힌 모습","s":"창작미술 (미술 in CLASS)","c":"종이접기","d":"2:48","n":1},{"id":"4wsaEZAkRLE","t":"[그리기] 무늬로 꾸민 한글","s":"창작미술 (미술 in CLASS)","c":"종이접기","d":"2:00","n":1},{"id":"iKdXg3RLNIk","t":"[그리기] 가을 색을 담은 나무","s":"창작미술 (미술 in CLASS)","c":"종이접기","d":"2:00","n":1},{"id":"itTIyuYQmfI","t":"[수채화] 바다속에서 만난 친구들","s":"창작미술 (미술 in CLASS)","c":"종이접기","d":"2:26","n":1},{"id":"OdTS0SN4t_Y","t":"[만들기] 카메라에 남은 추억","s":"창작미술 (미술 in CLASS)","c":"종이접기","d":"2:02","n":1},{"id":"1TN-eN4Swoo","t":"[만들기] 8.15 광복절 리플렛(팝업북) 만들기","s":"창작미술 (미술 in CLASS)","c":"종이접기","d":"2:38","n":1},{"id":"TyRlMfAf0Lk","t":"[만들기] 시원한 여름 음료수 만들기","s":"창작미술 (미술 in CLASS)","c":"종이접기","d":"3:24","n":1},{"id":"cGgQqY8HvbE","t":"[만들기] 낙엽이 떨어지는 벤치","s":"창작미술 (미술 in CLASS)","c":"종이접기","d":"1:57","n":1},{"id":"Oz86TgtcftM","t":"[만들기] 낙엽이 가득한 가을 나무","s":"창작미술 (미술 in CLASS)","c":"종이접기","d":"2:00","n":1},{"id":"Z-VXzMnSOCY","t":"[만들기] 나만의 작은 미술 전시관 만들기","s":"창작미술 (미술 in CLASS)","c":"종이접기","d":"2:33","n":1},{"id":"UfdOqdIyfgw","t":"[꾸미기] 가을 낙엽 실루엣","s":"창작미술 (미술 in CLASS)","c":"종이접기","d":"2:03","n":1},{"id":"cXsYr-jJXqY","t":"[꾸미기] 가을 낙엽 스테인드글라스","s":"창작미술 (미술 in CLASS)","c":"종이접기","d":"2:05","n":1},{"id":"0iRz44u1Dhs","t":"[만들기] 가을의 독서의 계절","s":"창작미술 (미술 in CLASS)","c":"종이접기","d":"1:56","n":1},{"id":"9acKgXSMzW4","t":"[수채화] 알록달록, 여러 색을 가진 동물","s":"창작미술 (미술 in CLASS)","c":"종이접기","d":"2:09","n":1},{"id":"spGx9Qg2vnM","t":"[만들기] 우리 반의 추억을 담은 필름","s":"창작미술 (미술 in CLASS)","c":"종이접기","d":"2:08","n":1},{"id":"of9PYjm8EOc","t":"[만들기] 나만의 여름 가방","s":"창작미술 (미술 in CLASS)","c":"종이접기","d":"2:51","n":1},{"id":"DtMyFkLetDo","t":"[만들기] 7.17 제헌절 리플렛(팝업북) 만들기","s":"창작미술 (미술 in CLASS)","c":"종이접기","d":"2:41","n":1},{"id":"S791o2CP32E","t":"[꾸미기] 아쿠아리움 속 바다 친구들","s":"창작미술 (미술 in CLASS)","c":"종이접기","d":"2:17","n":1},{"id":"8ouWzo2ur0A","t":"[만들기] 7월 17일 제헌절 기념 입체 미술","s":"창작미술 (미술 in CLASS)","c":"종이접기","d":"2:28","n":1},{"id":"sUk7hEjWiMI","t":"[꾸미기] 열쇠 구멍으로 보이는 세상(6학년 국어 황금사과 지문 재구성)","s":"창작미술 (미술 in CLASS)","c":"종이접기","d":"2:02","n":1},{"id":"MGY0dMtWd-o","t":"[수채화] 여름 날의 추억 엽서","s":"창작미술 (미술 in CLASS)","c":"종이접기","d":"1:55","n":1},{"id":"i_75H0N10fE","t":"[꾸미기] 풍속화 패러디 SNS","s":"창작미술 (미술 in CLASS)","c":"종이접기","d":"2:15","n":1},{"id":"ddarf8jQjGc","t":"[만들기] 여름바다 입체 돛단배 만들기","s":"창작미술 (미술 in CLASS)","c":"종이접기","d":"3:05","n":1},{"id":"GSvs8qsbB9k","t":"[만들기] 친환경 가게 만들기","s":"창작미술 (미술 in CLASS)","c":"종이접기","d":"2:52","n":1},{"id":"39YBh2URcnw","t":"팝업카드","s":"종이접기 미술놀이","c":"종이접기","d":"3:55","n":1},{"id":"mxnYoeuoZWw","t":"주사위","s":"종이접기 미술놀이","c":"종이접기","d":"3:02","n":1},{"id":"UlsBBaT24YU","t":"비행기","s":"종이접기 미술놀이","c":"종이접기","d":"3:41","n":1},{"id":"VRCoLSzxj3U","t":"닭","s":"종이접기 미술놀이","c":"종이접기","d":"4:21","n":1},{"id":"7lkxrcN7LLs","t":"도깨비","s":"종이접기 미술놀이","c":"종이접기","d":"4:15","n":1},{"id":"DM72-gpIH5I","t":"호랑이","s":"종이접기 미술놀이","c":"종이접기","d":"3:53","n":1},{"id":"i1_afa0GY40","t":"팝잇","s":"종이접기 미술놀이","c":"종이접기","d":"7:05","n":1},{"id":"6w3IM-GwSDY","t":"핑거트랩","s":"종이접기 미술놀이","c":"종이접기","d":"6:40","n":1},{"id":"blL27558s9c","t":"비밀편지","s":"종이접기 미술놀이","c":"종이접기","d":"6:04","n":1},{"id":"UV0OvtpONt4","t":"보석","s":"종이접기 미술놀이","c":"종이접기","d":"5:08","n":1},{"id":"1iD7YtfaNe8","t":"미니카","s":"종이접기 미술놀이","c":"종이접기","d":"6:06","n":1},{"id":"ZXm7G80NNyw","t":"뱀","s":"종이접기 미술놀이","c":"종이접기","d":"5:52","n":1},{"id":"tX0OR9w4umk","t":"종이컵 인형","s":"종이접기 미술놀이","c":"종이접기","d":"7:15","n":1},{"id":"t-fqrIdw1Ck","t":"펠리컨 접는방법","s":"네모아저씨 종이접기","c":"종이접기","d":"4:52","n":1},{"id":"b0fAWAVlp5A","t":"색종이로 꽁치 접는방법","s":"네모아저씨 종이접기","c":"종이접기","d":"8:33","n":1},{"id":"fHLMp5gjn5g","t":"색종이로 뱀 접는방법","s":"네모아저씨 종이접기","c":"종이접기","d":"9:47","n":1},{"id":"fiopKnR-NqY","t":"큰 두꺼비🐸","s":"네모아저씨 종이접기","c":"종이접기","d":"6:15","n":1},{"id":"0XjR3PARU-M","t":"🐱 고양이 😸","s":"네모아저씨 종이접기","c":"종이접기","d":"5:10","n":1},{"id":"VmShapk-UNw","t":"🐶 강아지 🐕","s":"네모아저씨 종이접기","c":"종이접기","d":"5:10","n":1},{"id":"h3KQ4q9xlWU","t":"🚀로켓 개구리🐸","s":"네모아저씨 종이접기","c":"종이접기","d":"5:34","n":1},{"id":"7OLocmVrpwA","t":"박쥐 종이접기","s":"네모아저씨 종이접기","c":"종이접기","d":"5:55","n":1},{"id":"UEHiJ2pKlJI","t":"색종이로 간단한 개구리 접는 방법","s":"네모아저씨 종이접기","c":"종이접기","d":"4:31","n":1},{"id":"n_PdggAKrwE","t":"여름이면 돌아오는","s":"네모아저씨 종이접기","c":"종이접기","d":"3:01","n":1},{"id":"jaIfo0lbXC0","t":"토끼 종이접기","s":"네모아저씨 종이접기","c":"종이접기","d":"9:15","n":1},{"id":"pF_qWhQn69Y","t":"날 수 있는 유일한 포유류! 박쥐 종이 접기","s":"네모아저씨 종이접기","c":"종이접기","d":"9:29","n":1},{"id":"v4f81JgaXxU","t":"고양이 종이 접기","s":"네모아저씨 종이접기","c":"종이접기","d":"14:33","n":1},{"id":"c_4oNhzjVZc","t":"간단한 새 접는방법","s":"네모아저씨 종이접기","c":"종이접기","d":"0:56","n":1},{"id":"uTqYqZOJjxM","t":"색종이로 돌고래 접는방법","s":"네모아저씨 종이접기","c":"종이접기","d":"10:32","n":1},{"id":"mdiye6y3THQ","t":"색종이 한 장으로 귀여운 향고래 접는방법","s":"네모아저씨 종이접기","c":"종이접기","d":"9:16","n":1},{"id":"G1sHo4lfQ_o","t":"털이 긴 강아지 아프간하운드 접는방법","s":"네모아저씨 종이접기","c":"종이접기","d":"7:32","n":1},{"id":"4h939OBSTz8","t":"비둘기 접는방법","s":"네모아저씨 종이접기","c":"종이접기","d":"6:43","n":1},{"id":"YekoouRjKdM","t":"색종이로 나비 접는방법","s":"네모아저씨 종이접기","c":"종이접기","d":"6:15","n":1},{"id":"6t_u9p6SQss","t":"색종이로 베짱이 접는방법, Grasshopper","s":"네모아저씨 종이접기","c":"종이접기","d":"8:31","n":1},{"id":"1Qe-bWHqKvQ","t":"쉬운 장수풍뎅이 접는방법 ,Allomyrina dichotom","s":"네모아저씨 종이접기","c":"종이접기","d":"8:19","n":1},{"id":"5zpVuf73KaM","t":"색종이로 잠자리 접는방법 ,Dragonfly","s":"네모아저씨 종이접기","c":"종이접기","d":"10:20","n":1},{"id":"_rfsiHVyMuc","t":"색종이로 사슴벌레 접는방법 ,Stag beetle","s":"네모아저씨 종이접기","c":"종이접기","d":"6:22","n":1},{"id":"OvuY3LNdcsQ","t":"색종이로 반딧불이 접는방법","s":"네모아저씨 종이접기","c":"종이접기","d":"4:22","n":1},{"id":"zRwXCV85FBo","t":"색종이로 애벌레 접는방법","s":"네모아저씨 종이접기","c":"종이접기","d":"9:19","n":1},{"id":"qhvDLNZGnUw","t":"색종이로 메뚜기 접는방법","s":"네모아저씨 종이접기","c":"종이접기","d":"3:59","n":1},{"id":"kAjUv968bLo","t":"서울에서 부산까지 가는데 걸리는 시간 1년 걸리는 달팽이 종이","s":"네모아저씨 종이접기","c":"종이접기","d":"9:33","n":1},{"id":"t1mhO2NR6TI","t":"색종이로 무당벌레 접는방법","s":"네모아저씨 종이접기","c":"종이접기","d":"10:35","n":1},{"id":"FRjAI3_1w_U","t":"학종이로 점프하는 메뚜기 장난감 만들기 , Jumping gr","s":"네모아저씨 종이접기","c":"종이접기","d":"3:45","n":1},{"id":"fIK2FBdh7WU","t":"색종이로 오징어 접는방법","s":"네모아저씨 종이접기","c":"종이접기","d":"6:07","n":1},{"id":"IjEGfMceAfQ","t":"모자이크 스타 접는방법","s":"네모아저씨 종이접기","c":"종이접기","d":"5:48","n":1},{"id":"me0rd8GW8EI","t":"표창 종이접기","s":"네모아저씨 종이접기","c":"종이접기","d":"5:04","n":1},{"id":"cI4LuoDWZE0","t":"베인스타 접는방법","s":"네모아저씨 종이접기","c":"종이접기","d":"6:11","n":1},{"id":"yJL_kPZl5f0","t":"블렌더스타 접는방법","s":"네모아저씨 종이접기","c":"종이접기","d":"6:10","n":1},{"id":"STkQAYb-9kk","t":"배","s":"네모아저씨 종이접기","c":"종이접기","d":"4:18","n":1},{"id":"s2lxT6FwIdk","t":"라이노스타 스파이크폼","s":"네모아저씨 종이접기","c":"종이접기","d":"7:02","n":1},{"id":"nk197__fLT4","t":"테라스타","s":"네모아저씨 종이접기","c":"종이접기","d":"8:16","n":1},{"id":"2BDTOaRmVcc","t":"스크류볼","s":"네모아저씨 종이접기","c":"종이접기","d":"6:29","n":1},{"id":"Ivcava7PVNo","t":"롱소드","s":"네모아저씨 종이접기","c":"종이접기","d":"7:41","n":1},{"id":"Ax27ab49HXc","t":"핸드백","s":"네모아저씨 종이접기","c":"종이접기","d":"8:35","n":1},{"id":"mWQqqfDI2aw","t":"변형표창 엠버스타 접는방법","s":"네모아저씨 종이접기","c":"종이접기","d":"10:43","n":1},{"id":"3QEMU8Yhh2E","t":"변형표창 프로토스타 접는방법","s":"네모아저씨 종이접기","c":"종이접기","d":"9:56","n":1},{"id":"dESWmFaGZkg","t":"변신표창 웨이브스타 접는방법","s":"네모아저씨 종이접기","c":"종이접기","d":"10:32","n":1},{"id":"E1_tV11IuWo","t":"색종이 네 장으로 조립하는 4색 표창 접는방법","s":"네모아저씨 종이접기","c":"종이접기","d":"10:10","n":1},{"id":"BMAZaYr3dRk","t":"배색무늬변신표창 종이접기","s":"네모아저씨 종이접기","c":"종이접기","d":"10:50","n":1},{"id":"fqQsjoW48sM","t":"흔한표창 변형하기","s":"네모아저씨 종이접기","c":"종이접기","d":"3:26","n":1},{"id":"e41X-v8Meuw","t":"색종이로 프로펠러 만드는 방법","s":"네모아저씨 종이접기","c":"종이접기","d":"3:47","n":1},{"id":"Um4BoGLkioc","t":"용암이 흐르는 화산 종이 접기","s":"네모아저씨 종이접기","c":"종이접기","d":"8:41","n":1},{"id":"ZXIcwquu-7o","t":"색종이 한 장과 풀로 방석 무늬 상자 만들기","s":"네모아저씨 종이접기","c":"종이접기","d":"7:54","n":1},{"id":"PW7fgf8dfZA","t":"전력질주! 종이 제트기 델타소닉 접는방법","s":"네모아저씨 종이접기","c":"종이접기","d":"6:17","n":1},{"id":"G2I2ODSyDQo","t":"꽃 딱지","s":"네모아저씨 종이접기","c":"종이접기","d":"6:56","n":1},{"id":"RZZVu1y72Gg","t":"풀로 붙여 내 맘대로 조립하는 합체 조립 블럭 상자","s":"네모아저씨 종이접기","c":"종이접기","d":"4:29","n":1},{"id":"3EnhTLEnuXQ","t":"방석딱지","s":"네모아저씨 종이접기","c":"종이접기","d":"7:07","n":1},{"id":"GYZLAqiddiM","t":"색종이로 종이배 접는방법","s":"네모아저씨 종이접기","c":"종이접기","d":"7:00","n":1},{"id":"FBXKilclGkg","t":"색종이로 침대와 이불 접는방법","s":"네모아저씨 종이접기","c":"종이접기","d":"13:46","n":1},{"id":"hUafPg4bj44","t":"메신저 종이비행기 접는방법","s":"네모아저씨 종이접기","c":"종이접기","d":"5:32","n":1},{"id":"ggAJo2ijtn4","t":"펜트라 종이비행기 접는방법","s":"네모아저씨 종이접기","c":"종이접기","d":"7:01","n":1},{"id":"3CE2qtPn_Rs","t":"플라밍고레전드 접는방법","s":"네모아저씨 종이접기","c":"종이접기","d":"13:32","n":1},{"id":"2Fhu_fbogdk","t":"오래날리기용 종이비행기","s":"네모아저씨 종이접기","c":"종이접기","d":"8:08","n":1},{"id":"zj1b2P-I69c","t":"긴배꼽 비행기","s":"네모아저씨 종이접기","c":"종이접기","d":"6:21","n":1},{"id":"BBnNbr_TLgs","t":"2025 무림페이퍼 종이비행기대회 일정 및 용지 최초 공개","s":"네모아저씨 종이접기","c":"종이접기","d":"6:30","n":1},{"id":"Sp25V8rmTAY","t":"에어샤크레전드 종이비행기","s":"네모아저씨 종이접기","c":"종이접기","d":"12:59","n":1},{"id":"KfL06Z_jfhE","t":"플라밍고주니어","s":"네모아저씨 종이접기","c":"종이접기","d":"11:17","n":1},{"id":"dC7iMQjperI","t":"플라밍고마스터","s":"네모아저씨 종이접기","c":"종이접기","d":"11:48","n":1},{"id":"F0c6MAsx6yQ","t":"스펙터스피어 종이비행기 / 투창형","s":"네모아저씨 종이접기","c":"종이접기","d":"10:41","n":1},{"id":"7dcXJ9rR1gs","t":"베가본드 종이비행기 / 활공형","s":"네모아저씨 종이접기","c":"종이접기","d":"11:02","n":1},{"id":"hCy-_nal7vs","t":"제너럴X 종이비행기 / 밸런스형","s":"네모아저씨 종이접기","c":"종이접기","d":"5:46","n":1},{"id":"a2V9g2fwR3A","t":"캐리어 종이비행기 / 밸런스형","s":"네모아저씨 종이접기","c":"종이접기","d":"5:29","n":1},{"id":"yqtpRxZWIrs","t":"부메랑 비행 가능한 활공형 페이퍼윙즈 델타 제트 종이비행기 접","s":"네모아저씨 종이접기","c":"종이접기","d":"7:59","n":1},{"id":"lEVIv-3JKnc","t":"스펙터 에센셜 접는방법","s":"네모아저씨 종이접기","c":"종이접기","d":"8:12","n":1},{"id":"JhfTONrMwDw","t":"기린이 되고싶어! 따라쟁이 원숭이🐵","s":"핑크퐁 뮤지컬 동물동화","c":"창작","d":"5:55","n":1},{"id":"AdTaoL8L8ZM","t":"으슥한🌙밤에만 활동하는 동물이 있다고?","s":"핑크퐁 뮤지컬 동물동화","c":"창작","d":"6:03","n":1},{"id":"sp8Hk1Z_p14","t":"방귀 뿡, 점프 팡팡!💨","s":"핑크퐁 뮤지컬 동물동화","c":"창작","d":"5:45","n":1},{"id":"Fvcbfzs1cCA","t":"뿌지직, 응가해도 괜찮아!💩","s":"핑크퐁 뮤지컬 동물동화","c":"창작","d":"6:01","n":1},{"id":"SgcO-CE0AEo","t":"발레리나가 되고 싶어!","s":"핑크퐁 뮤지컬 동물동화","c":"창작","d":"5:57","n":1},{"id":"PyuZB0Vkr4E","t":"누가 내 도토리를 가져갔을까?","s":"핑크퐁 뮤지컬 동물동화","c":"창작","d":"6:03","n":1},{"id":"RmtjO_mdt8E","t":"알쏭달쏭 누구 알일까?","s":"핑크퐁 뮤지컬 동물동화","c":"창작","d":"6:16","n":1},{"id":"hW2Hq-NAP00","t":"내 꼬리가 없어졌어!","s":"핑크퐁 뮤지컬 동물동화","c":"창작","d":"5:48","n":1},{"id":"-87lbWidb9U","t":"마법의 줄무늬","s":"핑크퐁 뮤지컬 동물동화","c":"창작","d":"5:59","n":1},{"id":"zxcVt99ZJik","t":"멋진 목소리를 갖고 싶어!🎶","s":"핑크퐁 뮤지컬 동물동화","c":"창작","d":"6:12","n":1},{"id":"3yS-u5_6JlE","t":"크앙~ 용감한 사자가 되고 싶어요!","s":"핑크퐁 뮤지컬 동물동화","c":"창작","d":"5:53","n":1},{"id":"-09DDtA1gZg","t":"뒤뚱뒤뚱 펭귄 댄스 🐧","s":"핑크퐁 뮤지컬 동물동화","c":"창작","d":"5:51","n":1},{"id":"T822uWxsjuQ","t":"이야이야오~ 농장 동물 합창단","s":"핑크퐁 뮤지컬 동물동화","c":"창작","d":"6:02","n":1},{"id":"Iy6oFpl8oRY","t":"나랑 결혼해줄래? 🩷 동물 결혼식","s":"핑크퐁 뮤지컬 동물동화","c":"창작","d":"5:43","n":1},{"id":"DxXApkq9I5k","t":"사자 VS 호랑이, 동물의 왕은 누구?!","s":"핑크퐁 뮤지컬 동물동화","c":"창작","d":"6:05","n":1},{"id":"Pe85HRcBEiU","t":"느릿느릿~ 나무늘보가 할머니네 가요","s":"핑크퐁 뮤지컬 동물동화","c":"창작","d":"6:01","n":1},{"id":"7RKU4Adsm_Q","t":"쿨쿨~ 동물들의 겨울잠 호텔","s":"핑크퐁 뮤지컬 동물동화","c":"창작","d":"6:04","n":1},{"id":"-82iErB-TpM","t":"가장 용맹한 독수리는 누구일까? 🦅","s":"핑크퐁 뮤지컬 동물동화","c":"창작","d":"6:04","n":1},{"id":"8fi2OvZpdYU","t":"달려 달려! 가장 빠른 동물은 누구?! 🐆","s":"핑크퐁 뮤지컬 동물동화","c":"창작","d":"5:42","n":1},{"id":"qEPE-FmlOKE","t":"뽀득뽀득🫧 바다 청소 대작전","s":"핑크퐁 뮤지컬 동물동화","c":"창작","d":"5:45","n":1},{"id":"JBhKilxOFF0","t":"붕붕구조대의 대활약","s":"핑크퐁 자동차 동화","c":"창작","d":"5:09","n":1},{"id":"ZtHRq-GH93M","t":"미미, 초초, 피피가 구급차를 탔어요","s":"핑크퐁 자동차 동화","c":"창작","d":"5:03","n":1},{"id":"lowxmG42lHU","t":"힘센 덤프트럭 통통이","s":"핑크퐁 자동차 동화","c":"창작","d":"4:02","n":1},{"id":"OpzlV2n2DfU","t":"출동! 미니 소방차의 대활약","s":"핑크퐁 자동차 동화","c":"창작","d":"4:35","n":1},{"id":"EqTWmDqJu-w","t":"최고의 트럭믹서 용감이와 꼼꼼이","s":"핑크퐁 자동차 동화","c":"창작","d":"5:42","n":1},{"id":"3twrOTvx35I","t":"멋지구나 삐요삐요","s":"핑크퐁 자동차 동화","c":"창작","d":"4:53","n":1},{"id":"O5CrUC7-NvY","t":"용감한 소방차 뚜뚜와 뿌뿌","s":"핑크퐁 자동차 동화","c":"창작","d":"4:19","n":1},{"id":"AEdwylatqAo","t":"원숭이네 집에 불이 났어요","s":"핑크퐁 자동차 동화","c":"창작","d":"3:36","n":1},{"id":"DaliSsrhwTU","t":"행운의 비행기 클로버와 떠나는 여행","s":"핑크퐁 자동차 동화","c":"창작","d":"5:04","n":1},{"id":"Y-6exAuTZsk","t":"꼬마 레이싱카 쌩쌩이","s":"핑크퐁 자동차 동화","c":"창작","d":"4:52","n":1},{"id":"z4K0p8DBdU4","t":"꼬마 우주선 로키와 함께 우주탐험","s":"핑크퐁 자동차 동화","c":"창작","d":"4:48","n":1},{"id":"pDxO8CP3X6U","t":"나는야 슈퍼 경찰차 삐요","s":"핑크퐁 자동차 동화","c":"창작","d":"4:14","n":1},{"id":"9MdjW2dSix8","t":"마음을 읽는 모자","s":"안녕마음아","c":"창작","d":"9:42","n":1},{"id":"FdprhNHu00o","t":"댕기 머리 덕구, 어학당에 가다","s":"내 친구 역사공룡","c":"지식","d":"11:19","n":1},{"id":"Y68LPkGfnZM","t":"활 잘 쏘는 아이, 주몽","s":"내 친구 역사공룡","c":"지식","d":"9:46","n":1}];
+
+const ENG_VIDEOS = [{"id":"3pYdQIHUC7g","t":"Ruby's Piano Practice / Max's Bath / Max's Bedtime","s":"맥스앤루비","c":"영어","d":"23:35","e":1},{"id":"4GpPvMbLtN0","t":"Hide and Seek / Max's Breakfast / Louise's Secret","s":"맥스앤루비","c":"영어","d":"23:34","e":2},{"id":"cQh9E959sik","t":"Max Misses the Bus / Max's Wormcake / Max's Rainy Day","s":"맥스앤루비","c":"영어","d":"23:27","e":3},{"id":"OxTUzk4HkeI","t":"Camp Out / Ruby's Clubhouse / Max's Picnic","s":"맥스앤루비","c":"영어","d":"23:34","e":4},{"id":"kPCws2iyCjw","t":"Max's Halloween / Ruby's Leaf Collection / The Blue Tarantula","s":"맥스앤루비","c":"영어","d":"23:34","e":5},{"id":"L6i9UyvDbpY","t":"Ruby's Merit Badge / Max's Apple / Quiet Max","s":"맥스앤루비","c":"영어","d":"23:32","e":6},{"id":"ZUcrO8at1-E","t":"Max Cleans Up / Max's Cuckoo Clock / Ruby's Jewelry Box","s":"맥스앤루비","c":"영어","d":"23:34","e":7},{"id":"Pw3PvS7ndkE","t":"Bunny Cakes / Bunny Party / Bunny Money","s":"맥스앤루비","c":"영어","d":"23:34","e":8},{"id":"FcI3bcQau0w","t":"Max's Birthday / Max's New Suit / Goodnight Max","s":"맥스앤루비","c":"영어","d":"23:34","e":9},{"id":"AOCBuzvmYbw","t":"Max's Christmas / Ruby's Snow Queen / Max's Rocket Run","s":"맥스앤루비","c":"영어","d":"23:33","e":10},{"id":"ZapJAE52WuU","t":"Max's Chocolate Chicken / Ruby's Beauty Shop / Max Drives Away","s":"맥스앤루비","c":"영어","d":"23:34","e":11},{"id":"Bj6ELqern2s","t":"Ruby's Lemonade Stand / Ruby's Rummage Sale / Ruby's Magic Act","s":"맥스앤루비","c":"영어","d":"23:34","e":12},{"id":"yDzNbDGHZlA","t":"Max's Valentine / Ruby Flies a Kite / Super Max","s":"맥스앤루비","c":"영어","d":"23:33","e":13},{"id":"FlsjVLKx4Cw","t":"Max's Work of Art / Max Meets Morris / Ruby's Scavenger Hunt","s":"맥스앤루비","c":"영어","d":"23:34","e":14},{"id":"Ews1p6G0_g8","t":"Ruby's Hiccups / The Big Picture / Ruby's Stage Show","s":"맥스앤루비","c":"영어","d":"23:35","e":15},{"id":"yTad3YpcOqI","t":"Max's Froggy Friend / Max's Music / Max Gets Wet","s":"맥스앤루비","c":"영어","d":"23:34","e":16},{"id":"01HoqB6O-Zs","t":"Ruby's Tea Party / Max Is It / Ruby's Science Project","s":"맥스앤루비","c":"영어","d":"23:34","e":17},{"id":"DU3RYFrtVPU","t":"Ruby's Panda Prize / Ruby's Rollerskates / Ghost Bunny","s":"맥스앤루비","c":"영어","d":"23:34","e":18},{"id":"j-ZkT1Tf3wE","t":"Max's Bug Salad / Ruby's Beach Party / Super Max to the Rescue","s":"맥스앤루비","c":"영어","d":"23:34","e":19},{"id":"2XXUy036sFk","t":"Max's Dragon Shirt / Max's Rabbit Racer / Roger's Choice","s":"맥스앤루비","c":"영어","d":"23:36","e":20},{"id":"4-hxfQ_-1lM","t":"Ruby's Pajama Party / Baby Max / Bunny Scout Brownies","s":"맥스앤루비","c":"영어","d":"23:34","e":21},{"id":"UPD7aaZVsjU","t":"Max's Shadow / Max Remembers / Ruby's Candy Store","s":"맥스앤루비","c":"영어","d":"23:34","e":22},{"id":"tBYTvNyIfhc","t":"Max's Check-up / Max's Prize / Space Max","s":"맥스앤루비","c":"영어","d":"23:34","e":23},{"id":"6yAZwnXFgM4","t":"Ruby's Figure Eight / Ruby's Surprise Party / Ruby's Tent","s":"맥스앤루비","c":"영어","d":"23:33","e":24},{"id":"jhzz0oOMdxQ","t":"Ruby Writes a Story / Max's Dominoes / Grandma's Attic","s":"맥스앤루비","c":"영어","d":"23:34","e":25},{"id":"gbA7SuD0X9U","t":"Max's Thanksgiving / Max's Pretend Friend / Fireman Max","s":"맥스앤루비","c":"영어","d":"23:34","e":26},{"id":"Hfu2RqVRsRE","t":"The Party Bus Makeover!","s":"페파피그","c":"영어","d":"2:00:00","e":1},{"id":"XJZ4Q2ZNYtk","t":"Big Paint Powder Party!","s":"페파피그","c":"영어","d":"2:00:00","e":2},{"id":"ipLpmkYOdJI","t":"Mummy Pig's Big Announcement!","s":"페파피그","c":"영어","d":"2:00:00","e":3},{"id":"JqOn-rhjzp4","t":"Time-Traveling Lift!","s":"페파피그","c":"영어","d":"2:00:00","e":4},{"id":"JZUokiOqPpA","t":"Japanese Robot Restaurant","s":"페파피그","c":"영어","d":"2:00:00","e":5},{"id":"FuK0wE8yMVo","t":"Mother's Day Cake Making!","s":"페파피그","c":"영어","d":"2:00:00","e":6},{"id":"KDuFT8sTEEg","t":"Noisy Night-Time Disaster","s":"페파피그","c":"영어","d":"2:00:00","e":7},{"id":"l7kbZtlfi6E","t":"Mine and Craft Adventure!","s":"페파피그","c":"영어","d":"2:00:00","e":8},{"id":"FbhiyEUK3D8","t":"Mummy Pig's Cravings!","s":"페파피그","c":"영어","d":"2:00:00","e":9},{"id":"GFy8i1mlDpg","t":"Sibling Rivalry!","s":"페파피그","c":"영어","d":"2:00:00","e":10},{"id":"i6X2pbJkmNM","t":"Jelly Dragon Spy Mission","s":"페파피그","c":"영어","d":"2:00:00","e":11},{"id":"0PvBGsp3xo8","t":"Mummy Pig's Baby Check-up","s":"페파피그","c":"영어","d":"2:00:00","e":12},{"id":"feAiiUiDSUs","t":"Super Vending Machine Fun","s":"페파피그","c":"영어","d":"2:00:00","e":13},{"id":"jUBQuavc3rY","t":"Peppa Learns About Hazards","s":"페파피그","c":"영어","d":"2:00:00","e":14},{"id":"Mgtl4E-WPmU","t":"High Tech Puzzle Game Room","s":"페파피그","c":"영어","d":"2:00:00","e":15},{"id":"avE80wxng1A","t":"Dragons by the Dungeons","s":"페파피그","c":"영어","d":"2:00:00","e":16},{"id":"_AksfPrk-Jg","t":"The Pig Gender Reveal!","s":"페파피그","c":"영어","d":"2:00:00","e":17},{"id":"8i0E7eeWNrc","t":"Ultimate Food Truck Battle!","s":"페파피그","c":"영어","d":"2:00:00","e":18},{"id":"wOgFSx7F5LA","t":"Baby Shower Party Games!","s":"페파피그","c":"영어","d":"2:00:00","e":19},{"id":"MANdQbZSLS0","t":"The Fire-Breathing Flu!","s":"페파피그","c":"영어","d":"2:00:00","e":20},{"id":"tPVS1PWklfo","t":"George Stitches a Wacky Alien Toy","s":"페파피그","c":"영어","d":"2:00:00","e":21},{"id":"cqlJL9tGq-g","t":"Colourful Camp Treasure Hunt","s":"페파피그","c":"영어","d":"2:00:00","e":22},{"id":"5UW_sR0vdGY","t":"The Incredible Techno Slide","s":"페파피그","c":"영어","d":"2:00:00","e":23},{"id":"_U06SmoQp3I","t":"Super Speedy Breakfast Machine","s":"페파피그","c":"영어","d":"2:00:00","e":24},{"id":"KrshGTSBvvs","t":"Evie's Ultrasound","s":"페파피그","c":"영어","d":"2:00:00","e":25},{"id":"d8nFAhU50Xs","t":"New House Sleepover","s":"페파피그","c":"영어","d":"2:00:00","e":26},{"id":"OSBpaZw-6-8","t":"Decorating the New Bedroom","s":"페파피그","c":"영어","d":"2:00:00","e":27},{"id":"1RxGN38HPco","t":"Mystery Storage Doors","s":"페파피그","c":"영어","d":"2:00:00","e":28},{"id":"EbU_Uz5xKSg","t":"New Car Test-Drive","s":"페파피그","c":"영어","d":"2:00:00","e":29},{"id":"GZPGhdoQf18","t":"Baby-Proofing the New House","s":"페파피그","c":"영어","d":"2:00:00","e":30},{"id":"xzhfEoGkuv4","t":"Baby Evie is Home!","s":"페파피그","c":"영어","d":"2:00:00","e":31},{"id":"voMF9UkI1R8","t":"Doctor Peppa's Cardboard Hospital","s":"페파피그","c":"영어","d":"2:00:00","e":32},{"id":"f01YRK4R7tE","t":"Ice Cream Factory","s":"페파피그","c":"영어","d":"2:00:00","e":33},{"id":"fiHQdX1WoS0","t":"Evie's Fantastical Bedtime Story","s":"페파피그","c":"영어","d":"2:00:00","e":34},{"id":"a--2lZhL_EE","t":"Hide & Seek Housewarming Party","s":"페파피그","c":"영어","d":"2:00:00","e":35},{"id":"pueR2Y2Thgw","t":"Wild Dinosaur Safari","s":"페파피그","c":"영어","d":"2:00:00","e":36},{"id":"LAq2502IDTU","t":"Baby Monitor Watchout!","s":"페파피그","c":"영어","d":"2:00:00","e":37},{"id":"IuLy4G_FckM","t":"Daddy Pig's Emergency Room Accident","s":"페파피그","c":"영어","d":"2:00:00","e":38},{"id":"LWae9IktP54","t":"Toilet Factory Fun!","s":"페파피그","c":"영어","d":"2:00:00","e":39},{"id":"x8EejINh8vc","t":"Super Silly Photo Filters","s":"페파피그","c":"영어","d":"2:00:00","e":40},{"id":"M3JwYrzaCNE","t":"Peppa Catches a Giant Bug","s":"페파피그","c":"영어","d":"2:00:00","e":41},{"id":"XtePY7340wo","t":"Crazy Colourful Bathtub!","s":"페파피그","c":"영어","d":"2:00:00","e":42},{"id":"hzVaJ-4hjPw","t":"George Builds a Mega Race Track!","s":"페파피그","c":"영어","d":"2:00:00","e":43},{"id":"hAV__VrFW2Y","t":"Evie's Sensory Room Fun!","s":"페파피그","c":"영어","d":"2:00:00","e":44},{"id":"zc7zbPaGWAg","t":"Super High Tree Top Obstacles","s":"페파피그","c":"영어","d":"2:00:00","e":45},{"id":"oWayeixv8f0","t":"The Floor is Lava!","s":"페파피그","c":"영어","d":"2:00:00","e":46},{"id":"fHq_v2Xta_k","t":"Evie's Lazy River Ride","s":"페파피그","c":"영어","d":"2:00:00","e":47},{"id":"e_istUpooBs","t":"Peppa Helps Baby Evie Sleep","s":"페파피그","c":"영어","d":"2:00:00","e":48},{"id":"uaFH7A7u9xs","t":"George Finds a Mystery Red Button","s":"페파피그","c":"영어","d":"2:00:00","e":49},{"id":"U2i-t7jVVXA","t":"Mini Steam Train Ride","s":"페파피그","c":"영어","d":"2:00:00","e":50},{"id":"pG_imikVkMQ","t":"Super Rainbow Buffet","s":"페파피그","c":"영어","d":"2:00:00","e":51},{"id":"nituOrH_pVQ","t":"Guess Who? Picture Frame Game","s":"페파피그","c":"영어","d":"2:00:00","e":52},{"id":"yvmLjZMT44E","t":"Peppa Gets Superpowers","s":"페파피그","c":"영어","d":"2:00:00","e":53},{"id":"dJzUromqY-g","t":"Peppa's Epic Cardboard Houses","s":"페파피그","c":"영어","d":"2:00:00","e":54},{"id":"liZZA0YiMqk","t":"Toy Repair Hospital","s":"페파피그","c":"영어","d":"2:00:00","e":55},{"id":"gjAWQnd7o_k","t":"Peppa Opens a Coffee Shop!","s":"페파피그","c":"영어","d":"2:00:00","e":56},{"id":"487Dvi5OQfs","t":"Spooky Ghost Train (Halloween)","s":"페파피그","c":"영어","d":"2:00:00","e":57},{"id":"nNotjVE5Fes","t":"The Infinite Escalator Ride!","s":"페파피그","c":"영어","d":"2:00:00","e":58},{"id":"sLJNMNdsJGk","t":"Peppa & Evie Eat a Giant Croissant","s":"페파피그","c":"영어","d":"2:00:00","e":59},{"id":"ZV9xsRyonwM","t":"Peppa Builds a Fort!","s":"페파피그","c":"영어","d":"2:00:00","e":60},{"id":"JoWR68v-rY4","t":"Hot vs Cold Holiday!","s":"페파피그","c":"영어","d":"2:00:00","e":61},{"id":"xkFDe4xCXhE","t":"Peppa Finds a Real Dinosaur Fossil!","s":"페파피그","c":"영어","d":"2:00:00","e":62},{"id":"-7Vh6oXWhy4","t":"Underground Water Factory","s":"페파피그","c":"영어","d":"2:00:00","e":63},{"id":"Z8r5rxhViVU","t":"Daddy Pig Has a Princess Party!","s":"페파피그","c":"영어","d":"2:00:00","e":64},{"id":"sWGjNrYUo4o","t":"Halloween Costume Disaster!","s":"페파피그","c":"영어","d":"2:00:00","e":65},{"id":"Golo9FjQe18","t":"Baby Evie's Mystery Taste Test!","s":"페파피그","c":"영어","d":"2:00:00","e":66},{"id":"W5Z-XWaUe4Y","t":"Peppa & Suzy's Argument!","s":"페파피그","c":"영어","d":"2:00:00","e":67},{"id":"FJAvCHpnmXM","t":"Baby Evie's Firework Night","s":"페파피그","c":"영어","d":"2:00:00","e":68},{"id":"P9OA-DFo_9c","t":"Peppa Becomes a Firefighter","s":"페파피그","c":"영어","d":"2:00:00","e":69},{"id":"FmedxS8RDL4","t":"High Tech Train!","s":"페파피그","c":"영어","d":"2:00:00","e":70},{"id":"w2ccqSnqIsk","t":"Evie's Check Up","s":"페파피그","c":"영어","d":"2:00:00","e":71},{"id":"ZfTQPAKONi4","t":"Daddy Pig's Extreme Makeover!","s":"페파피그","c":"영어","d":"2:00:00","e":72},{"id":"gyePvIPXoEQ","t":"Baby Evie's Big Dinner","s":"페파피그","c":"영어","d":"2:00:00","e":73},{"id":"buIF3qbCGWg","t":"Peppa Opens a School!","s":"페파피그","c":"영어","d":"2:00:00","e":74},{"id":"onBN9h2q7OI","t":"Peppa Goes to the Funny Museum!","s":"페파피그","c":"영어","d":"2:00:00","e":75},{"id":"MjGebXsl94I","t":"Evie Meets the Rabbit Twins!","s":"페파피그","c":"영어","d":"2:00:00","e":76},{"id":"xGhIEtOZPi4","t":"Christmas Eve with Granny & Grandpa Pig!","s":"페파피그","c":"영어","d":"2:00:00","e":77},{"id":"OgW7r3YsS24","t":"Peppa's Christmas Light Walk","s":"페파피그","c":"영어","d":"2:00:00","e":78},{"id":"APan8FwMwpE","t":"Futuristic Karaoke Fun","s":"페파피그","c":"영어","d":"2:00:00","e":79},{"id":"3CHDEnYf62k","t":"Daddy Pig Takes an Icy Plunge","s":"페파피그","c":"영어","d":"2:00:00","e":80},{"id":"eQhvVBKUnVQ","t":"Peppa Unboxes a Mystery Toy","s":"페파피그","c":"영어","d":"2:00:00","e":81},{"id":"y4--k3YDOPI","t":"Peppa Gets Snowed In!","s":"페파피그","c":"영어","d":"2:00:00","e":82},{"id":"CoE66qDNMt8","t":"Massive Christmas Buffet","s":"페파피그","c":"영어","d":"2:00:00","e":83},{"id":"2R3xwUpFIgY","t":"Dollhouse Disaster!","s":"페파피그","c":"영어","d":"2:00:00","e":84},{"id":"rvsVuXyyt4c","t":"Peppa Brushes Giant Teeth","s":"페파피그","c":"영어","d":"2:00:00","e":85},{"id":"sOAoFBC1ld0","t":"George's Video Call Confusion","s":"페파피그","c":"영어","d":"2:00:00","e":86},{"id":"yWkrI5eLJmo","t":"Super Indoor Water Park Adventure","s":"페파피그","c":"영어","d":"2:00:00","e":87},{"id":"6xREtNRk-DI","t":"George's Day in the Life","s":"페파피그","c":"영어","d":"2:00:00","e":88},{"id":"WndBMQRpLp8","t":"Peppa's Valentine's Scrapbook","s":"페파피그","c":"영어","d":"2:00:00","e":89},{"id":"3jwrWkR7-3I","t":"Valentine's Super Spy Mission","s":"페파피그","c":"영어","d":"2:00:00","e":90},{"id":"ou87w6-p41E","t":"George Plays Oink & Seek","s":"페파피그","c":"영어","d":"2:00:00","e":91},{"id":"IJRHDDFg4ig","t":"Watermelon Rubber-Band Experiment","s":"페파피그","c":"영어","d":"2:00:00","e":92},{"id":"tq2zBnPJexI","t":"George's Cinema Visit","s":"페파피그","c":"영어","d":"2:00:00","e":93},{"id":"2RuuiIp1YTo","t":"Peppa's Mega Electric Race Track","s":"페파피그","c":"영어","d":"2:00:00","e":94},{"id":"98lKavSxIMw","t":"George's Video Game Disaster","s":"페파피그","c":"영어","d":"2:00:00","e":95},{"id":"_DHH-bAauFo","t":"Painting with Baby Evie!","s":"페파피그","c":"영어","d":"2:00:00","e":96},{"id":"MO28mYIlR_k","t":"George's Hearing Aid Story","s":"페파피그","c":"영어","d":"2:00:00","e":97},{"id":"EeMG-oxhXw0","t":"Daddy's Mystery Itch!","s":"페파피그","c":"영어","d":"2:00:00","e":98},{"id":"8Q7f_gCh_CI","t":"Noisy Sci-Fi Convention","s":"페파피그","c":"영어","d":"2:00:00","e":99},{"id":"smYAlnKV3pQ","t":"George Learns Fire Station Safety","s":"페파피그","c":"영어","d":"2:00:00","e":100},{"id":"bTcO1-LZQS4","t":"Caillou at the Market","s":"까이유","c":"영어","d":"19:09","e":1},{"id":"HQhXT1Nhasc","t":"Caillou at the Dentist","s":"까이유","c":"영어","d":"14:48","e":2},{"id":"BWVrrBtqhLU","t":"Caillou at the Restaurant","s":"까이유","c":"영어","d":"13:56","e":3},{"id":"P3y-Ch3Jktc","t":"Where's Gilbert?","s":"까이유","c":"영어","d":"30:51","e":4},{"id":"rLS-LmsbK9k","t":"Caillou's Favourite Shirt","s":"까이유","c":"영어","d":"26:50","e":5},{"id":"1UTvi9TNYBg","t":"Caillou Dances with Grandma","s":"까이유","c":"영어","d":"18:23","e":6},{"id":"dmE7obBf-TA","t":"Caillou Fights with Rosie","s":"까이유","c":"영어","d":"26:59","e":7},{"id":"Sd_cDvEHL8o","t":"Captain Caillou","s":"까이유","c":"영어","d":"35:52","e":8},{"id":"x4RfaDy0F4A","t":"Caillou's Valentine","s":"까이유","c":"영어","d":"22:43","e":9},{"id":"wefBkQ_9BMQ","t":"Caillou Takes the Subway","s":"까이유","c":"영어","d":"23:24","e":10},{"id":"WPUpuZesVuk","t":"Caillou's Hiccups","s":"까이유","c":"영어","d":"45:38","e":11},{"id":"cGo60pp_9IM","t":"Caillou Goes to the Beach","s":"까이유","c":"영어","d":"56:24","e":12},{"id":"YCbz6_9hWFY","t":"Caillou Rides the School Bus","s":"까이유","c":"영어","d":"50:11","e":13},{"id":"IZicgC6R2hs","t":"Space Ranger Caillou","s":"까이유","c":"영어","d":"1:01:09","e":14},{"id":"95wVFcqOrDM","t":"Caillou's Trick or Treat","s":"까이유","c":"영어","d":"35:50","e":15},{"id":"9pXDn7rJ-B0","t":"Caillou's New Friend","s":"까이유","c":"영어","d":"30:47","e":16},{"id":"f42nx7yYJPw","t":"Caillou's Thanksgiving","s":"까이유","c":"영어","d":"30:37","e":17},{"id":"Oonrno3lwh4","t":"Caillou's Birthday Party","s":"까이유","c":"영어","d":"30:44","e":18},{"id":"0cjQLDDN6so","t":"Caillou's Holiday Special","s":"까이유","c":"영어","d":"34:56","e":19},{"id":"JdnEYYj1UVE","t":"Caillou Goes Fishing","s":"까이유","c":"영어","d":"35:49","e":20},{"id":"MSKDigDz3Bg","t":"Caillou at the Farm","s":"까이유","c":"영어","d":"34:40","e":21},{"id":"v0lDVXKwRuE","t":"Caillou's Jungle Adventure","s":"까이유","c":"영어","d":"33:26","e":22},{"id":"loXy-gNNX9M","t":"Caillou at the Animal Farm","s":"까이유","c":"영어","d":"1:37:29","e":23},{"id":"ZeKgf2CNu9Q","t":"Caillou Gets Chicken Pox","s":"까이유","c":"영어","d":"31:46","e":24},{"id":"D5yT6s9JU6Y","t":"Caillou and the Environment","s":"까이유","c":"영어","d":"1:41:47","e":25},{"id":"vv_n2TQxpFQ","t":"Caillou at the Doctor","s":"까이유","c":"영어","d":"32:44","e":26},{"id":"FJLeok-kuI4","t":"Caillou the Firefighter","s":"까이유","c":"영어","d":"31:46","e":27},{"id":"SNaAaRsbsy4","t":"Caillou Takes a Bath","s":"까이유","c":"영어","d":"34:19","e":28},{"id":"7mdtWDP2i2s","t":"Caillou is a Little Artist","s":"까이유","c":"영어","d":"31:29","e":29},{"id":"WQlzxfw5EDQ","t":"Super Hero Caillou","s":"까이유","c":"영어","d":"31:12","e":30},{"id":"jVeYnCehEFE","t":"One","s":"넘버블럭스","c":"영어","d":"5:05","e":1},{"id":"bz2oWyDjgbc","t":"Another One","s":"넘버블럭스","c":"영어","d":"5:05","e":2},{"id":"aJzaNIpbUZo","t":"Two","s":"넘버블럭스","c":"영어","d":"5:05","e":3},{"id":"6-duQqX5ECs","t":"Three","s":"넘버블럭스","c":"영어","d":"5:05","e":4},{"id":"IqkSbJqplpg","t":"One, Two, Three","s":"넘버블럭스","c":"영어","d":"5:05","e":5},{"id":"Wafr8h4EsXg","t":"Four","s":"넘버블럭스","c":"영어","d":"5:05","e":6},{"id":"-U1wQ0gu0Es","t":"Five","s":"넘버블럭스","c":"영어","d":"5:05","e":7},{"id":"yKAttOvgWJc","t":"Three Little Pigs","s":"넘버블럭스","c":"영어","d":"5:05","e":8},{"id":"37E3wokWzlU","t":"Off We Go","s":"넘버블럭스","c":"영어","d":"5:05","e":9},{"id":"Ap5kgJ-bpEQ","t":"How to Count","s":"넘버블럭스","c":"영어","d":"5:05","e":10},{"id":"M2u_jRHYUh0","t":"Stampolines","s":"넘버블럭스","c":"영어","d":"5:05","e":11},{"id":"fJ6k7vkV99o","t":"The Whole of Me","s":"넘버블럭스","c":"영어","d":"5:05","e":12},{"id":"Vyx-oZpnPhY","t":"The Terrible Twos","s":"넘버블럭스","c":"영어","d":"5:05","e":13},{"id":"Kv_j6gpD5Jo","t":"Holes","s":"넘버블럭스","c":"영어","d":"5:05","e":14},{"id":"q4RTnmfOSNI","t":"Hide and Seek","s":"넘버블럭스","c":"영어","d":"5:05","e":15},{"id":"X5Q18PkuLtM","t":"Six","s":"넘버블럭스","c":"영어","d":"5:05","e":16},{"id":"NVJ7uXC1tYU","t":"Seven","s":"넘버블럭스","c":"영어","d":"5:05","e":17},{"id":"4DBmy4sOFis","t":"Eight","s":"넘버블럭스","c":"영어","d":"5:05","e":18},{"id":"5hGh6rqH4U4","t":"Nine","s":"넘버블럭스","c":"영어","d":"5:05","e":19},{"id":"ZNNUo-uQYwQ","t":"Ten","s":"넘버블럭스","c":"영어","d":"5:05","e":20},{"id":"S7CYJ9US2fk","t":"Just Add One","s":"넘버블럭스","c":"영어","d":"5:05","e":21},{"id":"O7VKyV43SBE","t":"Blast Off","s":"넘버블럭스","c":"영어","d":"5:05","e":22},{"id":"BO_pxx340iU","t":"Counting Sheep","s":"넘버블럭스","c":"영어","d":"5:05","e":23},{"id":"CD4oKyOuINc","t":"Double Trouble","s":"넘버블럭스","c":"영어","d":"5:05","e":24},{"id":"QR1_9b4H_Y0","t":"The Three Threes","s":"넘버블럭스","c":"영어","d":"5:05","e":25},{"id":"UdmHrpyZfQc","t":"Odds and Evens","s":"넘버블럭스","c":"영어","d":"5:05","e":26},{"id":"3pbyveE9C-4","t":"Fluffies","s":"넘버블럭스","c":"영어","d":"5:05","e":27},{"id":"SkuHXMiJwFw","t":"The Two Tree","s":"넘버블럭스","c":"영어","d":"5:05","e":28},{"id":"cxGC0G273KI","t":"Numberblock Castle","s":"넘버블럭스","c":"영어","d":"5:05","e":29},{"id":"ynTb9shdZLY","t":"Ten Green Bottles","s":"넘버블럭스","c":"영어","d":"5:05","e":30},{"id":"xnHUf9zqU_U","t":"Once Upon a Time","s":"넘버블럭스","c":"영어","d":"4:35","e":31},{"id":"Ii3E4zLEAuU","t":"Blockzilla","s":"넘버블럭스","c":"영어","d":"4:35","e":32},{"id":"9UxTopiIUvM","t":"The Numberblocks Express","s":"넘버블럭스","c":"영어","d":"4:35","e":33},{"id":"NtQplzWz-uQ","t":"Fruit Salad","s":"넘버블럭스","c":"영어","d":"4:35","e":34},{"id":"LtmpIjNnqsI","t":"Zero!","s":"넘버블럭스","c":"영어","d":"4:35","e":35},{"id":"uAuf7o4AkeA","t":"Now We are Six to Ten!","s":"넘버블럭스","c":"영어","d":"4:35","e":36},{"id":"fng05gvXr9c","t":"Numberblobs","s":"넘버블럭스","c":"영어","d":"4:35","e":37},{"id":"iFvpDuT6d9I","t":"Building Blocks","s":"넘버블럭스","c":"영어","d":"4:35","e":38},{"id":"AAvZQsppeLE","t":"Peekaboo!","s":"넘버블럭스","c":"영어","d":"4:35","e":39},{"id":"yk4NteouHdI","t":"Hiccups!","s":"넘버블럭스","c":"영어","d":"4:35","e":40},{"id":"s62mQ0oh9Lc","t":"What's the Difference?","s":"넘버블럭스","c":"영어","d":"4:35","e":41},{"id":"rB9Xs0DR864","t":"Numberblock Rally!","s":"넘버블럭스","c":"영어","d":"4:35","e":42},{"id":"gUnU4hUqeR0","t":"Five and Friends","s":"넘버블럭스","c":"영어","d":"4:35","e":43},{"id":"FRGaDEmb4tI","t":"Octoblock to the Rescue","s":"넘버블럭스","c":"영어","d":"4:35","e":44},{"id":"xd4KfYY_fCs","t":"Ten Again!","s":"넘버블럭스","c":"영어","d":"4:35","e":45},{"id":"YA9sJ1RIdu0","t":"Flatland","s":"넘버블럭스","c":"영어","d":"4:35","e":46},{"id":"Ev0TbEfkMCU","t":"Pattern Palace","s":"넘버블럭스","c":"영어","d":"4:35","e":47},{"id":"07TDOl3Won8","t":"The Legend of Big Tum","s":"넘버블럭스","c":"영어","d":"4:35","e":48},{"id":"D-w6zSAAlkk","t":"Mirror, Mirror","s":"넘버블럭스","c":"영어","d":"4:35","e":49},{"id":"V13dlKqRL1E","t":"The Wrong Number","s":"넘버블럭스","c":"영어","d":"4:35","e":50},{"id":"TozH7t_cymc","t":"Eleven","s":"넘버블럭스","c":"영어","d":"4:35","e":51},{"id":"TnCmfAdbWv8","t":"Twelve!","s":"넘버블럭스","c":"영어","d":"4:35","e":52},{"id":"PcCXuqmvfWM","t":"The Way of the Rectangle","s":"넘버블럭스","c":"영어","d":"4:35","e":53},{"id":"XnMPuxDtrbE","t":"Ride the Rays!","s":"넘버블럭스","c":"영어","d":"4:35","e":54},{"id":"myDRecuhRgk","t":"Block Star!","s":"넘버블럭스","c":"영어","d":"4:35","e":55},{"id":"oaKd5Q9HLIQ","t":"Thirteen","s":"넘버블럭스","c":"영어","d":"4:35","e":56},{"id":"2lrGQZlhWQ8","t":"Fourteen","s":"넘버블럭스","c":"영어","d":"4:35","e":57},{"id":"mkm2CYsmKLA","t":"Fifteen!","s":"넘버블럭스","c":"영어","d":"4:35","e":58},{"id":"D-s8jUTJEQM","t":"Tween Scenes!","s":"넘버블럭스","c":"영어","d":"4:35","e":59},{"id":"Y4Fx3z5fAWY","t":"Steps Squads","s":"넘버블럭스","c":"영어","d":"4:35","e":60}];
+VIDEOS.unshift(...ENG_VIDEOS);
+const AGES = [
+  {key:'all', label:'전체'},
+  {key:'34',  label:'3~4세'},
+  {key:'56',  label:'5~6세'},
+  {key:'7',   label:'7세 이상'}
+];
+const A_ALL = ['34','56','7'], A_YOUNG = ['34','56'], A_MID = ['56','7'];
+const SERIES_AGES = {
+  '맥스앤루비':A_YOUNG, '페파피그':A_YOUNG, '까이유':A_YOUNG, '넘버블럭스':A_ALL,
+  '한글용사 아이야':A_MID, '한글이 야호':A_MID, '한글떼':A_MID, '한글송':['7'],
+  '마법천자문 유아한자':A_MID, '천하무적 한자 900':['7'],
+  '안녕마음아':A_YOUNG, '춤추는포포':A_YOUNG, '창작 그림책':A_MID, '그림책 심쿵':A_MID,
+  '자연관찰':A_ALL, '내 친구 과학공룡':A_ALL, '내 친구 수학공룡':A_ALL, '내 친구 사회공룡':A_MID, 'GOGO 세계아이':A_MID,
+  '이야기 마법사':A_MID, '그림책 뿡뿡뿡 세계명작':A_ALL, '이야기꽃할망':A_MID, '세계·전래 명작':A_MID,
+  '인성동화':A_YOUNG, '아이 마음 그림책':A_YOUNG, '유기농동화 생활습관':A_YOUNG, '감정·회복탄력성':A_MID
+};
+Object.assign(SERIES_AGES, {
+  '메이지':A_YOUNG, '다니엘 타이거':A_YOUNG, '알파블럭스':A_ALL,
+  '초간단 종이접기':A_YOUNG, '쉬운 종이접기':A_ALL, '키다리아저씨 종이접기':['56','7'],
+  '진짜 쉬운 그림 그리기':A_ALL, '영어로 그려요 (Art for Kids Hub)':A_ALL, '창의팡팡 공룡 그리기':['56','7'], '창작미술 (미술 in CLASS)':['56','7'], '종이접기 미술놀이':['56','7'], '네모아저씨 종이접기':['56','7'], '핑크퐁 뮤지컬 동물동화':A_YOUNG, '핑크퐁 자동차 동화':A_YOUNG, '내 친구 역사공룡':A_MID
+});
+const SHOP = [
+  {emoji:'🔢', title:'넘버블록스 1-10 수학완구', sub:'넘버블럭스 영상 보고 직접 쌓아 보기', url:'https://link.coupang.com/a/i88IIRQKhE', cp:1, s:['넘버블럭스']},
+  {emoji:'🐭', title:'메이지 스토리북 36권 세트', sub:'메이지 영상 → 같은 이야기를 책으로', url:'https://link.coupang.com/a/i88Kn9c4XI', cp:1, s:['메이지']},
+  {emoji:'🔤', title:'알파블록스 파닉스펀', sub:'알파블럭스 영상과 함께 하는 파닉스 놀이책', url:'https://link.coupang.com/a/i88LiZOg4O', cp:1, s:['알파블럭스']},
+  {emoji:'🏮', title:'마법천자문 유아한자 1~5 세트', sub:'마법천자문 유아한자 영상과 같은 시리즈', url:'https://link.coupang.com/a/i88N8Wimdw', cp:1, s:['마법천자문 유아한자']},
+  {emoji:'✂️', title:'양면 색종이 30색 300매', sub:'종이접기 탭 따라 접기용', url:'https://link.coupang.com/a/i88L5IjiCG', cp:1, s:['초간단 종이접기','쉬운 종이접기','네모아저씨 종이접기','키다리아저씨 종이접기']},
+  {emoji:'📗', title:'참 쉬운 첫 종이접기 (애플비)', sub:'유아용 쉬운 종이접기 책', url:'https://link.coupang.com/a/i88MYarruS', cp:1},
+  {emoji:'🧺', title:'맘스랩 (MOM\'S LAB)', sub:'육아 특가·사이즈·나들이·정부지원금 모음', url:'https://moagool-momlab-kr.deed.page/'}
+];
+const SITE_URL = 's94746895-debug.github.io/urijip-video';
+const shopFor = name => SHOP.find(p => p.s && p.s.includes(name));
+function goShop(url){
+  const go = () => { window.open(url, '_blank', 'noopener'); };
+  if(Date.now() < parentUntil) go(); else openGate(go);
+}
+const SERIES_ORDER = ['메이지','다니엘 타이거','맥스앤루비','페파피그','까이유','넘버블럭스','알파블럭스','진짜 쉬운 그림 그리기','영어로 그려요 (Art for Kids Hub)','창의팡팡 공룡 그리기','창작미술 (미술 in CLASS)','초간단 종이접기','쉬운 종이접기','네모아저씨 종이접기','종이접기 미술놀이','키다리아저씨 종이접기'];
+const VIDEO_AGES = { 'TnzmxJBS5mo':['7'], 'v_877v59Wfc':['7'] }; // 무서운 이야기는 7세 이상만
+function ageOk(v){
+  if(!state.age || state.age === 'all') return true;
+  const a = VIDEO_AGES[v.id] || SERIES_AGES[v.series];
+  return !a || a.includes(state.age);
+}
+const SERIES_INFO = {
+  '맥스앤루비': {en:'Max & Ruby', note:'공식 채널 · 시즌 1~2 순서대로 (1화에 짧은 이야기 3편)'},
+  '페파피그':   {en:'Peppa Pig Tales', note:'공식 채널 · 오래된 편부터 순서대로 · 앞부분 새 이야기 + 모음이라 한 편 시간 제한이 적용돼요'},
+  '까이유':     {en:'Caillou', note:'공식 채널(WildBrain) 재생목록 순서 · 모음 영상이라 한 편 시간 제한이 적용돼요'},
+  '이야기 마법사':   {en:'그레이트북스 전집'},
+  '내 친구 과학공룡': {en:'그레이트북스 전집'},
+  '내 친구 수학공룡': {en:'그레이트북스 전집'},
+  '내 친구 사회공룡': {en:'그레이트북스 전집'},
+  '춤추는포포':     {en:'그레이트북스 전집'},
+  'GOGO 세계아이':  {en:'그레이트북스 전집'},
+  '이야기꽃할망':   {en:'그레이트북스 전집'},
+  '그림책 심쿵':    {en:'아람북스'},
+  '안녕마음아':     {en:'그레이트북스 전집'},
+  '아이 마음 그림책': {en:'냠냠동화', note:'"처음 혼자서" 시리즈 · 1권부터 순서대로'},
+  '유기농동화 생활습관': {en:'식습관·수면·감정 습관 동화'},
+  '마법천자문 유아한자': {en:'마법천자문 공식', note:'유아용 · 1화부터 순서대로 (4~6분)'},
+  '천하무적 한자 900': {en:'EBS', note:'EBS 공식 · 공개된 회차만 · 초등 대상이라 조금 어려워요'},
+  '그림책 뿡뿡뿡 세계명작': {en:'EBS 키즈'},
+  '메이지':       {en:'Maisy · 저자극', note:'공식 채널 · 느린 화면·쉬운 문장이라 영어 첫 노출용 (1편에 짧은 이야기 여러 개)'},
+  '다니엘 타이거': {en:'Daniel Tiger · 저자극', note:'공식 채널 시즌 4 · 감정 조절·생활습관을 노래로 (12분)'},
+  '알파블럭스':   {en:'Alphablocks · 파닉스', note:'넘버블럭스 제작사 공식 · 시즌 순서대로 (3~5분)'},
+  '진짜 쉬운 그림 그리기': {en:'길벗스쿨 · 동물 그리기 3분'},
+  '영어로 그려요 (Art for Kids Hub)': {en:'영어로 미술 · 유아반', note:'미국 아빠와 아이들이 영어로 대화하며 그려요 (영어 노출 겸 미술)'},
+  '창의팡팡 공룡 그리기': {en:'공룡 좋아하는 아이용'},
+  '창작미술 (미술 in CLASS)': {en:'티셀파 · 명화 따라 꾸미기·만들기'},
+  '종이접기 미술놀이': {en:'접고 꾸미고 놀기'},
+  '핑크퐁 뮤지컬 동물동화': {en:'핑크퐁 공식 · 노래하는 동물 이야기'},
+  '핑크퐁 자동차 동화': {en:'핑크퐁 공식 · 탈것 좋아하는 아이용'},
+  '내 친구 역사공룡': {en:'그레이트북스 전집'},
+  '네모아저씨 종이접기': {en:'아이들 최애 종이접기 채널', note:'공식 채널 · 동물·장난감·비행기 (15분 이하만) · 처음엔 엄마랑 같이 접어요'},
+  '초간단 종이접기': {en:'4~5세용', note:''},
+  '쉬운 종이접기':  {en:'쑥유치원'},
+  '키다리아저씨 종이접기': {en:'동물·공룡 접기 · 조금 어려워요'},
+  '넘버블럭스': {en:'Numberblocks', note:'공식 채널 · 시즌 1~3 순서대로 (숫자 1부터 차근차근)'}
+};
+
+const CATS = [
+  {key:'all',  label:'전체',      emoji:'🌈'},
+  {key:'영어',  label:'영어 정주행', emoji:'🎧'},
+  {key:'한글',  label:'한글',      emoji:'🔤'},
+  {key:'한자',  label:'한자',      emoji:'🏮'},
+  {key:'창작',  label:'창작동화',  emoji:'🐻'},
+  {key:'지식',  label:'지식그림책',emoji:'🌍'},
+  {key:'전래명작', label:'전래·명작', emoji:'🐯'},
+  {key:'인성생활', label:'인성·생활', emoji:'💛'},
+  {key:'종이접기', label:'미술', emoji:'🎨'}
+];
+const LS_KEY = 'kidsCuratedTube.v1';
+const DEFAULT_LIMIT = 3;
+
+function defaultVideos(){
+  return VIDEOS.map(v => ({id:v.id, title:v.t, series:v.s, cat:v.c, dur:v.d, ep:v.e||0, hidden:false}));
+}
+function todayStr(){
+  const d = new Date();
+  const p = n => String(n).padStart(2,'0');
+  return d.getFullYear() + '-' + p(d.getMonth()+1) + '-' + p(d.getDate());
+}
+function loadState(){
+  let s = null;
+  try { s = JSON.parse(localStorage.getItem(LS_KEY)); } catch(e){ s = null; }
+  if(!s || !Array.isArray(s.videos) || !s.videos.length){
+    s = {v:1, date:todayStr(), watched:0, limit:DEFAULT_LIMIT, videos:defaultVideos()};
+  }
+  s.limit = Math.min(10, Math.max(1, parseInt(s.limit,10) || DEFAULT_LIMIT));
+  s.watched = Math.max(0, parseInt(s.watched,10) || 0);
+  if(s.date !== todayStr()){ s.date = todayStr(); s.watched = 0; s.bonus = 0; }
+  syncDefaults(s);
+  return s;
+}
+/* 새로 추가된 기본 영상(영어 전집 등)을 기존 사용자 목록에도 넣어 줌 */
+const REMOVED_IDS = ["7KMKnF7vYeg", "DsnWbwueO3w", "QjUuMbIChfA", "WwuKUbM8XPk", "YIPeyzi-Tcg", "dISsjTvVbdw", "v_877v59Wfc", "1dZEQukhVbE", "FnBLdGKivys", "KNJ39N1NT9Q", "L6arEKNt3mA", "aICd8lFCO4s", "hMdnu4O2Vno", "CuUhNOsOdOg", "N_g5SIJhwxA", "cjAcdeBpkr8", "oNdqCnHJXpw", "SvQSqkIwMJE", "zu7d35O6s6k", "yqG4uoupygY"];
+function syncDefaults(s){
+  s.videos = s.videos.filter(v => v.custom || !REMOVED_IDS.includes(v.id));
+  s.done = s.done || {};
+  s.pos = s.pos || {};
+  s.seriesOff = Array.isArray(s.seriesOff) ? s.seriesOff.filter(x => typeof x === 'string') : [];
+  s.bonus = Math.max(0, Math.min(5, parseInt(s.bonus,10) || 0));
+  if(!AGES.some(a => a.key === s.age)) s.age = 'all';
+  s.cap = Math.min(60, Math.max(10, parseInt(s.cap,10) || 25));
+  s.eng = s.eng || {};
+  const defs = defaultVideos();
+  if(!Array.isArray(s.seen)){
+    s.seen = s.videos.map(v => v.id).concat(VIDEOS.filter(v => v.c !== '영어' && !v.n).map(v => v.id));
+  }
+  const have = new Set(s.videos.map(v => v.id));
+  const seen = new Set(s.seen);
+  const add = defs.filter(v => !have.has(v.id) && !seen.has(v.id));
+  if(add.length) s.videos = add.concat(s.videos);
+  const byId = {};
+  defs.forEach(v => byId[v.id] = v);
+  s.videos.forEach(v => { const d = byId[v.id]; if(d && !v.custom){ v.series = d.series; if(d.ep) v.ep = d.ep; } });
+  s.seen = Array.from(new Set(s.seen.concat(defs.map(v => v.id))));
+  const keys = Object.keys(s.eng).sort();
+  while(keys.length > 60) delete s.eng[keys.shift()];
+}
+function durSec(d){ return String(d||'').split(':').reduce((a,b) => a*60 + (parseInt(b,10)||0), 0); }
+function mmss(sec){ sec = Math.floor(sec||0); const h = Math.floor(sec/3600), m = Math.floor(sec%3600/60), s2 = sec%60; return (h ? h + ':' + String(m).padStart(2,'0') : m) + ':' + String(s2).padStart(2,'0'); }
+function fmtMin(sec){
+  const m = Math.floor((sec||0) / 60);
+  if(m < 60) return m + '분';
+  return Math.floor(m/60) + '시간 ' + (m%60) + '분';
+}
+function dayKey(offset){
+  const d = new Date(); d.setDate(d.getDate() - offset);
+  const p = n => String(n).padStart(2,'0');
+  return d.getFullYear() + '-' + p(d.getMonth()+1) + '-' + p(d.getDate());
+}
+function nextInSeries(v){
+  if(!v || !v.ep) return null;
+  const list = state.videos.filter(x => !x.hidden && x.series === v.series && x.ep).sort((a,b) => a.ep - b.ep);
+  return list.find(x => x.ep > v.ep && !state.done[x.id]) || list.find(x => x.ep > v.ep) || null;
+}
+let state = loadState();
+function save(){ try{ localStorage.setItem(LS_KEY, JSON.stringify(state)); }catch(e){} }
+function rollover(){
+  if(state.date !== todayStr()){ state.date = todayStr(); state.watched = 0; state.bonus = 0; save(); return true; }
+  return false;
+}
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const dayLimit = () => state.limit + (state.bonus || 0); // 오늘 하루 한도(보호자가 1편 더 허용하면 늘어남)
+const remaining = () => Math.max(0, dayLimit() - state.watched);
+
+/* ---------- 화면 전환 ---------- */
+function showScreen(name){
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  const el = $('screen-' + name);
+  if(el) el.classList.add('active');
+  window.scrollTo({top:0, behavior:'instant' in window ? 'auto' : 'auto'});
+}
+
+/* ---------- 홈 ---------- */
+let activeCat = 'all', activeSeries = 'all';
+const expanded = new Set();
+const PREVIEW = 4;
+
+/* ---------- 알파블럭스: 소리 배우는 순서 ---------- */
+const KILLER_SERIES = '알파블럭스';
+const AB_STAGES = [{n:1,label:"1단계 · 첫 소리",color:"#3FBFAE"},{n:2,label:"2단계 · 자음 잇기",color:"#79B8E8"},{n:3,label:"3단계 · 모음 팀",color:"#8E7CC3"},{n:4,label:"4단계 · 긴 소리",color:"#F4795B"},{n:5,label:"🎉 총정리",color:"#FFC94D"}];
+const AB_ORDER = [
+  {id:"BScgKbbxObk", stage:1, pt:"A부터 Z까지 26글자 소리를 하나씩"},
+  {id:"8j2sPgWVSkY", stage:1, pt:"t·o·p를 붙여 top·pot 만들기"},
+  {id:"E_c03kSLbWo", stage:1, pt:"b·a·n·d, 짧은 a로 band"},
+  {id:"Htz0n4v6ONM", stage:1, pt:"f·o·x, 짧은 o로 fox"},
+  {id:"ZYiJ6C-lRcE", stage:1, pt:"b·u·s, 짧은 u로 bus"},
+  {id:"oIXIs0-6jyM", stage:1, pt:"a·t·s·p로 tap·pat·sat"},
+  {id:"0MjuWvjxiLw", stage:1, pt:"i·n로 in·pin·tin"},
+  {id:"jbqrO5oLrY8", stage:1, pt:"m·a·n로 man·mat"},
+  {id:"mIGdTAYxCTE", stage:1, pt:"d·i·n로 din·did·dip"},
+  {id:"SOSo3mmUf_o", stage:1, pt:"d·o·g로 dog·dot·dig"},
+  {id:"-FcJYS-TAZE", stage:1, pt:"c·a·t로 cat·cap·tap"},
+  {id:"WhwK6kkU8kE", stage:1, pt:"p·e·n로 pen·pet·hen"},
+  {id:"zC58riBLaN8", stage:1, pt:"u·p로 up·cup·pup"},
+  {id:"8r6qyqOLUGM", stage:1, pt:"r·e·d로 red·bed"},
+  {id:"IYWiJLAPWeA", stage:1, pt:"h·e·n로 hen·ten·pen"},
+  {id:"67-VuKlDen0", stage:1, pt:"b·o·p로 bop·pop·hop"},
+  {id:"G6YVR8PLq1I", stage:1, pt:"h·i·l·l, 같은 글자 두 번"},
+  {id:"-QgtuUGGJBI", stage:1, pt:"v·a·n로 van·vat"},
+  {id:"gA7C_Ug8c6Q", stage:1, pt:"z·a·p로 zap·zip"},
+  {id:"AxtezuHwN1I", stage:1, pt:"d·o·t로 dot·dog·got"},
+  {id:"On8s5PZTV-8", stage:1, pt:"l·i·p·s, 끝에 s 붙이기"},
+  {id:"AVvSzZTIz5o", stage:1, pt:"w·e·b로 web·wet"},
+  {id:"QeeW-6wJK68", stage:1, pt:"w·i·g로 wig·big·dig"},
+  {id:"VEUhr66aAs0", stage:1, pt:"h·a·t로 hat·cat·bat"},
+  {id:"a999x1Bn5NQ", stage:1, pt:"w·i·n로 win·pin"},
+  {id:"iHMU2S_dbO0", stage:1, pt:"n 하나로 단어를 늘려요"},
+  {id:"BbqK2rSMaPA", stage:1, pt:"f·i·t로 fit·sit"},
+  {id:"FwIGdcywGpw", stage:2, pt:"w·h·y로 why 묻는 말"},
+  {id:"ojMUUhloUjw", stage:2, pt:"s·i·ng, ng는 응 소리"},
+  {id:"AnZcoQE4ErY", stage:2, pt:"긴 단어도 소리로 나눠 읽기"},
+  {id:"xOE4C0dztxE", stage:2, pt:"c가 크·스 두 소리를 내요"},
+  {id:"xIYTWul5YnQ", stage:2, pt:"f·r 붙여 프르 소리 (Fred)"},
+  {id:"GdSbVpVC04M", stage:2, pt:"c·k는 크 한 소리 (ck)"},
+  {id:"5m4ytgaV0x4", stage:2, pt:"s·h는 쉬 소리 (wish)"},
+  {id:"F7jfm17RPPc", stage:2, pt:"f·r·o·g 붙여 읽기"},
+  {id:"TT-uDhMj_-M", stage:2, pt:"o·d·d, 같은 자음 두 번"},
+  {id:"HfO-71tBFjA", stage:2, pt:"c·h는 치 소리 (champ)"},
+  {id:"tqDTpwypnck", stage:2, pt:"n·g로 응 끝소리 (song)"},
+  {id:"RG_7XqNM0DI", stage:2, pt:"t·h는 th 소리 (thing)"},
+  {id:"5uiZzIolkWM", stage:2, pt:"끝에 n·t·s 세 자음 (ants)"},
+  {id:"zRoUe9tMEIo", stage:2, pt:"i·n·k로 ink·pink"},
+  {id:"Ou6-6Dme27Y", stage:2, pt:"c·r과 s·h를 함께 (crash)"},
+  {id:"oS4Rm61pJ9k", stage:2, pt:"c·l 묶어 읽기 (clap)"},
+  {id:"iAXtnXRn318", stage:2, pt:"p·r 묶어 읽기 (prank)"},
+  {id:"Vm-FzUKBAtQ", stage:2, pt:"p·l 묶어 읽기 (plus)"},
+  {id:"3lYoQ4eIOzM", stage:3, pt:"o·w가 만나 오우 소리 (glow)"},
+  {id:"Di73mvoZHr8", stage:3, pt:"o·o가 만나 우 소리 (moon)"},
+  {id:"KU2AdaTeVMY", stage:3, pt:"a·i가 만나 에이 소리 (sail)"},
+  {id:"co4z5KN3q1k", stage:3, pt:"ar과 y 끝소리 (party)"},
+  {id:"LYQO5c_cpk4", stage:3, pt:"a·y·i·r 모음 팀 (jaybird)"},
+  {id:"tuMJF-mId4Q", stage:3, pt:"ai·ow 두 모음 팀 (rainbow)"},
+  {id:"YMbi1_nsJOk", stage:3, pt:"s·n·ow, ow는 오우 (snowman)"},
+  {id:"rlwKvq4croY", stage:3, pt:"ar 소리, art·cart"},
+  {id:"3t6b9kfn2z8", stage:3, pt:"s·t 묶음과 a·y (best day)"},
+  {id:"5RDJx9_7A7A", stage:3, pt:"t·r 묶음과 a·i (train)"},
+  {id:"IaJRK12WeWQ", stage:3, pt:"e·e가 만나 이 소리 (beep)"},
+  {id:"XckB4gkaO9s", stage:3, pt:"i·g·h가 만나 아이 (tightrope)"},
+  {id:"fKPEq1C1zvY", stage:3, pt:"o·a가 만나 오우 (toad)"},
+  {id:"VQ_6I2zzpJA", stage:3, pt:"e·y가 만나 에이 (hey)"},
+  {id:"ENMXuyBT6N8", stage:3, pt:"ar 소리, card·car"},
+  {id:"XsCUvRigM8A", stage:3, pt:"ow는 두 가지로 읽어요"},
+  {id:"3aK1A0J7u6M", stage:3, pt:"a·i·r, 에어 소리 (fair)"},
+  {id:"opDa6Fzwmmo", stage:3, pt:"e·e와 s·l 함께 (sleep)"},
+  {id:"iJE5JO9vQYQ", stage:4, pt:"조용한 e가 a를 에이로 (race)"},
+  {id:"jq304XrOM-Q", stage:4, pt:"s·p 붙이고 조용한 e (space)"},
+  {id:"CK1rt3jDtYs", stage:4, pt:"조용한 e가 i를 아이로 (hide)"},
+  {id:"kVSPaNVHB-c", stage:4, pt:"ou·r, 오어 소리 (four)"},
+  {id:"xdrJbCtkx08", stage:4, pt:"a_e 조용한 e (name)"},
+  {id:"-tNREA4Zktw", stage:4, pt:"i_e 조용한 e (mine)"},
+  {id:"AihT81UvKxk", stage:4, pt:"o_e 조용한 e (home)"},
+  {id:"OzVTFDWEzfQ", stage:4, pt:"u_e, 우 소리 (blue)"},
+  {id:"ordLOAVoqmY", stage:4, pt:"ou, 아우 소리 (outlaw)"},
+  {id:"iNW1keX1ENM", stage:4, pt:"i·r, 어 소리 (girl)"},
+  {id:"8EdbqHiezqE", stage:4, pt:"o·y, 오이 소리 (cowboy)"},
+  {id:"eVDTV9r6r4I", stage:5, pt:"배운 소리를 모두 모아 마무리"},
+  {id:"WYW3mwJ4KXE", stage:5, pt:"A부터 Z까지 총정리"}
+];
+function renderKiller(seriesOff){
+  const sec = $('killerSec');
+  if(!sec) return;
+  const show = !seriesOff.has(KILLER_SERIES) && (activeCat === 'all' || activeCat === '영어') && activeSeries === 'all';
+  const items = AB_ORDER.map(o => { const v = state.videos.find(x => x.id === o.id && !x.hidden); return v ? {o, v} : null; }).filter(Boolean);
+  if(!show || !items.length){ sec.classList.add('hidden'); sec.innerHTML = ''; return; }
+  sec.classList.remove('hidden');
+  const doneN = items.filter(x => state.done[x.v.id]).length;
+  const next = items.find(x => !state.done[x.v.id]) || null;
+  const stageOf = n => AB_STAGES.find(s => s.n === n) || AB_STAGES[0];
+  sec.innerHTML =
+    '<div class="killer-card">' +
+      '<div class="killer-head">' +
+        '<div class="killer-title"><span class="k-badge">추천 코너</span><h2>' + esc(KILLER_SERIES) + ', <em>소리 배우는 순서</em>대로</h2></div>' +
+        '<p class="killer-sub">시즌 번호가 아니라 쉬운 소리부터. 1단계 첫 단어에서 4단계 긴 소리까지, 아이가 따라갈 수 있는 차례로 줄을 세웠어요.</p>' +
+        '<div class="killer-meta">' +
+          '<div class="pbar"><i style="width:' + Math.round(doneN / items.length * 100) + '%"></i></div>' +
+          '<span>' + doneN + '/' + items.length + '편 봤어요</span>' +
+          '<span class="sec-note" style="font-size:11px">' + (next ? '다음은 ' + next.o.stage + '단계' : '🎉 다 봤어요!') + '</span>' +
+          (next ? '<button class="cont-btn" data-knext="' + esc(next.v.id) + '">▶ 다음 단계부터 보기</button>' : '') +
+        '</div>' +
+        '<div class="k-legs">' + AB_STAGES.map(st => '<span class="k-leg"><i style="background:' + st.color + '"></i>' + esc(st.label) + '</span>').join('') + '</div>' +
+      '</div>' +
+      '<div class="k-lane">' + items.map(({o, v}) => {
+        const st = stageOf(o.stage);
+        const isNext = next && next.v.id === v.id;
+        const done = !!state.done[v.id];
+        return '<button class="kcard' + (isNext ? ' next' : '') + (done ? ' seen' : '') + '" data-id="' + esc(v.id) + '">' +
+          '<div class="kthumb">' +
+            '<img loading="lazy" src="https://i.ytimg.com/vi/' + esc(v.id) + '/mqdefault.jpg" alt="" onerror="this.style.display=\'none\'">' +
+            '<span class="kstage" style="background:' + st.color + '">' + esc(st.label) + '</span>' +
+            (done ? '<span class="kdone">✓ 봤어요</span>' : (isNext ? '<span class="knext">다음 차례</span>' : '')) +
+          '</div>' +
+          '<div class="kbody"><div class="ktitle">' + esc(v.title) + '</div>' +
+          '<div class="kpoint">' + esc(o.pt) + '</div></div>' +
+        '</button>';
+      }).join('') + '</div>' +
+    '</div>';
+}
+$('killerSec').addEventListener('click', e => {
+  const nb = e.target.closest('[data-knext]');
+  if(nb){ openVideo(nb.dataset.knext); return; }
+  const c = e.target.closest('.kcard');
+  if(c) openVideo(c.dataset.id);
+});
+function dotsHTML(n, total, cls){
+  let h = '';
+  for(let i=0;i<total;i++) h += '<span class="dot' + (i<n ? ' on' : '') + '"></span>';
+  return h;
+}
+function renderHome(){
+  rollover();
+  const left = remaining();
+  $('homeSub').textContent = left > 0
+    ? (window.innerWidth < 430 ? `하루 ${dayLimit()}편 · ${left}편 남음` : `하루 ${dayLimit()}편 · 오늘 ${left}편 남았어요`)
+    : '오늘 볼 영상은 다 봤어요 🌙';
+  { const w = $('heroWarn');
+    if(left === 2 || left === 1){
+      w.classList.remove('hidden');
+      w.classList.toggle('hot', left === 1);
+      $('heroWarnEmoji').textContent = left === 1 ? '⏰' : '🧸';
+      $('heroWarnText').textContent = left === 1
+        ? '이제 마지막 1편만 남았어요! 이 영상이 끝나면 오늘의 서랍이 닫혀요.'
+        : '오늘 딱 2편 남았어요! 다 보면 서랍이 닫히니 마음의 준비를 해요.';
+    } else { w.classList.add('hidden'); }
+  }
+  { const f = (state.family || '').trim(); $('heroTitle').innerHTML = (f ? esc(f) + ', ' : '') + '오늘은 <em>뭐</em> 볼까?'; }
+  $('homeDots').innerHTML = dotsHTML(state.watched, dayLimit());
+  $('homeCount').textContent = state.watched + '/' + dayLimit();
+  $('heroWatched').textContent = state.watched;
+  $('heroLeft').textContent = left;
+  $('heroEng').textContent = fmtMin(state.eng[todayStr()] || 0);
+  $('heroLocked').classList.toggle('hidden', left > 0);
+  $('grid').classList.toggle('dim', left <= 0);
+
+  const fam = (state.family || '').trim();
+  $('brandName').textContent = fam ? fam + '네 영상서랍' : '우리집 영상서랍';
+  document.title = (fam ? fam + '네 영상서랍' : '우리집 영상서랍') + ' · 엄마가 고른 영상만';
+  $('heroAge').textContent = state.age === 'all' ? '전체 나이' : (AGES.find(a => a.key === state.age) || {}).label;
+  $('ageRow').innerHTML =
+    AGES.map(a => `<button class="age-btn${state.age===a.key?' active':''}" data-age="${a.key}">${a.label}</button>`).join('');
+  const seriesOff = new Set(Array.isArray(state.seriesOff) ? state.seriesOff : []);
+  const seriesOf = v => v.series || catLabel(v.cat);
+  const visible = state.videos.filter(v => !v.hidden && ageOk(v) && !seriesOff.has(seriesOf(v)));
+  const counts = {};
+  visible.forEach(v => counts[v.cat] = (counts[v.cat]||0)+1);
+  if(activeCat !== 'all' && !counts[activeCat]) activeCat = 'all';
+  $('filters').innerHTML = CATS.filter(c => c.key === 'all' || counts[c.key]).map(c => {
+    const n = c.key === 'all' ? visible.length : counts[c.key];
+    return `<button class="chip${activeCat===c.key?' active':''}" data-cat="${c.key}">${c.emoji} ${c.label}<span class="cnt">${n}</span></button>`;
+  }).join('');
+
+  const base = visible.filter(v => activeCat === 'all' || v.cat === activeCat);
+  const names = [];
+  base.forEach(v => { const s = seriesOf(v); if(!names.includes(s)) names.push(s); });
+  names.sort((a,b) => { const ia = SERIES_ORDER.indexOf(a), ib = SERIES_ORDER.indexOf(b); return (ia < 0 ? 999 : ia) - (ib < 0 ? 999 : ib); });
+  if(activeSeries !== 'all' && !names.includes(activeSeries)) activeSeries = 'all';
+  const sf = $('seriesFilters');
+  if(activeCat !== 'all' && names.length > 1){
+    sf.classList.remove('hidden');
+    sf.innerHTML = `<button class="schip${activeSeries==='all'?' active':''}" data-s="all">📚 전집 전체</button>` +
+      names.map(s => `<button class="schip${activeSeries===s?' active':''}" data-s="${esc(s)}">${esc(s)}<span class="cnt">${base.filter(v => seriesOf(v) === s).length}</span></button>`).join('');
+  } else { sf.classList.add('hidden'); sf.innerHTML = ''; }
+
+  const list = base.filter(v => activeSeries === 'all' || seriesOf(v) === activeSeries);
+  if(!list.length){
+    renderKiller(seriesOff);
+    $('grid').innerHTML = '<div class="empty">아직 이 목록에 영상이 없어요.<br>보호자 설정에서 영상을 추가해 주세요.</div>';
+    return;
+  }
+  const catIdx = k => { const i = CATS.findIndex(c => c.key === k); return i < 0 ? 99 : i; };
+  const groups = [];
+  list.forEach(v => {
+    const s = seriesOf(v);
+    let g = groups.find(x => x.name === s);
+    if(!g){ g = {name:s, cat:v.cat, items:[], order:groups.length}; groups.push(g); }
+    g.items.push(v);
+  });
+  const so = n => { const i = SERIES_ORDER.indexOf(n); return i < 0 ? 999 : i; };
+  groups.sort((a,b) => (catIdx(a.cat) - catIdx(b.cat)) || (so(a.name) - so(b.name)) || (a.order - b.order));
+  groups.forEach(g => { if(g.items.some(v => v.ep)) g.items.sort((a,b) => (a.ep||9999) - (b.ep||9999)); });
+  let cont = '';
+  if(activeSeries === 'all'){
+    const prog = [];
+    const seen = new Set();
+    visible.forEach(v => {
+      if(!v.ep || seen.has(v.series)) return;
+      if(activeCat !== 'all' && v.cat !== activeCat) return;
+      const items = visible.filter(x => x.series === v.series && x.ep).sort((a,b) => a.ep - b.ep);
+      seen.add(v.series);
+      const started = items.some(x => state.done[x.id] || state.pos[x.id]);
+      const nx = items.find(x => state.pos[x.id]) || items.find(x => !state.done[x.id]);
+      if(started && nx) prog.push(nx);
+    });
+    if(prog.length){
+      cont = `<div class="sec-head cont-head"><div class="sec-title"><span class="sec-name">▶ 이어서 보기</span><span class="sec-cnt">${prog.length}개 전집</span></div></div>` +
+        prog.slice(0, 8).map(v => cardHTML(v, true)).join('');
+    }
+  }
+  renderKiller(seriesOff);
+  $('grid').innerHTML = cont + groups.map(groupHTML).join('');
+}
+function groupHTML(g){
+  const ordered = g.items.some(v => v.ep);
+  const info = SERIES_INFO[g.name];
+  const next = ordered ? g.items.find(v => !state.done[v.id]) : null;
+  const single = activeSeries !== 'all';
+  const open = single || expanded.has(g.name);
+  let h = `<div class="sec-head" data-s="${esc(g.name)}"><div class="sec-title"><span class="sec-name">${esc(g.name)}</span>` +
+    (info ? `<span class="sec-en">${esc(info.en)}</span>` : '') + `<span class="sec-cnt">${g.items.length}편</span>` +
+    (shopFor(g.name) ? `<button class="buy-chip" data-u="${esc(shopFor(g.name).url)}">📚 책·교구로 이어가기 <small>· 광고</small></button>` : '') + `</div>`;
+  if(ordered){
+    const doneN = g.items.filter(v => state.done[v.id]).length;
+    h += `<div class="sec-prog"><div class="pbar"><i style="width:${Math.round(doneN / g.items.length * 100)}%"></i></div>` +
+      `<span>${doneN}/${g.items.length}화 봤어요</span>` +
+      (next ? `<button class="cont-btn" data-id="${esc(next.id)}">▶ ${next.ep}화${state.pos[next.id] ? ' ' + mmss(state.pos[next.id]) + '부터 이어보기' : (doneN ? '부터 이어보기' : '부터 보기')}</button>` : '<span class="all-done">🎉 다 봤어요!</span>') +
+      `</div>`;
+    if(info && info.note) h += `<div class="sec-note">${esc(info.note)}</div>`;
+  }
+  h += '</div>';
+  let shown = g.items;
+  if(!open && g.items.length > PREVIEW){
+    let st = next ? g.items.indexOf(next) : 0;
+    st = Math.max(0, Math.min(st, g.items.length - PREVIEW));
+    shown = g.items.slice(st, st + PREVIEW);
+  }
+  let more = '';
+  if(!single && g.items.length > PREVIEW){
+    more = open
+      ? `<button class="more-btn" data-s="${esc(g.name)}">▲ 접기</button>`
+      : `<button class="more-btn" data-s="${esc(g.name)}">▼ ${g.items.length - shown.length}편 더 펼치기</button>`;
+  }
+  return h + shown.map(v => cardHTML(v, next && v.id === next.id)).join('') + more;
+}
+function cardHTML(v, isNext){
+  const seen = !!state.done[v.id];
+  return `
+    <button class="card${isNext ? ' next' : ''}${seen ? ' seen' : ''}" data-id="${esc(v.id)}">
+      <div class="thumb">
+        <img loading="lazy" src="https://i.ytimg.com/vi/${esc(v.id)}/mqdefault.jpg" alt="" onerror="this.style.display='none'">
+        ${v.ep ? `<div class="badge ep">${v.ep}화</div>` : `<div class="badge">${esc(v.series || catLabel(v.cat))}</div>`}
+        ${state.pos[v.id] ? '<div class="next-tag" style="background:var(--coral)">⏸ ' + mmss(state.pos[v.id]) + '부터</div>' : (isNext ? '<div class="next-tag">다음 차례</div>' : (seen ? '<div class="seen-tag">✓ 봤어요</div>' : ''))}
+        ${state.pos[v.id] && durSec(v.dur) ? `<div class="resume-bar"><i style="width:${Math.min(100, Math.round(state.pos[v.id] / durSec(v.dur) * 100))}%"></i></div>` : ''}
+        ${v.dur ? `<div class="dur">${durSec(v.dur) > state.cap * 60 ? '⏱ ' + state.cap + '분까지' : esc(v.dur)}</div>` : ''}
+        <div class="playbtn"><span><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></div>
+      </div>
+      <div class="card-body">
+        <div class="card-title">${esc(v.title)}</div>
+        ${v.ep ? `<div class="card-series">${esc(v.series)}</div>` : ''}
+      </div>
+    </button>`;
+}
+function catLabel(k){
+  const c = CATS.find(x => x.key === k);
+  return c ? c.label : '그림책';
+}
+$('filters').addEventListener('click', e => {
+  const b = e.target.closest('.chip');
+  if(!b) return;
+  activeCat = b.dataset.cat;
+  activeSeries = 'all';
+  renderHome();
+});
+$('ageRow').addEventListener('click', e => {
+  const b = e.target.closest('.age-btn');
+  if(!b) return;
+  state.age = b.dataset.age; activeSeries = 'all'; save();
+  renderHome();
+  toast('아이 화면을 ' + b.textContent + '에 맞췄어요.');
+});
+$('seriesFilters').addEventListener('click', e => {
+  const b = e.target.closest('.schip');
+  if(!b) return;
+  activeSeries = b.dataset.s;
+  renderHome();
+});
+$('grid').addEventListener('click', e => {
+  const bc = e.target.closest('.buy-chip');
+  if(bc){ goShop(bc.dataset.u); return; }
+  const mb = e.target.closest('.more-btn');
+  if(mb){
+    const n = mb.dataset.s, wasOpen = expanded.has(n);
+    wasOpen ? expanded.delete(n) : expanded.add(n);
+    renderHome();
+    if(wasOpen){ const hd = [...document.querySelectorAll('.sec-head')].find(x => x.dataset.s === n); if(hd) hd.scrollIntoView({block:'start'}); window.scrollBy(0, -90); }
+    return;
+  }
+  const cb = e.target.closest('.cont-btn');
+  if(cb){ openVideo(cb.dataset.id); return; }
+  const card = e.target.closest('.card');
+  if(!card) return;
+  openVideo(card.dataset.id);
+});
+
+/* ---------- 유튜브 플레이어 ---------- */
+let player = null, current = null, tick = null, counted = false, ytLoading = null;
+function loadYT(){
+  if(window.YT && window.YT.Player) return Promise.resolve();
+  if(ytLoading) return ytLoading;
+  ytLoading = new Promise((resolve, reject) => {
+    const prev = window.onYouTubeIframeAPIReady;
+    window.onYouTubeIframeAPIReady = function(){ if(prev) try{prev()}catch(e){}; resolve(); };
+    const s = document.createElement('script');
+    s.src = 'https://www.youtube.com/iframe_api';
+    s.onerror = () => reject(new Error('api load failed'));
+    document.head.appendChild(s);
+    setTimeout(() => { if(window.YT && window.YT.Player) resolve(); }, 9000);
+  });
+  return ytLoading;
+}
+function destroyPlayer(){
+  if(tick){ clearInterval(tick); tick = null; }
+  try { if(player && player.destroy) player.destroy(); } catch(e){}
+  player = null;
+  const m = $('ytmount');
+  if(m) m.innerHTML = '';
+}
+let pendingVideoId = null, skipLastWarn = false;
+function openVideo(id){
+  rollover();
+  const v = state.videos.find(x => x.id === id);
+  if(!v) return;
+  if(remaining() <= 0){ pendingVideoId = id; showEndModal(); return; }
+  if(remaining() === 1 && !skipLastWarn){ pendingVideoId = id; showLastModal(); return; }
+  skipLastWarn = false;
+  current = v; counted = false; played = 0; capHit = false;
+  showingError = false;
+  $('pTitle').textContent = v.title;
+  $('pSeries').textContent = v.series || catLabel(v.cat);
+  $('pToday').textContent = state.watched + '/' + dayLimit();
+  $('pauseShield').classList.remove('show');
+  showScreen('player');
+  startPlayer(v.id);
+}
+function startPlayer(videoId){
+  destroyPlayer();
+  const mount = $('ytmount');
+  mount.innerHTML = '';
+  const inner = document.createElement('div');
+  inner.id = 'ytplayer';
+  mount.appendChild(inner);
+
+  loadYT().then(() => {
+    const originParam = location.protocol.startsWith('http') ? {origin: location.origin} : {};
+    player = new YT.Player('ytplayer', {
+      videoId: videoId,
+      host: 'https://www.youtube.com',
+      playerVars: Object.assign({
+        enablejsapi: 1,
+        rel: 0,
+        modestbranding: 1,
+        playsinline: 1,
+        iv_load_policy: 3,
+        disablekb: 1,
+        fs: 0,
+        cc_load_policy: 0,
+        autoplay: 1,
+        start: Math.floor((state.pos && state.pos[videoId] > 5) ? state.pos[videoId] : 0)
+      }, originParam),
+      events: {
+        onReady: e => { try{ e.target.playVideo(); }catch(err){} },
+        onStateChange: onPlayerState,
+        onError: onPlayerError
+      }
+    });
+    tick = setInterval(onTick, 700);
+  }).catch(() => showPlayerError('영상 도구를 불러오지 못했어요.'));
+}
+let waitingSince = 0, lastEngTick = 0, lastEngSave = 0, played = 0, capHit = false;
+function onTick(){
+  if(!player || !player.getCurrentTime) return;
+  let t = 0, d = 0, st = -1;
+  try { t = player.getCurrentTime() || 0; d = player.getDuration() || 0; st = player.getPlayerState(); } catch(e){ return; }
+  if(showingError) return;
+  const now = Date.now();
+  if(st === 1){
+    if(lastEngTick){
+      const dt = Math.min(3, (now - lastEngTick) / 1000);
+      played += dt;
+      if(current && current.cat === '영어'){
+        const k = todayStr();
+        state.eng[k] = (state.eng[k] || 0) + dt;
+        if(now - lastEngSave > 10000){ save(); lastEngSave = now; }
+      }
+      if(played >= state.cap * 60){ capHit = true; finishVideo(); return; }
+    }
+    lastEngTick = now;
+    if(current && d > 0){
+      if(t > 5 && t < d - 20) state.pos[current.id] = Math.floor(t); else if(t >= d - 20) delete state.pos[current.id];
+      if(now - lastEngSave > 10000){ save(); lastEngSave = now; }
+    }
+  } else { lastEngTick = 0; }
+  if(st === 1){ waitingSince = 0; $('pauseShield').classList.remove('show'); return; }
+  if(st === 2){
+    $('pauseNote').innerHTML = '<b>잠깐 쉬는 중이에요</b>이어서 볼까요?';
+    $('pauseShield').classList.add('show'); return;
+  }
+  if(st === 5 || st === -1 || st === 3){
+    if(!waitingSince) waitingSince = Date.now();
+    if(Date.now() - waitingSince > 3500){
+      $('pauseNote').innerHTML = '<b>준비됐어요!</b>가운데 재생 단추를 눌러 주세요.';
+      $('pauseShield').classList.add('show');
+    }
+  }
+}
+function onPlayerState(e){
+  const S = window.YT.PlayerState;
+  if(e.data === S.ENDED){ finishVideo(); }
+  else if(e.data === S.PAUSED){ if(!showingError) $('pauseShield').classList.add('show'); }
+  else if(e.data === S.PLAYING){ $('pauseShield').classList.remove('show'); }
+}
+let showingError = false;
+function onPlayerError(e){
+  const code = e && e.data;
+  if(code === 101 || code === 150){
+    showPlayerError('이 영상은 지금은 열 수 없어요.', '부모님께 알려 주고 다른 영상을 골라요.');
+  } else if(code === 100){
+    showPlayerError('이 영상은 볼 수 없어요.', '다른 영상을 골라 볼까요?');
+  } else {
+    showPlayerError('영상을 켜지 못했어요.', '잠시 뒤에 다시 해 보거나 다른 영상을 골라요.');
+  }
+}
+function showPlayerError(title, desc){
+  showingError = true;
+  if(location.protocol === 'file:'){
+    title = '지금은 파일로 열려 있어요.';
+    desc = '인터넷 주소(https://…)로 열면 영상이 재생돼요. README 1장을 봐 주세요.';
+  }
+  $('pauseShield').classList.remove('show');
+  let box = document.querySelector('.error-card');
+  if(!box){
+    box = document.createElement('div');
+    box.className = 'error-card';
+    $('playerShell').appendChild(box);
+  }
+  box.innerHTML = `<span class="big">🌧️</span><h3>${esc(title)}</h3><p>${esc(desc)}</p>
+    <div style="display:flex;gap:8px;margin-top:6px">
+      <button class="btn-ghost" data-act="list">다른 영상 고르기</button>
+      <button class="btn-solid" data-act="retry">다시 해 보기</button>
+    </div>`;
+  box.querySelector('[data-act="list"]').onclick = () => { cleanupPlayerScreen(); showScreen('home'); renderHome(); };
+  box.querySelector('[data-act="retry"]').onclick = () => { clearErrorBox(); if(current) startPlayer(current.id); };
+}
+function clearErrorBox(){
+  showingError = false;
+  const b = document.querySelector('.error-card');
+  if(b) b.remove();
+}
+function cleanupPlayerScreen(){
+  lastEngTick = 0; save();
+  destroyPlayer();
+  clearErrorBox();
+  $('pauseShield').classList.remove('show');
+}
+
+/* 영상 종료 */
+function noteRecent(){ if(!current) return; state.recent = [current.series].concat((state.recent || []).filter(x => x !== current.series)).slice(0, 5); }
+function finishVideo(){
+  noteRecent();
+  if(!counted){ counted = true; state.watched = Math.min(dayLimit(), state.watched + 1); }
+  if(current){ state.done[current.id] = true; delete state.pos[current.id]; }
+  save();
+  cleanupPlayerScreen();
+  if(remaining() <= 0){ showLocked(); }
+  else { showDone(); }
+}
+function showDone(){
+  $('doneSub').textContent = `오늘 ${state.watched}편 봤어요. ${remaining() > 0 ? '아직 ' + remaining() + '편 더 볼 수 있어요.' : ''}`;
+  $('doneDots').innerHTML = dotsHTML(state.watched, dayLimit());
+  $('doneMore').textContent = remaining() > 0 ? '한 편 더 볼까요?' : '목록 보기';
+  $('doneTitle').textContent = capHit ? `${state.cap}분 다 봤어요! 이 영상은 여기까지` : '이 영상 다 봤어요!';
+  const nx = nextInSeries(current), nb = $('doneNext'), rb = $('doneRepeat'), last = current;
+  if(nx && remaining() > 0){
+    nb.classList.remove('hidden');
+    nb.textContent = `▶ 다음 화 보기 · ${nx.ep}화`;
+    nb.onclick = () => openVideo(nx.id);
+    $('doneMore').classList.add('alt');
+    $('doneMore').textContent = '다른 영상 고르기';
+  } else { nb.classList.add('hidden'); $('doneMore').classList.remove('alt'); }
+  if(last && last.cat === '영어' && remaining() > 0){
+    rb.classList.remove('hidden');
+    rb.onclick = () => openVideo(last.id);
+  } else rb.classList.add('hidden');
+  showScreen('done');
+}
+function showLocked(){
+  $('lockedSub').innerHTML = `오늘 ${state.watched}편을 다 봤어요.<br>내일 또 만나요 🧸`;
+  $('lockedDots').innerHTML = dotsHTML(dayLimit(), dayLimit());
+  const rec = (state.recent || []).map(shopFor).filter(Boolean);
+  const picks = [...new Set(rec)].concat(SHOP.filter(p => p.cp && !rec.includes(p))).slice(0, 2);
+  $('lockedPick').innerHTML = `<div class="pp-t">👩 엄마·아빠께 · 오늘 본 영상, 책으로 이어가기</div>` +
+    picks.map(p => `<button class="pick" data-u="${esc(p.url)}"><span>${p.emoji}</span><b>${esc(p.title)}</b><i>보기 ›</i></button>`).join('') +
+    `<div class="pp-n">쿠팡 파트너스 링크로, 구매 시 만든 사람이 수수료를 받습니다.</div>`;
+  $('lockedPick').querySelectorAll('.pick').forEach(b => b.onclick = () => goShop(b.dataset.u));
+  showScreen('locked');
+}
+function exitMidway(){
+  // 70% 이상 봤다면 한 편으로 인정
+  let t = 0, d = 0;
+  try { t = player.getCurrentTime() || 0; d = player.getDuration() || 0; } catch(e){}
+  if(!counted && d > 0 && t / d >= 0.7){
+    counted = true; state.watched = Math.min(dayLimit(), state.watched + 1);
+    if(current){ state.done[current.id] = true; delete state.pos[current.id]; }
+    save();
+  } else if(current && t > 5 && (!d || t < d - 20)){
+    state.pos[current.id] = Math.floor(t); save();
+  }
+  cleanupPlayerScreen();
+  if(remaining() <= 0){ showLocked(); }
+  else { showScreen('home'); renderHome(); }
+}
+
+$('backHome').onclick = exitMidway;
+$('stopVideo').onclick = exitMidway;
+$('nextVideo').onclick = exitMidway;
+$('pauseStop').onclick = exitMidway;
+$('pauseResume').onclick = () => { try{ player.playVideo(); }catch(e){} waitingSince = 0; $('pauseShield').classList.remove('show'); };
+$('doneMore').onclick = () => { showScreen('home'); renderHome(); };
+$('doneStop').onclick = () => { showScreen('home'); renderHome(); };
+$('lockedHome').onclick = () => { showScreen('home'); renderHome(); };
+
+/* ---------- 보호자 게이트 (3초 길게) ---------- */
+let gateAnswerValue = 0, gateOpen = false;
+function makeQuestion(){
+  const a = 12 + Math.floor(Math.random() * 78);
+  const b = 13 + Math.floor(Math.random() * 76);
+  if(Math.random() < 0.5){
+    gateAnswerValue = a + b;
+    $('gateQ').textContent = `${a} + ${b} = ?`;
+  } else {
+    const m1 = 3 + Math.floor(Math.random() * 7);
+    const m2 = 3 + Math.floor(Math.random() * 8);
+    gateAnswerValue = m1 * m2;
+    $('gateQ').textContent = `${m1} × ${m2} = ?`;
+  }
+}
+let gateAfter = null, parentUntil = 0, gateNoAd = false;
+function openGate(cb, noAd){
+  if(gateOpen) return;
+  gateAfter = (typeof cb === 'function') ? cb : null;
+  gateNoAd = !!noAd;
+  $('gateAd').style.display = (gateAfter && !gateNoAd) ? 'block' : 'none';
+  gateOpen = true;
+  makeQuestion();
+  $('gateAnswer').value = '';
+  $('gateErr').textContent = '';
+  $('gateModal').classList.add('open');
+  setTimeout(() => { try{ $('gateAnswer').focus(); }catch(e){} }, 180);
+}
+function closeGate(){
+  gateOpen = false;
+  $('gateModal').classList.remove('open');
+}
+function submitGate(){
+  const val = ($('gateAnswer').value || '').replace(/[^0-9]/g,'');
+  if(val && parseInt(val,10) === gateAnswerValue){
+    closeGate();
+    parentUntil = Date.now() + 10*60*1000;
+    if(gateAfter){ const f = gateAfter; gateAfter = null; f(); } else openPanel();
+  } else {
+    $('gateErr').textContent = '정답이 아니에요. 다시 계산해 보세요.';
+    $('gateAnswer').classList.add('wrong');
+    setTimeout(() => $('gateAnswer').classList.remove('wrong'), 340);
+    makeQuestion();
+    $('gateAnswer').value = '';
+  }
+}
+$('gateCancel').onclick = closeGate;
+$('gateOk').onclick = submitGate;
+$('gateAnswer').addEventListener('keydown', e => { if(e.key === 'Enter') submitGate(); });
+
+function bindLongPress(el){
+  if(!el) return;
+  let timer = null, started = 0, raf = null;
+  const ring = $('lpRing'), bar = $('lpBar');
+  function start(e){
+    if(e.type === 'mousedown' && e.button !== 0) return;
+    started = Date.now();
+    ring.classList.add('show'); bar.style.width = '0%';
+    timer = setTimeout(() => { stop(); openGate(); }, 3000);
+    raf = setInterval(() => {
+      const p = Math.min(1, (Date.now() - started) / 3000);
+      bar.style.width = Math.round(p * 100) + '%';
+    }, 60);
+    e.preventDefault();
+  }
+  function stop(){
+    clearTimeout(timer); clearInterval(raf); timer = null; raf = null;
+    ring.classList.remove('show'); bar.style.width = '0%';
+  }
+  el.addEventListener('mousedown', start);
+  el.addEventListener('touchstart', start, {passive:false});
+  el.addEventListener('contextmenu', e => e.preventDefault());
+  ['mouseup','mouseleave','touchend','touchcancel','touchmove','dragend'].forEach(ev => el.addEventListener(ev, stop));
+}
+['parentBtnHome','parentBtnDone','parentBtnLocked'].forEach(id => bindLongPress($(id)));
+
+/* ---------- 종료 화면 · 마지막 1편 안내 ---------- */
+function showEndModal(){
+  $('endSub').innerHTML = `오늘 <b>${state.watched}편</b>을 다 봤어요.<br>내일 또 만나요 🧸`;
+  $('endModal').classList.add('open');
+}
+function showLastModal(){
+  $('lastModal').classList.add('open');
+}
+function closeModal(id){ $(id).classList.remove('open'); }
+$('endOk').onclick = () => { closeModal('endModal'); showScreen('home'); renderHome(); };
+$('endParent').onclick = () => { closeModal('endModal'); openGate(grantBonus, true); };
+$('lastLater').onclick = () => { closeModal('lastModal'); pendingVideoId = null; };
+$('lastGo').onclick = () => {
+  closeModal('lastModal');
+  const id = pendingVideoId; pendingVideoId = null;
+  if(!id) return;
+  skipLastWarn = true;
+  openVideo(id);
+};
+$('lockedBonus').onclick = () => openGate(grantBonus, true);
+function grantBonus(){
+  state.bonus = Math.min(5, (state.bonus || 0) + 1);
+  save();
+  const id = pendingVideoId; pendingVideoId = null;
+  if($('parentPanel').classList.contains('open')) renderPanel();
+  showScreen('home'); renderHome();
+  toast('보호자 확인 완료 · 오늘 1편을 더 볼 수 있어요 🧸');
+  if(id){ skipLastWarn = true; setTimeout(() => openVideo(id), 180); }
+}
+
+/* ---------- 보호자 패널 ---------- */
+function openPanel(){
+  renderPanel();
+  $('parentPanel').classList.add('open');
+}
+function closePanel(){ $('parentPanel').classList.remove('open'); }
+$('ppClose').onclick = closePanel;
+$('parentPanel').addEventListener('click', e => { if(e.target === $('parentPanel')) closePanel(); });
+
+function renderPanel(){
+  $('ppWatched').textContent = state.watched;
+  $('ppLimit').textContent = dayLimit();
+  $('limitVal').textContent = state.limit;
+  $('familyInput').value = state.family || '';
+  $('capVal').textContent = state.cap;
+  $('vlistCount').textContent = `${state.videos.filter(v=>!v.hidden).length}편 보임 / 전체 ${state.videos.length}편`;
+  renderVList();
+  renderSeriesToggles();
+  const today = state.eng[todayStr()] || 0;
+  let week = 0, max = 60;
+  const days = [];
+  for(let i=6;i>=0;i--){ const k = dayKey(i); const s = state.eng[k] || 0; week += s; max = Math.max(max, s); days.push([k, s]); }
+  const total = Object.values(state.eng).reduce((a,b) => a + b, 0);
+  $('engToday').innerHTML = fmtMin(today) + '<small> 오늘</small>';
+  $('engWeek').textContent = `최근 7일 ${fmtMin(week)} · 누적 ${fmtMin(total)}`;
+  $('engBars').innerHTML = days.map(([k, s]) => `<div><i style="height:${Math.round(s / max * 52)}px"></i>${k.slice(8)}일</div>`).join('');
+  const series = Object.keys(SERIES_INFO).map(n => {
+    const items = state.videos.filter(v => v.series === n && v.ep);
+    return items.length ? `${n} ${items.filter(v => state.done[v.id]).length}/${items.length}` : '';
+  }).filter(Boolean);
+  $('engProg').textContent = '정주행: ' + series.join(' · ');
+  $('shopList').innerHTML = SHOP.map(p => `<a class="shop-item" href="${esc(p.url)}" target="_blank" rel="noopener sponsored"><span style="font-size:22px">${p.emoji}</span><div><b>${esc(p.title)}</b><span>${esc(p.sub)}</span></div><span class="go">보러가기 ›</span></a>`).join('');
+}
+$('familySave').onclick = () => {
+  state.family = ($('familyInput').value || '').trim().replace(/네$/, '').slice(0, 10);
+  save(); renderHome();
+  toast(state.family ? `'${state.family}네 영상서랍'으로 바꿨어요.` : '기본 이름으로 돌렸어요.');
+};
+$('capMinus').onclick = () => { state.cap = Math.max(10, state.cap - 5); save(); renderPanel(); renderHome(); };
+$('capPlus').onclick = () => { state.cap = Math.min(60, state.cap + 5); save(); renderPanel(); renderHome(); };
+$('ppResetProg').onclick = () => {
+  if(!confirm('영어 전집 정주행 기록(봤어요 표시)을 처음부터 다시 시작할까요?')) return;
+  state.done = {}; save(); renderPanel(); renderHome();
+  toast('정주행 기록을 초기화했어요.');
+};
+$('limitMinus').onclick = () => { state.limit = Math.max(1, state.limit - 1); save(); renderPanel(); renderHome(); };
+$('limitPlus').onclick = () => { state.limit = Math.min(10, state.limit + 1); save(); renderPanel(); renderHome(); };
+$('ppResetToday').onclick = () => {
+  state.watched = 0; state.date = todayStr(); save(); renderPanel(); renderHome();
+  toast('오늘 기록을 초기화했어요.');
+};
+
+function allSeriesNames(){
+  const names = [];
+  state.videos.forEach(v => { const n = v.series || catLabel(v.cat); if(!names.includes(n)) names.push(n); });
+  names.sort((a,b) => { const ia = SERIES_ORDER.indexOf(a), ib = SERIES_ORDER.indexOf(b);
+    return ((ia < 0 ? 999 : ia) - (ib < 0 ? 999 : ib)) || a.localeCompare(b, 'ko'); });
+  return names;
+}
+function renderSeriesToggles(){
+  const off = new Set(Array.isArray(state.seriesOff) ? state.seriesOff : []);
+  const names = allSeriesNames();
+  const onN = names.filter(n => !off.has(n)).length;
+  if($('stCount')) $('stCount').textContent = `${onN}/${names.length} 켜짐`;
+  $('seriesToggleList').innerHTML = names.map(n => {
+    const total = state.videos.filter(v => (v.series || catLabel(v.cat)) === n && !v.hidden).length;
+    const on = !off.has(n);
+    return `<div class="strow${on ? '' : ' off'}" data-s="${esc(n)}">
+      <div class="stn">${esc(n)}</div>
+      <div class="stc">${total}편</div>
+      <button class="switch" role="switch" aria-checked="${on}" data-s="${esc(n)}" aria-label="${esc(n)} 아이 화면에 ${on ? '보이기' : '숨기기'}"><i></i></button>
+    </div>`;
+  }).join('') || '<div class="empty" style="margin:12px 0;font-size:12.5px">영상이 없어요.</div>';
+}
+$('seriesToggleList').addEventListener('click', e => {
+  const b = e.target.closest('.switch');
+  if(!b) return;
+  const name = b.dataset.s;
+  const off = new Set(Array.isArray(state.seriesOff) ? state.seriesOff : []);
+  if(off.has(name)) off.delete(name); else off.add(name);
+  state.seriesOff = Array.from(off);
+  save(); renderPanel(); renderHome();
+  toast(off.has(name) ? `'${name}' 시리즈를 메인 화면에서 숨겼어요.` : `'${name}' 시리즈를 다시 보여 줘요.`);
+});
+function renderVList(){
+  const q = ($('vSearch').value || '').trim().toLowerCase();
+  const rows = state.videos.filter(v => !q || v.title.toLowerCase().includes(q) || (v.series||'').toLowerCase().includes(q));
+  $('vlist').innerHTML = rows.map(v => `
+    <div class="vrow${v.hidden?' off':''}" data-id="${esc(v.id)}">
+      <div class="vt">
+        <div class="n">${esc(v.title)}</div>
+        <div class="m">${esc(v.series||'-')} · ${esc(catLabel(v.cat))}${v.hidden?' · 숨김':''}</div>
+      </div>
+      <div class="act">
+        <button data-act="toggle" title="${v.hidden?'보이기':'숨기기'}">${v.hidden?'👁️':'🙈'}</button>
+        <button data-act="del" class="del" title="삭제">🗑️</button>
+      </div>
+    </div>`).join('') || '<div class="empty" style="margin:16px 0;font-size:12.5px">해당하는 영상이 없어요.</div>';
+}
+$('vSearch').addEventListener('input', renderVList);
+$('vlist').addEventListener('click', e => {
+  const btn = e.target.closest('button');
+  const row = e.target.closest('.vrow');
+  if(!btn || !row) return;
+  const id = row.dataset.id;
+  const v = state.videos.find(x => x.id === id);
+  if(!v) return;
+  if(btn.dataset.act === 'toggle'){ v.hidden = !v.hidden; }
+  else if(btn.dataset.act === 'del'){
+    if(!confirm(`'${v.title}' 영상을 목록에서 지울까요?`)) return;
+    state.videos = state.videos.filter(x => x.id !== id);
+  }
+  save(); renderPanel(); renderHome();
+});
+
+/* 영상 추가 */
+function parseYouTubeId(input){
+  const s = (input||'').trim();
+  if(/^[A-Za-z0-9_-]{11}$/.test(s)) return s;
+  const m = s.match(/(?:youtu\.be\/|v=|\/embed\/|\/shorts\/|\/live\/)([A-Za-z0-9_-]{11})/);
+  return m ? m[1] : null;
+}
+$('addBtn').onclick = () => {
+  const id = parseYouTubeId($('addUrl').value);
+  if(!id){ toast('유튜브 주소를 다시 확인해 주세요.'); return; }
+  if(state.videos.some(v => v.id === id)){ toast('이미 목록에 있는 영상이에요.'); return; }
+  const title = ($('addTitle').value || '').trim() || '새 영상';
+  const cat = $('addCat').value;
+  state.videos.unshift({id, title, series:'직접 추가', cat, dur:'', hidden:false, custom:true});
+  save();
+  $('addUrl').value = ''; $('addTitle').value = '';
+  renderPanel(); renderHome();
+  toast('영상을 추가했어요. 아이 화면에서 확인해 보세요.');
+};
+
+/* 백업 */
+$('btnExport').onclick = () => {
+  const data = {app:'kids-curated-tube', v:1, exportedAt:new Date().toISOString(), limit:state.limit, videos:state.videos};
+  const blob = new Blob([JSON.stringify(data, null, 2)], {type:'application/json'});
+  const a = document.createElement('a');
+  const d = new Date();
+  const name = `영상서랍_백업_${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}.json`;
+  a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 3000);
+  toast('백업 파일을 저장했어요.');
+};
+$('btnImport').onclick = () => $('importFile').click();
+$('importFile').addEventListener('change', e => {
+  const f = e.target.files && e.target.files[0];
+  if(!f) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const d = JSON.parse(reader.result);
+      const arr = Array.isArray(d) ? d : d.videos;
+      if(!Array.isArray(arr) || !arr.length) throw new Error('empty');
+      const cleaned = arr.map(v => ({
+        id: String(v.id||''), title: String(v.title||v.t||'새 영상'),
+        series: String(v.series||v.s||'불러옴'), cat: String(v.cat||v.c||'창작'),
+        dur: String(v.dur||v.d||''), ep: parseInt(v.ep||v.e,10)||0, hidden: !!v.hidden
+      })).filter(v => /^[A-Za-z0-9_-]{11}$/.test(v.id));
+      if(!cleaned.length) throw new Error('bad');
+      if(!confirm(`영상 ${cleaned.length}편을 불러올까요? 지금 목록이 이 목록으로 바뀝니다.`)) return;
+      state.videos = cleaned;
+      if(d && d.limit) state.limit = Math.min(10, Math.max(1, parseInt(d.limit,10)||3));
+      save(); renderPanel(); renderHome();
+      toast('목록을 불러왔어요.');
+    } catch(err){
+      toast('파일을 읽지 못했어요. 내보낸 JSON 파일인지 확인해 주세요.');
+    }
+    e.target.value = '';
+  };
+  reader.readAsText(f);
+});
+$('btnRestore').onclick = () => {
+  if(!confirm('처음에 들어 있던 기본 목록으로 되돌릴까요? 직접 추가한 영상은 사라집니다.')) return;
+  state.videos = defaultVideos(); state.watched = 0; state.limit = DEFAULT_LIMIT; state.date = todayStr();
+  save(); renderPanel(); renderHome();
+  toast('기본 목록으로 되돌렸어요.');
+};
+
+/* ---------- 기타 ---------- */
+let toastTimer = null;
+function toast(msg){
+  const t = $('toast');
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
+}
+document.addEventListener('visibilitychange', () => {
+  if(!document.hidden && rollover()){ renderHome(); }
+});
+setInterval(() => { if(rollover() && $('screen-home').classList.contains('active')) renderHome(); }, 30000);
+
+window.addEventListener('beforeunload', e => {
+  if(current && player && !counted){
+    let t=0,d=0; try{ t=player.getCurrentTime()||0; d=player.getDuration()||0; }catch(err){}
+    if(t > 5 && d && t < d - 20){ state.pos[current.id] = Math.floor(t); save(); }
+    if(d>0 && t/d>=0.7){ counted=true; state.watched=Math.min(dayLimit(),state.watched+1); save(); }
+  }
+});
+
+renderHome();
+/* 이번 주 기록 카드 */
+function makeWeekCard(){
+  const W = 1080, H = 1920, c = document.createElement('canvas'); c.width = W; c.height = H;
+  const x = c.getContext('2d');
+  const F = '"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic",sans-serif';
+  const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#FFF6EA'); g.addColorStop(1, '#E6F5EF');
+  x.fillStyle = g; x.fillRect(0, 0, W, H);
+  const fam = (state.family || '').trim();
+  const rr = (X, Y, w, h, r, col) => { x.fillStyle = col; x.beginPath(); x.roundRect ? x.roundRect(X, Y, w, h, r) : x.rect(X, Y, w, h); x.fill(); };
+  x.textAlign = 'center';
+  x.fillStyle = '#3C2E27'; x.font = `800 54px ${F}`; x.fillText(`🧸 ${fam ? fam + '네' : '우리집'} 영상서랍`, W/2, 200);
+  const s = dayKey(6), e = dayKey(0);
+  x.fillStyle = '#7C6A5E'; x.font = `700 38px ${F}`; x.fillText(`이번 주 기록 · ${s.slice(5).replace('-', '.')} ~ ${e.slice(5).replace('-', '.')}`, W/2, 270);
+  // 영어 시간
+  rr(80, 340, W-160, 520, 48, '#FFFFFF');
+  let week = 0, max = 60; const days = [];
+  for(let i=6;i>=0;i--){ const k = dayKey(i), v = state.eng[k] || 0; week += v; max = Math.max(max, v); days.push([k, v]); }
+  x.fillStyle = '#7C6A5E'; x.font = `800 40px ${F}`; x.fillText('🎧 이번 주 영어 흘려듣기', W/2, 430);
+  x.fillStyle = '#3FBFAE'; x.font = `900 120px ${F}`; x.fillText(fmtMin(week), W/2, 570);
+  const bw = 90, gap = 34, bx = (W - (bw*7 + gap*6)) / 2;
+  days.forEach(([k, v], i) => {
+    const h = Math.max(8, Math.round(v / max * 170));
+    rr(bx + i*(bw+gap), 790 - h, bw, h, 14, v ? '#3FBFAE' : '#E9DCCB');
+    x.fillStyle = '#7C6A5E'; x.font = `700 28px ${F}`; x.fillText(k.slice(8) + '일', bx + i*(bw+gap) + bw/2, 835);
+  });
+  // 정주행 진도
+  const rows = Object.keys(SERIES_INFO).map(n => {
+    const it = state.videos.filter(v => v.series === n && v.ep);
+    const d = it.filter(v => state.done[v.id]).length;
+    return {n, d, t: it.length};
+  }).filter(r => r.t && r.d).sort((a,b) => b.d - a.d).slice(0, 5);
+  rr(80, 910, W-160, 140 + Math.max(1, rows.length) * 130, 48, '#FFFFFF');
+  x.fillStyle = '#7C6A5E'; x.font = `800 40px ${F}`; x.fillText('📚 정주행 진도', W/2, 1000);
+  x.textAlign = 'left';
+  if(!rows.length){ x.textAlign = 'center'; x.fillStyle = '#B49E8A'; x.font = `700 36px ${F}`; x.fillText('이번 주부터 1화씩 시작해요!', W/2, 1110); }
+  rows.forEach((r, i) => {
+    const y = 1080 + i*130;
+    x.fillStyle = '#3C2E27'; x.font = `800 42px ${F}`; x.fillText(r.n, 140, y + 20);
+    x.textAlign = 'right'; x.fillStyle = '#8E7CC3'; x.font = `800 40px ${F}`; x.fillText(`${r.d}화 / ${r.t}화`, W-140, y + 20); x.textAlign = 'left';
+    rr(140, y + 45, W-280, 22, 11, '#F0DCC4'); rr(140, y + 45, Math.max(22, (W-280) * r.d / r.t), 22, 11, '#F4795B');
+  });
+  x.textAlign = 'center';
+  x.fillStyle = '#3C2E27'; x.font = `800 40px ${F}`; x.fillText('엄마가 고른 영상만, 1화부터 순서대로', W/2, H-200);
+  x.fillStyle = '#8E7CC3'; x.font = `800 38px ${F}`; x.fillText(SITE_URL, W/2, H-140);
+  return c;
+}
+$('btnCard').onclick = () => {
+  const c = makeWeekCard();
+  const url = c.toDataURL('image/png');
+  $('cardPreview').src = url; $('cardPreview').style.display = 'block';
+  c.toBlob(async b => {
+    const name = '영상서랍_이번주기록.png';
+    try {
+      const f = new File([b], name, {type:'image/png'});
+      if(navigator.canShare && navigator.canShare({files:[f]})){ await navigator.share({files:[f], title:'이번 주 기록'}); return; }
+    } catch(e){}
+    const a = document.createElement('a'); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+    toast('이미지를 저장했어요. 인스타 스토리에 올려 보세요!');
+  }, 'image/png');
+};
+
+/* 처음 온 부모 안내 */
+(function(){
+  if(state.onboarded) return;
+  let age = state.age || 'all', lim = state.limit;
+  const draw = () => {
+    $('wzAge').innerHTML = AGES.map(a => `<button class="age-btn${age===a.key?' active':''}" data-age="${a.key}">${a.label}</button>`).join('');
+    $('wzLimit').textContent = lim;
+  };
+  $('wzName').value = state.family || '';
+  $('wzAge').onclick = e => { const b = e.target.closest('.age-btn'); if(b){ age = b.dataset.age; draw(); } };
+  $('wzMinus').onclick = () => { lim = Math.max(1, lim - 1); draw(); };
+  $('wzPlus').onclick = () => { lim = Math.min(10, lim + 1); draw(); };
+  const done = apply => {
+    if(apply){
+      state.family = ($('wzName').value || '').trim().replace(/네$/, '').slice(0, 10);
+      state.age = age; state.limit = lim;
+    }
+    state.onboarded = true; save();
+    $('welcomeModal').classList.remove('open'); renderHome();
+    if(apply) toast('준비 끝! 아이에게 태블릿을 건네주세요 🧸');
+  };
+  $('wzGo').onclick = () => done(true);
+  $('wzSkip').onclick = () => done(false);
+  draw();
+  $('welcomeModal').classList.add('open');
+})();
+if(location.protocol === 'file:'){
+  $('fileWarn').classList.remove('hidden');
+}
+/* ---------- 링크 공유 ---------- */
+(function(){
+  const btn = $('shareBtn'); if(!btn) return;
+  const SHARE_TITLE = '우리집 영상서랍';
+  const SHARE_TEXT = '엄마·아빠가 고른 영상만, 1화부터 순서대로 🧸';
+  const flash = () => {
+    btn.classList.add('copied');
+    toast('링크가 복사됐어요! 카톡에 붙여넣기 하세요 🧸');
+    setTimeout(() => btn.classList.remove('copied'), 1800);
+  };
+  const copyLink = async () => {
+    const url = location.href;
+    try{
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        await navigator.clipboard.writeText(url); flash(); return true;
+      }
+    }catch(e){}
+    try{
+      const ta = document.createElement('textarea');
+      ta.value = url; ta.setAttribute('readonly','');
+      ta.style.cssText = 'position:fixed;top:-2000px;left:-2000px;opacity:0';
+      document.body.appendChild(ta); ta.focus(); ta.select();
+      ta.setSelectionRange(0, url.length);
+      const ok = document.execCommand('copy'); ta.remove();
+      if(ok){ flash(); return true; }
+    }catch(e){}
+    return false;
+  };
+  btn.onclick = async () => {
+    const url = location.href;
+    if(navigator.share){
+      try{ await navigator.share({title:SHARE_TITLE, text:SHARE_TEXT, url}); return; }
+      catch(e){ if(e && e.name === 'AbortError') return; }   /* 사용자가 공유를 취소한 경우만 조용히 끝냄 */
+    }
+    if(!(await copyLink())) toast('주소창의 링크를 길게 눌러 복사해 주세요');
+  };
+})();
+</script>
+</body>
+</html>
