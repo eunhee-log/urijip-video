@@ -1404,18 +1404,12 @@ function onTick(){
       if(now - lastEngSave > 10000){ save(); lastEngSave = now; }
     }
   } else { lastEngTick = 0; }
-  if(st === 1){ waitingSince = 0; $('pauseShield').classList.remove('show'); return; }
+  if(st === 1 || st === -1 || st === 3){ waitingSince = 0; $('pauseShield').classList.remove('show'); return; }
   if(st === 2){
     $('pauseNote').innerHTML = '<b>잠깐 쉬는 중이에요</b>이어서 볼까요?';
     $('pauseShield').classList.add('show'); return;
   }
-  if(st === 5 || st === -1 || st === 3){
-    if(!waitingSince) waitingSince = Date.now();
-    if(Date.now() - waitingSince > 3500){
-      $('pauseNote').innerHTML = '<b>준비됐어요!</b>가운데 재생 단추를 눌러 주세요.';
-      $('pauseShield').classList.add('show');
-    }
-  }
+  $('pauseShield').classList.remove('show');
 }
 function onPlayerState(e){
   const S = window.YT.PlayerState;
