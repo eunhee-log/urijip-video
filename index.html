@@ -2089,7 +2089,13 @@ $('btnCard').onclick = () => {
 
 /* 처음 온 부모 안내 */
 (function(){
-  if(state.onboarded) return;
+  /* 영어책 서랍에서 '공식 활동지 더 보기'로 바로 들어온 경우(#wsSec)에는
+     워크지 섹션이 가려지지 않도록 첫 방문 안내를 건너뛴다. (다음에 그냥 열면 다시 뜬다) */
+  const deepLink = location.hash === '#wsSec' || location.hash === '#worksheets';
+  if(state.onboarded || deepLink){
+    if(deepLink) setTimeout(() => { const s = document.getElementById('wsSec'); if (s) s.scrollIntoView({ block: 'start' }); }, 80);
+    return;
+  }
   let age = state.age || 'all', lim = state.limit;
   const draw = () => {
     $('wzAge').innerHTML = AGES.map(a => `<button class="age-btn${age===a.key?' active':''}" data-age="${a.key}">${a.label}</button>`).join('');
