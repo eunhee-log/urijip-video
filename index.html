@@ -487,6 +487,21 @@ input,select{font-family:inherit;font-size:16px;color:var(--ink)}
   .share-btn .s-ico{font-size:11px}
 }
 /* 아주 좁은 폰(379px 이하)에서만 아이콘만 남긴다 */
+/* ---------- 우리집 시리즈 이동 링크 ---------- */
+.xlink{
+  display:inline-flex;align-items:center;gap:8px;margin:2px 0 4px;
+  background:#fff;border:1.5px solid var(--line);border-radius:999px;
+  padding:8px 15px 8px 12px;font-size:12.8px;font-weight:800;color:var(--ink);
+  text-decoration:none;box-shadow:0 3px 12px rgba(120,86,54,.07);
+  transition:transform .15s,box-shadow .15s,border-color .15s;
+}
+.xlink .x-ico{font-size:15px;line-height:1;flex:0 0 auto}
+.xlink b{font-weight:900}
+.xlink .x-go{color:var(--mint-dark,#2A9C8D);font-weight:900;margin-left:1px}
+.xlink:hover{border-color:#C9EADF;box-shadow:0 5px 16px rgba(120,86,54,.12)}
+.xlink:active{transform:scale(.985)}
+@media(max-width:430px){.xlink{font-size:12.2px;padding:7px 13px 7px 11px;gap:7px}}
+
 /* ---------- WORKSHEETS ---------- */
 .ws-jump{
   display:flex;align-items:center;gap:9px;width:100%;margin-top:12px;text-align:left;
@@ -578,6 +593,7 @@ input,select{font-family:inherit;font-size:16px;color:var(--ink)}
   <div class="hero">
     <h1 id="heroTitle">오늘은 <em>뭐</em> 볼까?</h1>
     <p class="lead">유튜브 추천 없이, 엄마·아빠가 고른 영상만 있어요.<br>전집은 1화부터, 보던 건 멈춘 곳부터 이어 봐요.</p>
+    <a class="xlink" href="https://eunhee-log.github.io/english-books/" aria-label="우리집 영어책 서랍으로 이동 — ORT 영어책 65권 무료"><span class="x-ico" aria-hidden="true">📚</span><span>ORT 영어책 서랍 <b>(65권 무료)</b></span><span class="x-go" aria-hidden="true">→</span></a>
     <div class="progress-strip">
       <div class="chip-day">오늘 <b id="heroWatched">0</b>편 봤어요</div>
       <div class="chip-day">남은 편수 <b id="heroLeft">3</b>편</div>
