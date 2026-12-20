@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#FFF6EA">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" href="icon-180.png">
@@ -186,6 +187,9 @@ input,select{font-family:inherit;font-size:16px;color:var(--ink)}
 .player-shell:fullscreen{width:100%;height:100%;aspect-ratio:auto;border-radius:0}
 .player-shell:-webkit-full-screen{width:100%;height:100%;aspect-ratio:auto;border-radius:0}
 .player-shell iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.tap-hint{position:absolute;inset:0;z-index:7;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.28);cursor:pointer}
+.tap-hint.show{display:flex}
+.tap-hint .btn-solid{font-size:15px;padding:13px 20px}
 .shield-top{
   position:absolute;top:0;left:0;right:0;height:15%;min-height:46px;z-index:5;
   background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,0));
@@ -723,6 +727,7 @@ input,select{font-family:inherit;font-size:16px;color:var(--ink)}
     <div class="stage">
       <div class="player-shell" id="playerShell">
         <div id="ytmount"></div>
+        <div class="tap-hint" id="tapHint"><button class="btn-solid" id="tapPlay">▶ 탭해서 재생</button></div>
         <div class="shield-top"></div>
         <div class="shield-br" title=""></div>
         <div class="shield-bottom" id="pauseShield">
@@ -1488,18 +1493,21 @@ $('grid').addEventListener('click', e => {
 
 /* ---------- 유튜브 플레이어 ---------- */
 let player = null, current = null, tick = null, counted = false, ytLoading = null;
+let playStarted = false, watchStart = 0, hintShown = false, autoRetried = false;
 function loadYT(){
   if(window.YT && window.YT.Player) return Promise.resolve();
   if(ytLoading) return ytLoading;
   ytLoading = new Promise((resolve, reject) => {
+    let done = false;
+    const finish = ok => { if(done) return; done = true; ok ? resolve() : reject(new Error('api load failed')); };
     const prev = window.onYouTubeIframeAPIReady;
-    window.onYouTubeIframeAPIReady = function(){ if(prev) try{prev()}catch(e){}; resolve(); };
+    window.onYouTubeIframeAPIReady = function(){ try{ if(prev) prev(); }catch(e){} finish(true); };
     const s = document.createElement('script');
     s.src = 'https://www.youtube.com/iframe_api';
-    s.onerror = () => reject(new Error('api load failed'));
+    s.onerror = () => finish(false);
     document.head.appendChild(s);
-    setTimeout(() => { if(window.YT && window.YT.Player) resolve(); }, 9000);
-  });
+    setTimeout(() => { finish(!!(window.YT && window.YT.Player)); }, 9000);
+  }).catch(err => { ytLoading = null; throw err; });
   return ytLoading;
 }
 function destroyPlayer(){
@@ -1518,7 +1526,7 @@ function openVideo(id){
   if(remaining() === 1 && !skipLastWarn){ pendingVideoId = id; showLastModal(); return; }
   skipLastWarn = false;
   current = v; counted = false; played = 0; capHit = false;
-  showingError = false;
+  showingError = false; autoRetried = false;
   $('pTitle').textContent = v.title;
   $('pSeries').textContent = v.series || catLabel(v.cat);
   $('pToday').textContent = state.watched + '/' + dayLimit();
@@ -1526,19 +1534,31 @@ function openVideo(id){
   showScreen('player');
   startPlayer(v.id);
 }
-function startPlayer(videoId){
+/* 유튜브 재생이 막혔을 때 바로 열 수 있는 유튜브 원본 주소 */
+function ytWatchUrl(id){ return 'https://www.youtube.com/watch?v=' + encodeURIComponent(id || ''); }
+/* www-widgetapi는 빈 div(#ytplayer)에 붙인 속성을 만들어지는 iframe으로 그대로 복사한다.
+   referrerpolicy를 여기 걸어 두면 Referer가 빠져 생기는 유튜브 오류(153)를 줄일 수 있다. */
+function startPlayer(videoId, opts){
+  opts = opts || {};
   destroyPlayer();
+  clearErrorBox();
+  hideTapHint();
   const mount = $('ytmount');
   mount.innerHTML = '';
   const inner = document.createElement('div');
   inner.id = 'ytplayer';
+  inner.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+  inner.setAttribute('title', 'YouTube 영상');
   mount.appendChild(inner);
+  playStarted = false; hintShown = false; watchStart = Date.now();
+  const host = opts.nocookie ? 'https://www.youtube-nocookie.com' : 'https://www.youtube.com';
 
   loadYT().then(() => {
+    if(!(window.YT && window.YT.Player)) throw new Error('YT unavailable');
     const originParam = location.protocol.startsWith('http') ? {origin: location.origin} : {};
     player = new YT.Player('ytplayer', {
       videoId: videoId,
-      host: 'https://www.youtube.com',
+      host: host,
       playerVars: Object.assign({
         enablejsapi: 1,
         rel: 0,
@@ -1549,6 +1569,7 @@ function startPlayer(videoId){
         fs: 1,
         cc_load_policy: 0,
         autoplay: 1,
+        widget_referrer: location.href,
         start: Math.floor((state.pos && state.pos[videoId] > 5) ? state.pos[videoId] : 0)
       }, originParam),
       events: {
@@ -1557,9 +1578,19 @@ function startPlayer(videoId){
         onError: onPlayerError
       }
     });
+    const ifr = mount.querySelector('iframe');
+    if(ifr){
+      try {
+        ifr.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+        ifr.setAttribute('allowfullscreen', '');
+        ifr.setAttribute('title', 'YouTube 영상');
+      } catch(e){}
+    }
     tick = setInterval(onTick, 700);
-  }).catch(() => showPlayerError('영상 도구를 불러오지 못했어요.'));
+  }).catch(() => showPlayerError('영상 도구를 불러오지 못했어요.', '인터넷 연결을 확인하거나 유튜브에서 바로 열어 보세요.', {yt:true}));
 }
+function showTapHint(){ const h = $('tapHint'); if(h) h.classList.add('show'); }
+function hideTapHint(){ const h = $('tapHint'); if(h) h.classList.remove('show'); }
 let waitingSince = 0, lastEngTick = 0, lastEngSave = 0, played = 0, capHit = false;
 function onTick(){
   if(!player || !player.getCurrentTime) return;
@@ -1567,6 +1598,17 @@ function onTick(){
   try { t = player.getCurrentTime() || 0; d = player.getDuration() || 0; st = player.getPlayerState(); } catch(e){ return; }
   if(showingError) return;
   const now = Date.now();
+  if(st === 1){ playStarted = true; hideTapHint(); }
+  if(!playStarted){
+    /* 브라우저가 자동재생을 막거나(상태 -1/5) 로딩에서 멈추면(상태 3) 안내를 띄운다 */
+    if(document.hidden) watchStart = now;
+    const since = now - watchStart;
+    if((st === -1 || st === 5 || st === 0) && since > 5000 && !hintShown){ hintShown = true; showTapHint(); }
+    if(since > (st === 3 ? 25000 : 15000)){
+      showPlayerError('영상이 재생되지 않아요.', '이 브라우저에서 유튜브 재생이 막혔을 수 있어요. 유튜브에서 바로 열어 볼까요?', {yt:true});
+      return;
+    }
+  }
   if(st === 1){
     if(lastEngTick){
       const dt = Math.min(3, (now - lastEngTick) / 1000);
@@ -1595,39 +1637,52 @@ function onPlayerState(e){
   const S = window.YT.PlayerState;
   if(e.data === S.ENDED){ finishVideo(); }
   else if(e.data === S.PAUSED){ if(!showingError) $('pauseShield').classList.add('show'); }
-  else if(e.data === S.PLAYING){ $('pauseShield').classList.remove('show'); }
+  else if(e.data === S.PLAYING){ playStarted = true; hideTapHint(); $('pauseShield').classList.remove('show'); }
+  else if(e.data === S.BUFFERING){ hideTapHint(); }
 }
 let showingError = false;
 function onPlayerError(e){
   const code = e && e.data;
+  if(code === 153 && !autoRetried && current){
+    /* Referer·출처를 인정하지 않을 때: 쿠키 없는 임베드 도메인으로 한 번 더 시도 */
+    autoRetried = true;
+    startPlayer(current.id, {nocookie:true});
+    return;
+  }
   if(code === 101 || code === 150){
-    showPlayerError('이 영상은 지금은 열 수 없어요.', '부모님께 알려 주고 다른 영상을 골라요.');
+    showPlayerError('이 영상은 유튜브 밖에서는 열 수 없어요.', '유튜브에서 바로 볼 수 있어요.', {yt:true});
   } else if(code === 100){
-    showPlayerError('이 영상은 볼 수 없어요.', '다른 영상을 골라 볼까요?');
+    showPlayerError('이 영상은 볼 수 없어요.', '다른 영상을 골라 볼까요.', {yt:false});
+  } else if(code === 153 || code === 152 || code === 2 || code === 5){
+    showPlayerError('영상을 켜지 못했어요.', '이 브라우저에서는 유튜브 재생이 막혀 있어요. 유튜브에서 바로 열어 볼까요?', {yt:true});
   } else {
-    showPlayerError('영상을 켜지 못했어요.', '잠시 뒤에 다시 해 보거나 다른 영상을 골라요.');
+    showPlayerError('영상을 켜지 못했어요.', '잠시 뒤에 다시 해 보거나 유튜브에서 바로 열어 볼까요?', {yt:true});
   }
 }
-function showPlayerError(title, desc){
+function showPlayerError(title, desc, opts){
+  opts = opts || {};
   showingError = true;
   if(location.protocol === 'file:'){
     title = '지금은 파일로 열려 있어요.';
     desc = '인터넷 주소(https://…)로 열면 영상이 재생돼요. README 1장을 봐 주세요.';
   }
   $('pauseShield').classList.remove('show');
+  hideTapHint();
   let box = document.querySelector('.error-card');
   if(!box){
     box = document.createElement('div');
     box.className = 'error-card';
     $('playerShell').appendChild(box);
   }
+  const ytLink = (opts.yt && current && current.id)
+    ? `<a class="btn-solid" data-act="yt" href="${ytWatchUrl(current.id)}" target="_blank" rel="noopener" style="text-decoration:none">▶ 유튜브에서 열기</a>` : '';
   box.innerHTML = `<span class="big">🌧️</span><h3>${esc(title)}</h3><p>${esc(desc)}</p>
-    <div style="display:flex;gap:8px;margin-top:6px">
+    <div style="display:flex;gap:8px;margin-top:6px;flex-wrap:wrap;justify-content:center">
       <button class="btn-ghost" data-act="list">다른 영상 고르기</button>
-      <button class="btn-solid" data-act="retry">다시 해 보기</button>
+      <button class="btn-ghost" data-act="retry">다시 해 보기</button>${ytLink}
     </div>`;
   box.querySelector('[data-act="list"]').onclick = () => { cleanupPlayerScreen(); showScreen('home'); renderHome(); };
-  box.querySelector('[data-act="retry"]').onclick = () => { clearErrorBox(); if(current) startPlayer(current.id); };
+  box.querySelector('[data-act="retry"]').onclick = () => { clearErrorBox(); autoRetried = false; if(current) startPlayer(current.id); };
 }
 function clearErrorBox(){
   showingError = false;
@@ -1638,6 +1693,7 @@ function cleanupPlayerScreen(){
   lastEngTick = 0; save();
   destroyPlayer();
   clearErrorBox();
+  hideTapHint();
   $('pauseShield').classList.remove('show');
 }
 
@@ -1712,6 +1768,7 @@ $('toggleFs').onclick = () => {
 };
 $('pauseStop').onclick = exitMidway;
 $('pauseResume').onclick = () => { try{ player.playVideo(); }catch(e){} waitingSince = 0; $('pauseShield').classList.remove('show'); };
+$('tapHint').onclick = () => { hideTapHint(); watchStart = Date.now(); try{ player && player.playVideo(); }catch(e){} };
 $('doneMore').onclick = () => { showScreen('home'); renderHome(); };
 $('doneStop').onclick = () => { showScreen('home'); renderHome(); };
 $('lockedHome').onclick = () => { showScreen('home'); renderHome(); };
